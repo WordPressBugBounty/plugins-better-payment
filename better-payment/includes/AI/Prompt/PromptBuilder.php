@@ -383,13 +383,28 @@ class PromptBuilder {
             }
         }
 
-        return [
+        $context = [
             'layout' => [
                 'layout'  => $layout['layout'] ?? '1-column',
                 'columns' => $columns,
             ],
             'meta'   => $kept_meta,
         ];
+
+        // A goal that counts donors or donations (Campaign\CampaignGoal). The model can write
+        // neither the type nor the count, and until it was told of them it saw only
+        // `bpc_goal_amount`: "raise the goal to 1000" wrote an amount this campaign does not
+        // read and reported it done, and a review called a leftover amount the goal. Stated
+        // as a fact beside the meta, never as a writable key.
+        if ( \Better_Payment\Lite\Campaign\CampaignGoal::is_count( $meta ) ) {
+            $context['goal'] = [
+                'counts'    => \Better_Payment\Lite\Campaign\CampaignGoal::type( $meta ),
+                'target'    => (int) \Better_Payment\Lite\Campaign\CampaignGoal::target( $meta ),
+                'read_only' => 'This campaign\'s goal counts ' . \Better_Payment\Lite\Campaign\CampaignGoal::type( $meta ) . ', not money. It is set in Settings and you cannot change it. Do not write bpc_goal_amount: this campaign does not use it. If asked to change the goal, say it is changed in Settings → Goal → Goal Type.',
+            ];
+        }
+
+        return $context;
     }
 
     /**

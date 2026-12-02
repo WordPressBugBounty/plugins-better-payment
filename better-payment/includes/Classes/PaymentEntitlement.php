@@ -201,6 +201,59 @@ final class PaymentEntitlement {
     }
 
     /**
+     * The Stripe Checkout Session of a recurring donation to a campaign's own form. Called by
+     * the block Stripe handler when the guard resolved the payment as recurring
+     * (PaymentRequestGuard::campaign_form_payment()).
+     *
+     * Lite builds a one-time session; an add-on turns it into a subscription checkout for the
+     * amount, currency and period the guard resolved. Nobody answering refuses the payment:
+     * the donor chose a recurring gift, and charging them once instead is not a fallback.
+     *
+     * @param array $checkout `request` (the one-time Checkout Session body) and `form_fields`
+     *                        (the transaction's stored fields).
+     * @param array $context  `settings`, `guarded` (the guard's resolution), `order_id`,
+     *                        `widget_id`, `page_id`, `header_info` (Stripe request headers),
+     *                        `item_name`.
+     * @return array|WP_Error `request` and `form_fields`.
+     */
+    public static function recurring_checkout( array $checkout, array $context ) {
+        if ( ! ProCompatibility::pro_enabled() ) {
+            return self::refusal();
+        }
+
+        $result = self::answer( 'better_payment/block_actions/stripe_recurring_checkout', [ null, $checkout, $context ] );
+
+        if ( is_wp_error( $result ) ) {
+            return $result;
+        }
+
+        if ( ! is_array( $result ) || ! isset( $result['request'], $result['form_fields'] )
+            || ! is_array( $result['request'] ) || ! is_array( $result['form_fields'] )
+            || ! isset( $result['request']['mode'] ) || 'subscription' !== $result['request']['mode']
+            // The return page knows a subscription only by the stored `mode`
+            // (Handler::stripe_verification_for()). Without it Stripe would bill the
+            // subscription while the row was confirmed as a one-time payment, with no
+            // subscription id for a renewal or a cancellation to find it by.
+            || ! isset( $result['form_fields']['mode'] ) || 'subscription' !== $result['form_fields']['mode'] ) {
+            return self::unhandled();
+        }
+
+        return [
+            'request'     => $result['request'],
+            'form_fields' => $result['form_fields'],
+        ];
+    }
+
+    /**
+     * The refusal of a recurring payment by a handler that cannot start one.
+     *
+     * @return WP_Error
+     */
+    public static function recurring_unsupported(): WP_Error {
+        return new WP_Error( 'bp_recurring_unsupported', __( 'This payment method cannot take a recurring payment. Please choose another one.', 'better-payment' ) );
+    }
+
+    /**
      * The fields repeater whose submitted values a transaction records.
      *
      * A free form's is `better_payment_form_fields`. A Pro form records none on a site

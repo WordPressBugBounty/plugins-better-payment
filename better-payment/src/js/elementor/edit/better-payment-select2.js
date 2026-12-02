@@ -114,7 +114,7 @@
 									original.detach();
 									IDSelect2.append( original );
 								} );
-							IDSelect2.change();
+							IDSelect2.trigger( 'change' );
 						},
 					} );
 

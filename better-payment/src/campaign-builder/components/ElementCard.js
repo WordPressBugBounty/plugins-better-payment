@@ -87,7 +87,10 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { getElement } from '../fields/FieldRegistry';
 import { openWpMedia } from '../utils/media';
-import { getCampaignCurrencySymbol } from '../utils/currency';
+import {
+	getCampaignCurrencyPrefix,
+	getCampaignCurrencySymbol,
+} from '../utils/currency';
 
 // Mirror of RendererService::scale_inline_font_sizes() — bumps every explicit
 // px font-size by +2px so editor preview matches the 16px-base frontend.
@@ -434,7 +437,7 @@ function CampaignSummaryPreview( { element, meta, campaignId } ) {
 			? Math.min( 100, Math.round( ( raised / goal ) * 1000 ) / 10 )
 			: 0;
 
-	const currencySymbol = getCampaignCurrencySymbol();
+	const currencySymbol = getCampaignCurrencyPrefix();
 
 	const raisedFormatted = `${ currencySymbol }${ Number(
 		raised
@@ -576,7 +579,7 @@ function ProgressBarPreview( { element, meta, campaignId } ) {
 	};
 
 	const roundAmounts = s.round_amounts || false;
-	const currencySymbol = getCampaignCurrencySymbol();
+	const currencySymbol = getCampaignCurrencyPrefix();
 
 	// Display progress: ceiling integer when round_amounts, else 1 decimal from API.
 	const rawRatio = goal > 0 ? Math.min( 100, ( raised / goal ) * 100 ) : 0;

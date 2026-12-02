@@ -118,6 +118,17 @@ class Gateway extends \WC_Payment_Gateway {
                     <?php esc_html_e( 'Stripe keys are not configured yet — the gateway will stay hidden at checkout until they are.', 'better-payment' ); ?>
                 </p>
             <?php endif; ?>
+            <?php if ( ! StripeService::can_charge( self::store_currency() ) ) : ?>
+                <p class="bp-wc-gateway-currency-notice" style="margin: 0 0 8px; color: #b32d2e;">
+                    <?php
+                    printf(
+                        /* translators: %s: the store's currency code, e.g. KWD */
+                        esc_html__( 'This gateway cannot charge in %s, the store\'s currency, so it stays hidden at checkout.', 'better-payment' ),
+                        esc_html( strtoupper( self::store_currency() ) )
+                    );
+                    ?>
+                </p>
+            <?php endif; ?>
             <a href="<?php echo esc_url( self::bp_stripe_settings_url() ); ?>" class="button button-secondary">
                 <?php esc_html_e( 'Open Better Payment Stripe Settings', 'better-payment' ); ?>
             </a>
@@ -129,13 +140,25 @@ class Gateway extends \WC_Payment_Gateway {
     }
 
     /**
-     * Available only when enabled AND Better Payment's Stripe keys exist
-     * for the currently selected mode.
+     * Available only when enabled, Better Payment's Stripe keys exist for the
+     * currently selected mode, and the store's currency is one this gateway can
+     * charge (StripeService::can_charge(): not a three-decimal currency).
      *
      * @return bool
      */
     public function is_available() {
-        return parent::is_available() && StripeService::is_configured();
+        return parent::is_available() && StripeService::is_configured() && StripeService::can_charge( self::store_currency() );
+    }
+
+    /**
+     * The currency the store sells in.
+     *
+     * @since 2.5.2
+     *
+     * @return string ISO code, '' when WooCommerce cannot say.
+     */
+    public static function store_currency() {
+        return function_exists( 'get_woocommerce_currency' ) ? (string) get_woocommerce_currency() : '';
     }
 
     /**
@@ -150,6 +173,14 @@ class Gateway extends \WC_Payment_Gateway {
 
         if ( ! $order ) {
             wc_add_notice( __( 'Unable to process the order. Please try again.', 'better-payment' ), 'error' );
+            return array( 'result' => 'failure' );
+        }
+
+        // Before anything else, a free trial included: its card would be saved for a
+        // renewal that could not be charged either.
+        if ( ! StripeService::can_charge( $order->get_currency() ) ) {
+            wc_add_notice( __( 'This payment method cannot be used for this order\'s currency. Please choose another payment method.', 'better-payment' ), 'error' );
+            OrderHandler::log( 'process_payment blocked for order #' . $order->get_id() . ': cannot charge in ' . sanitize_text_field( (string) $order->get_currency() ) . '.', 'error' );
             return array( 'result' => 'failure' );
         }
 

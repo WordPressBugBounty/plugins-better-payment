@@ -4,6 +4,7 @@ namespace Better_Payment\Lite\API;
 
 use Better_Payment\Lite\Campaign\CampaignLifecycle;
 use Better_Payment\Lite\Campaign\CampaignCurrency;
+use Better_Payment\Lite\Campaign\CampaignGoal;
 use Better_Payment\Lite\Campaign\CampaignStats;
 use Better_Payment\Lite\Campaign\MetaBox;
 use Better_Payment\Lite\Campaign\Templates\TemplateManager;
@@ -432,7 +433,7 @@ class CampaignAPI extends WP_REST_Controller {
             'meta'        => $meta,
             'stats'       => $stats,
             // Whether it takes donations: `accepting`, `ended_date`, `ended_goal`, `closed_manual`.
-            'lifecycle'   => CampaignLifecycle::state_from( $meta, (float) ( $stats['total_raised'] ?? 0 ) ),
+            'lifecycle'   => CampaignLifecycle::state_from( $meta, CampaignGoal::reached( $meta, $stats ) ),
         ];
     }
 }

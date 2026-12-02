@@ -306,12 +306,23 @@ class Emails {
     }
 
     /**
-     * Pure: the plugin template root the email templates resolve against.
+     * Pure: the plugin template root the email templates resolve against, with a
+     * trailing slash (WooCommerce joins it to the template name as it is).
      *
+     * BETTER_PAYMENT_PATH is `__DIR__` of the main file, so it has no trailing slash.
+     * The root was joined to it without one and read `.../better-paymenttemplates/`:
+     * WooCommerce found no template there, and both subscription emails went out
+     * with an empty body.
+     *
+     * @param string|null $plugin_root Plugin directory; the running plugin's when null.
      * @return string
      */
-    public static function template_base() {
-        return ( defined( 'BETTER_PAYMENT_PATH' ) ? BETTER_PAYMENT_PATH : '' ) . 'templates/';
+    public static function template_base( $plugin_root = null ) {
+        if ( null === $plugin_root ) {
+            $plugin_root = defined( 'BETTER_PAYMENT_PATH' ) ? BETTER_PAYMENT_PATH : dirname( __DIR__, 2 );
+        }
+
+        return rtrim( (string) $plugin_root, '/\\' ) . '/templates/';
     }
 
     /**

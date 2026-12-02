@@ -140,6 +140,9 @@ const QuickSetupWizard = () => {
 					<SettingsContent
 						data={ settingsData }
 						currencies={ currencies }
+						currencyNames={
+							window?.betterPaymentObjWizard?.currencyNames ?? {}
+						}
 						onDataChange={ ( data ) => setSettingsData( data ) }
 						onNext={ handleNext }
 					/>

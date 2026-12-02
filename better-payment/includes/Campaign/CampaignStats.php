@@ -53,7 +53,7 @@ class CampaignStats extends Controller {
      * people; `v3` added `currency` and `raised_by_currency`, and made `total_raised` the site
      * currency's sum only. An older key written by an earlier release simply expires.
      */
-    const CACHE_PREFIX = 'bpc_stats_v3_';
+    const CACHE_PREFIX = 'bpc_stats_v4_';
 
     /**
      * Get stats for a campaign, using a 2-minute transient cache.
@@ -76,16 +76,19 @@ class CampaignStats extends Controller {
 
         $raw = self::query_stats( $campaign_id );
 
-        $goal   = (float) get_post_meta( $campaign_id, '_bpc_goal_amount', true );
-        $raised = $raw['total_raised'];
-
-        $progress = ( $goal > 0 ) ? min( 100.0, round( ( $raised / $goal ) * 100, 1 ) ) : 0.0;
+        // The goal is money, donors or donations (CampaignGoal). `goal` is the target in
+        // that unit and `progress` the percentage towards it; an amount goal reads exactly
+        // as it did before goal types existed.
+        $goal_meta = CampaignGoal::meta_of( $campaign_id );
+        $goal      = CampaignGoal::target( $goal_meta );
+        $progress  = CampaignGoal::progress( $goal_meta, $raw );
 
         $end_date       = get_post_meta( $campaign_id, '_bpc_end_date', true );
         $days_remaining = self::days_remaining( is_string( $end_date ) ? $end_date : '' );
 
         $stats = apply_filters( 'better_payment/campaign/stats', array_merge( $raw, [
             'goal'           => $goal,
+            'goal_type'      => CampaignGoal::type( $goal_meta ),
             'progress'       => $progress,
             'days_remaining' => $days_remaining,
         ] ), $campaign_id );

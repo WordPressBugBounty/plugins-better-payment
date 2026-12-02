@@ -349,7 +349,7 @@ class Usage_Data {
 
         // Campaigns that carry a fundraising goal / a deadline. The VALUES are
         // never collected, only whether the field is in use.
-        foreach ( array( '_bpc_goal_amount' => 'campaigns_with_goal', '_bpc_end_date' => 'campaigns_with_end_date' ) as $meta_key => $metric ) {
+        foreach ( array( '_bpc_end_date' => 'campaigns_with_end_date' ) as $meta_key => $metric ) {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
             $count = (int) $wpdb->get_var(
                 $wpdb->prepare(
@@ -368,6 +368,28 @@ class Usage_Data {
             if ( $count > 0 ) {
                 $counts[ $metric ] = $count;
             }
+        }
+
+        // A goal counts money, donors or donations (Campaign\CampaignGoal): the amount is the
+        // goal only for an amount goal, the count only for a count goal. Counting the amount
+        // alone missed every donor / donation goal, and counted a leftover amount as one.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $with_goal = (int) $wpdb->get_var(
+            "SELECT COUNT(DISTINCT p.ID)
+             FROM {$wpdb->posts} p
+             LEFT JOIN {$wpdb->postmeta} t ON t.post_id = p.ID AND t.meta_key = '_bpc_goal_type'
+             LEFT JOIN {$wpdb->postmeta} a ON a.post_id = p.ID AND a.meta_key = '_bpc_goal_amount'
+             LEFT JOIN {$wpdb->postmeta} c ON c.post_id = p.ID AND c.meta_key = '_bpc_goal_count'
+             WHERE p.post_type = 'bp_campaign'
+               AND p.post_status NOT IN ( 'trash', 'auto-draft' )
+               AND (
+                     ( t.meta_value IN ( 'donors', 'donations' ) AND c.meta_value + 0 > 0 )
+                  OR ( ( t.meta_value IS NULL OR t.meta_value NOT IN ( 'donors', 'donations' ) ) AND a.meta_value + 0 > 0 )
+               )"
+        );
+
+        if ( $with_goal > 0 ) {
+            $counts['campaigns_with_goal'] = $with_goal;
         }
 
         // Which starting template each campaign was built from.

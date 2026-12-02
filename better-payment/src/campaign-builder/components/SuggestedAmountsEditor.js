@@ -15,6 +15,9 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 
+/** A description is one short line under the amounts, not a paragraph. */
+export const DESCRIPTION_MAX_LENGTH = 120;
+
 function DragHandle( { listeners, attributes } ) {
 	return (
 		<span
@@ -109,7 +112,8 @@ function SortableAmountRow( {
 				<div className="bp-sa-cell bp-sa-cell--desc">
 					<input
 						type="text"
-						value={ item.description }
+						maxLength={ DESCRIPTION_MAX_LENGTH }
+						value={ item.description ?? '' }
 						onChange={ ( e ) =>
 							onUpdate( item.id, { description: e.target.value } )
 						}
@@ -129,6 +133,30 @@ function SortableAmountRow( {
 			>
 				✕
 			</button>
+
+			{ compact && (
+				// Its own line under the amount: the widget panel is too narrow
+				// for a third column. What this amount pays for, shown to donors
+				// under the picked amount.
+				<div className="bp-sa-cell bp-sa-cell--desc bp-sa-cell--desc-line">
+					<input
+						type="text"
+						maxLength={ DESCRIPTION_MAX_LENGTH }
+						value={ item.description ?? '' }
+						onChange={ ( e ) =>
+							onUpdate( item.id, { description: e.target.value } )
+						}
+						placeholder={ __(
+							'What this amount pays for (optional)',
+							'better-payment'
+						) }
+						aria-label={ __(
+							'Amount description',
+							'better-payment'
+						) }
+					/>
+				</div>
+			) }
 		</div>
 	);
 }
@@ -138,7 +166,8 @@ function SortableAmountRow( {
  *
  * @param {Object[]} items    Array of { id, amount, description, is_default }
  * @param {Function} onChange Called with the updated array.
- * @param {boolean}  compact  When true: hides description column, shows $ prefix on amount.
+ * @param {boolean}  compact  When true (the widget panel): the currency symbol before each
+ *                            amount, and the description on its own line under the row.
  */
 export default function SuggestedAmountsEditor( {
 	items,

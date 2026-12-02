@@ -5,6 +5,7 @@ import { getDefaultSettings, getElement } from '../fields/FieldRegistry';
 import { carryStyleSettings } from '../utils/styleControls';
 import { applyOperations } from '../ai/operationExecutor';
 import { opensOnTemplates } from '../utils/initialTab';
+import { goalFieldValue } from '../utils/campaignGoal';
 
 /**
  * Campaign builder state — useReducer store.
@@ -34,9 +35,33 @@ import { opensOnTemplates } from '../utils/initialTab';
  * popup payment form). An existing campaign whose load fails goes back to THIS,
  * never to the add-on defaults — those are for new campaigns only.
  */
+/**
+ * Meta with the values the server stored, for the keys it answered as a string.
+ * The same object when nothing differs, so an unchanged save re-renders nothing.
+ *
+ * @param {Object} meta   Editor meta.
+ * @param {Object} stored Key → stored value (undefined = the server did not say).
+ * @return {Object} Meta.
+ */
+function withStoredMeta( meta, stored ) {
+	let next = meta;
+	Object.keys( stored ).forEach( ( key ) => {
+		const value = stored[ key ];
+		if ( typeof value === 'string' && value !== ( meta?.[ key ] ?? '' ) ) {
+			next = { ...next, [ key ]: value };
+		}
+	} );
+
+	return next;
+}
+
 export const BASE_META = {
 	title: '',
 	bpc_goal_amount: '',
+	// What the goal counts: 'amount' (money), 'donors' or 'donations'. The two
+	// count goals use `bpc_goal_count` (utils/campaignGoal.js).
+	bpc_goal_type: 'amount',
+	bpc_goal_count: '',
 	bpc_end_date: '',
 	bpc_status: 'active',
 	bpc_close_on_goal: 0,
@@ -82,6 +107,8 @@ export const initialState = {
 	viewUrl: '',
 	// True once the campaign has an approved donation: Settings locks its currency.
 	currencyLocked: false,
+	// The loaded campaign's stats (raised total, donor and donation counts).
+	stats: null,
 	isInitializing: false,
 	// AI-change reversibility + change highlighting.
 	aiUndoStack: [], // stack of { layout, meta } snapshots BEFORE each AI turn (undo target)
@@ -185,11 +212,47 @@ const mintColumnId = () => 'col_' + uuidv4().slice( 0, 8 );
  * Column ids are kept when well-formed and unique in both modes, which is what
  * templates always relied on.
  *
+ * **An echoed element never gains a setting it did not have.** Defaults are for
+ * a new element. For an element that keeps its id and is in `current` (the
+ * layout the model was shown) with the same type, a default is merged only for
+ * a key the stored element already holds; a key the model sent is always kept.
+ * Otherwise an edit as ordinary as "shorten the title" switched on every
+ * setting added since the element was saved: a Donate Amount element saved
+ * before `show_descriptions` existed has no such key (the renderer reads that
+ * as off), and the echo turned it on, printing descriptions the owner never
+ * read on the live page.
+ *
  * @param {Array}   columns        Raw columns.
  * @param {boolean} keepElementIds Keep echoed element ids (see above).
+ * @param {Array}   current        The layout's columns before the replacement.
  * @return {Array} Normalized columns.
  */
-function normalizeColumns( columns, keepElementIds ) {
+function normalizeColumns( columns, keepElementIds, current = [] ) {
+	const storedById = new Map();
+	( current ?? [] ).forEach( ( col ) =>
+		( col?.elements ?? [] ).forEach( ( el ) => {
+			if ( el?.id && ! storedById.has( el.id ) ) {
+				storedById.set( el.id, el );
+			}
+		} )
+	);
+
+	// The defaults an element gets: all of them when it is new, and only the
+	// keys it already holds when it is an echo of a stored element.
+	const defaultsFor = ( el, kept ) => {
+		const defaults = getDefaultSettings( el?.type ) ?? {};
+		const stored = kept ? storedById.get( el?.id ) : undefined;
+		if ( ! stored || stored.type !== el?.type ) {
+			return defaults;
+		}
+		const held = stored.settings ?? {};
+		return Object.fromEntries(
+			Object.entries( defaults ).filter( ( [ key ] ) =>
+				Object.prototype.hasOwnProperty.call( held, key )
+			)
+		);
+	};
+
 	const keptElementIds = new Set();
 	const keep = columns.map( ( col ) =>
 		( col?.elements ?? [] ).map( ( el ) => {
@@ -226,8 +289,9 @@ function normalizeColumns( columns, keepElementIds ) {
 					: mintUnique( mintElementId, takenElementIds ),
 				// Merge registry defaults under the explicit settings so keys the
 				// template / model omits (e.g. headline) fall back to element defaults.
+				// An echo of a stored element gets only the defaults it already holds.
 				settings: {
-					...getDefaultSettings( el?.type ),
+					...defaultsFor( el, keep[ c ][ e ] ),
 					...( el?.settings ?? {} ),
 				},
 			} ) ),
@@ -249,10 +313,11 @@ function freshIds( columns ) {
  * AI whole-page replacement: echoed element ids survive (see normalizeColumns).
  *
  * @param {Array} columns Columns from a `set_layout` operation.
+ * @param {Array} current The layout's columns before the replacement.
  * @return {Array} Normalized columns.
  */
-function stableIds( columns ) {
-	return normalizeColumns( columns, true );
+function stableIds( columns, current = [] ) {
+	return normalizeColumns( columns, true, current );
 }
 
 function updateColumn( columns, columnId, updater ) {
@@ -329,6 +394,15 @@ function baseReducer( state, action ) {
 					BASE_META.bpc_suggested_amounts;
 			}
 
+			// No goal is an empty field, not "0": the server answers a number for
+			// both targets, and 0 in the field read as a value somebody typed.
+			loadedMeta.bpc_goal_amount = goalFieldValue(
+				loadedMeta.bpc_goal_amount
+			);
+			loadedMeta.bpc_goal_count = goalFieldValue(
+				loadedMeta.bpc_goal_count
+			);
+
 			return {
 				...state,
 				// Over BASE_META, not state.meta: an add-on's new-campaign defaults
@@ -348,6 +422,9 @@ function baseReducer( state, action ) {
 				postStatus: action.postStatus || 'draft',
 				viewUrl: action.viewUrl || '',
 				currencyLocked: !! action.currencyLocked,
+				// Raised total and counts as the server last answered them: the
+				// Settings tab reads them to say when the goal closed the campaign.
+				stats: action.stats ?? null,
 				isInitializing: false,
 				// Loading a campaign starts a fresh history — you must not be able to
 				// undo/redo into a different campaign's state.
@@ -614,7 +691,10 @@ function baseReducer( state, action ) {
 			// cannot echo them: keep each surviving element's own.
 			const columns = carryStyleSettings(
 				state.layout?.columns ?? [],
-				stableIds( migrated.columns || [] ),
+				stableIds(
+					migrated.columns || [],
+					state.layout?.columns ?? []
+				),
 				// `?.()`: some Jest suites mock FieldRegistry without getElement.
 				( type ) => getElement?.( type )?.settingsSchema
 			);
@@ -782,14 +862,17 @@ function baseReducer( state, action ) {
 					'currencyLocked' in action
 						? !! action.currencyLocked
 						: state.currencyLocked,
-				// The stored currency replaces the editor's when the server answered one and
-				// nothing was edited during the request, so a refused change does not linger
-				// and a newer pick is never overwritten.
+				stats: 'stats' in action ? action.stats ?? null : state.stats,
+				// What the server stored replaces what the editor holds, for the keys
+				// the server can change or refuse (a currency change after a donation
+				// arrived, a class list it cleaned). Only when nothing was edited during
+				// the request, so a newer value is never overwritten.
 				meta:
-					typeof action.currency === 'string' &&
-					action.revision === ( state.revision ?? 0 ) &&
-					action.currency !== ( state.meta?.bpc_currency ?? '' )
-						? { ...state.meta, bpc_currency: action.currency }
+					action.revision === ( state.revision ?? 0 )
+						? withStoredMeta( state.meta, {
+								bpc_currency: action.currency,
+								bpc_css_class: action.cssClass,
+						  } )
 						: state.meta,
 			};
 

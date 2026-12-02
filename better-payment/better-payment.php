@@ -2,10 +2,10 @@
 
 /**
  * Plugin Name: Better Payment
- * Description: Better Payment allows you to automate payment transactions to manage donations, make payments, sell products, and more on your Elementor and Gutenberg website.
- * Plugin URI: https://wpdeveloper.com/
+ * Description: Build AI-powered fundraising campaigns, donation forms and payment forms with Stripe, PayPal and Paystack. Works with Elementor and Gutenberg.
+ * Plugin URI: https://betterpayment.co/
  * Author: WPDeveloper
- * Version: 2.5.1
+ * Version: 2.5.2
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author URI: https://wpdeveloper.com/
@@ -36,7 +36,7 @@ final class Better_Payment {
      * @var string
      * @since 0.0.1
      */
-    const version = '2.5.1';
+    const version = '2.5.2';
 
     /**
      * Class construcotr
@@ -364,6 +364,9 @@ add_action('wp_loaded', function () {
         better_payment_migrator();
         update_option('better_payment_version', BETTER_PAYMENT_VERSION);
     }
+
+    // Once per site, not per version: index `campaign_id` for reports grouped by campaign.
+    Better_Payment\Lite\Classes\Migrator::maybe_add_campaign_index();
 
     // Once per site, not per version: WooCommerce rows written in site time → UTC.
     Better_Payment\Lite\Classes\PaymentDateMigration::maybe_run();

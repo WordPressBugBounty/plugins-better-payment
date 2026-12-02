@@ -597,6 +597,7 @@ $bp-v3-icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 	.bp-summary-headline,
 	.bp-donate-headline,
 	.bp-progress-headline,
+	.bp-countdown-headline,
 	.bp-social-headline {
 		font-family: var(--bp-v3-font-body);
 		font-size: 12px;
@@ -605,6 +606,63 @@ $bp-v3-icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 		letter-spacing: 0.12em;
 		color: var(--bp-v3-muted);
 		margin: 0 0 14px;
+	}
+
+	.bp-amount-description {
+		color: var(--bp-v3-muted);
+		font-size: 13.5px;
+	}
+
+	// ── Countdown ─────────────────────────────────────────────────────────────
+	// The same tiles as the figures, on the theme's tokens. Nothing animates.
+	.bp-countdown-units {
+		gap: var(--bp-v3-tile-gap, 8px);
+	}
+
+	.bp-countdown-unit {
+		min-width: 68px;
+		padding: 14px 10px 12px;
+		background: var(--bp-v3-tile-bg, var(--bp-v3-soft));
+		border: 1px solid transparent;
+		border-radius: var(--bp-v3-radius-sm);
+	}
+
+	.bp-countdown-value {
+		font-family: var(--bp-v3-font-display);
+		font-size: 28px;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		color: var(--bp-v3-ink);
+		margin: 0 0 4px;
+	}
+
+	.bp-countdown-label {
+		font-size: 11px;
+		font-weight: 650;
+		letter-spacing: 0.1em;
+		color: var(--bp-v3-muted);
+	}
+
+	.bp-campaign-countdown--inline {
+		.bp-countdown-units {
+			gap: 6px 18px;
+		}
+
+		.bp-countdown-unit {
+			min-width: 0;
+			padding: 0;
+			background: none;
+			border: 0;
+			border-radius: 0;
+		}
+
+		.bp-countdown-value {
+			margin: 0;
+		}
+	}
+
+	.bp-countdown-ended {
+		color: var(--bp-v3-muted);
 	}
 
 	// ── Photo ─────────────────────────────────────────────────────────────────

@@ -21,7 +21,10 @@ class MetaBox extends Controller {
      */
     private static function meta_fields(): array {
         return apply_filters( 'better_payment/campaign/meta_fields', [
-            '_bpc_goal_amount'       => 'floatval',
+            '_bpc_goal_amount'       => [ CampaignGoal::class, 'sanitize_amount' ],
+            // What the goal counts (money, donors or donations) and the count target (CampaignGoal).
+            '_bpc_goal_type'         => [ CampaignGoal::class, 'sanitize_type' ],
+            '_bpc_goal_count'        => [ CampaignGoal::class, 'sanitize_count' ],
             '_bpc_end_date'          => 'sanitize_text_field',
             '_bpc_suggested_amounts' => [ self::class, 'sanitize_amounts_array' ],
             '_bpc_allow_custom_amount' => 'absint',
@@ -33,7 +36,7 @@ class MetaBox extends Controller {
             '_bpc_closed_message'    => 'sanitize_textarea_field',
             '_bpc_color_primary'     => 'sanitize_hex_color',
             '_bpc_color_background'   => 'sanitize_hex_color',
-            '_bpc_css_class'         => 'sanitize_html_class',
+            '_bpc_css_class'         => [ self::class, 'sanitize_css_classes' ],
             '_bpc_template_key'      => 'sanitize_text_field',
             // Stamped at creation; changes only while the campaign has no donation (CampaignCurrency).
             CampaignCurrency::META_KEY => [ CampaignCurrency::class, 'sanitize' ],
@@ -88,6 +91,10 @@ class MetaBox extends Controller {
             // same thing save_from_array() does.
             update_post_meta( $post_id, $key, wp_slash( $value ) );
         }
+
+        // The cached stats carry the goal and the progress towards it (CampaignStats): a new
+        // goal, goal type or end date must not wait for the cache to expire.
+        CampaignStats::bust_cache( $post_id );
     }
 
     /**
@@ -123,6 +130,10 @@ class MetaBox extends Controller {
                 update_post_meta( $post_id, $key, $value );
             }
         }
+
+        // The cached stats carry the goal and the progress towards it (CampaignStats): a new
+        // goal, goal type or end date must not wait for the cache to expire.
+        CampaignStats::bust_cache( $post_id );
     }
 
     /**
@@ -138,12 +149,16 @@ class MetaBox extends Controller {
         // Cast integer/float meta so JS receives 0/1 (not "0"/"1" strings) —
         // get_post_meta always returns strings; "0" is truthy in JS which breaks boolean checks.
         $result['bpc_allow_custom_amount'] = (int) ( $result['bpc_allow_custom_amount'] ?? 1 );
-        $result['bpc_goal_amount']         = (float) ( $result['bpc_goal_amount'] ?? 0 );
+        // A negative goal stored before the sanitizer refused it reads as no goal.
+        $result['bpc_goal_amount']         = CampaignGoal::sanitize_amount( $result['bpc_goal_amount'] ?? 0 );
+        // Never saved (every campaign from before 2.5.2) → an amount goal, as it always was.
+        $result['bpc_goal_type']           = CampaignGoal::sanitize_type( $result['bpc_goal_type'] ?? '' );
+        $result['bpc_goal_count']          = CampaignGoal::sanitize_count( $result['bpc_goal_count'] ?? 0 );
         $result['bpc_minimum_amount']      = '' !== ( $result['bpc_minimum_amount'] ?? '' )
             ? (float) $result['bpc_minimum_amount']
             : '';
         $result['bpc_form_page_id']        = (int) ( $result['bpc_form_page_id'] ?? 0 );
-        $result['bpc_css_class']           = (string) ( $result['bpc_css_class'] ?? '' );
+        $result['bpc_css_class']           = self::sanitize_css_classes( $result['bpc_css_class'] ?? '' );
         // Lifecycle (CampaignLifecycle): never saved → active, close-on-goal off, default message.
         $result['bpc_status']              = CampaignLifecycle::normalize_status( $result['bpc_status'] ?? '' );
         $result['bpc_close_on_goal']       = (int) ( $result['bpc_close_on_goal'] ?? 0 ) ? 1 : 0;
@@ -202,6 +217,35 @@ class MetaBox extends Controller {
     }
 
     // ------------------------------------------------------------------ helpers
+
+    /**
+     * The campaign's own CSS classes (Settings → Custom CSS Class): one or more class
+     * names separated by spaces, each sanitized on its own.
+     *
+     * `sanitize_html_class()` on the whole value removed the spaces, so "hero dark-mode"
+     * was stored as one class, "herodark-mode", that no stylesheet names. The renderer
+     * (RendererService::css_class_attr()) always printed a list.
+     *
+     * @since 2.5.2
+     *
+     * @param mixed $value Raw value.
+     * @return string Class names separated by one space, without duplicates.
+     */
+    public static function sanitize_css_classes( $value ): string {
+        if ( ! is_string( $value ) ) {
+            return '';
+        }
+
+        $classes = [];
+        foreach ( preg_split( '/\s+/', trim( $value ) ) as $class ) {
+            $class = sanitize_html_class( $class );
+            if ( '' !== $class ) {
+                $classes[] = $class;
+            }
+        }
+
+        return implode( ' ', array_unique( $classes ) );
+    }
 
     public static function sanitize_amounts_array( $value ): string {
         if ( is_array( $value ) ) {

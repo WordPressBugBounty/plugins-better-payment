@@ -36,6 +36,9 @@ export const horizontalPopupOffset = ( {
 		if ( left + popupWidth > high ) {
 			left = Math.max( low, high - popupWidth );
 		}
+		// A trigger that is itself left of the page (a row scrolled
+		// sideways on a phone) must not take the popup with it.
+		left = Math.max( left, low );
 	}
 
 	return left - triggerLeft;
@@ -63,6 +66,38 @@ export const contentBounds = () => {
 		),
 		maxRight: document.documentElement.clientWidth || window.innerWidth,
 	};
+};
+
+/**
+ * Bring an opened popup wholly onto the screen.
+ *
+ * A popup hangs below its trigger, so with the trigger low on the screen its
+ * foot is under the fold: on a phone the date popup's Apply could only be
+ * reached by scrolling, with nothing to say it was there. Nothing moves when the
+ * popup is already in view.
+ *
+ * @param {Element|null} popup The popup.
+ * @return {boolean} Whether the page was scrolled.
+ */
+export const revealPopup = ( popup ) => {
+	if ( ! popup || typeof popup.scrollIntoView !== 'function' ) {
+		return false;
+	}
+	const rect = popup.getBoundingClientRect();
+	const height =
+		window.innerHeight || document.documentElement.clientHeight || 0;
+	if ( rect.top >= 0 && rect.bottom <= height ) {
+		return false;
+	}
+	const still = window.matchMedia?.(
+		'(prefers-reduced-motion: reduce)'
+	)?.matches;
+	popup.scrollIntoView( {
+		block: 'nearest',
+		inline: 'nearest',
+		behavior: still ? 'auto' : 'smooth',
+	} );
+	return true;
 };
 
 /**

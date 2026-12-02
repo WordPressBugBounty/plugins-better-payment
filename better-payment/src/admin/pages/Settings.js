@@ -7,6 +7,7 @@ import stripeLogo from './../images/st.svg';
 import paystackLogo from './../images/pay.svg';
 import FooterCards from '../components/settings/FooterCards';
 import McpSettings from '../components/settings/McpSettings';
+import SelectMenu from '../components/settings/SelectMenu';
 import General from '../svg/General';
 import Admin from '../svg/Admin';
 import Customer from '../svg/Customer';
@@ -20,9 +21,12 @@ import {
 	PAYPAL_REFUND_CREDENTIALS_SETTINGS_FILTER,
 	SETTINGS_TABS_FILTER,
 	settingsTabsFrom,
+	SETTINGS_SLOTS,
+	STRIPE_SETTINGS_SECTION_FILTER,
 	groupSettingsTabs,
 } from '../utils/proHandoff';
 import { roleOptions } from '../utils/roleOptions';
+import { currencyMenuOptions } from '../utils/selectMenu';
 
 const Settings = () => {
 	// Seeded from the last SAVED settings, not only the page-load blob: the admin
@@ -30,10 +34,12 @@ const Settings = () => {
 	// utils/savedSettings.js.
 	const [ settings, setSettings ] = useState( readSavedSettings );
 	const [ savedSettings, setSavedSettings ] = useState( readSavedSettings );
-	// `?? {}` because the currency <select> below maps over this unguarded: the
-	// global is optional-chained here, so a missing one made `Object.keys(undefined)`
-	// throw and took the whole page down rather than rendering an empty list.
+	// `?? {}` because the Currency menu below lists this: the global is
+	// optional-chained here, so a missing one must give an empty list, never a
+	// page that throws.
 	const currencies = window.betterPaymentAdmin?.currencies ?? {};
+	// Code => name, for the menu's labels. Absent, the menu lists the codes.
+	const currencyNames = window.betterPaymentAdmin?.currencyNames ?? {};
 	const [ saving, setSaving ] = useState( false );
 	const [ activeTab, setActiveTab ] = useState( 'general' );
 	const [ adminAdditional, setAdminAdditional ] = useState( false );
@@ -99,7 +105,9 @@ const Settings = () => {
 	// a free install registers none.
 	const [ addonTabs ] = useState( () =>
 		settingsTabsFrom(
-			applyFilters( SETTINGS_TABS_FILTER, [] ),
+			applyFilters( SETTINGS_TABS_FILTER, [], {
+				slots: SETTINGS_SLOTS,
+			} ),
 			builtInTabIds
 		)
 	);
@@ -133,9 +141,22 @@ const Settings = () => {
 	const registerAddonSave = ( id ) => ( save ) => {
 		addonSaves.current[ id ] = typeof save === 'function' ? save : null;
 	};
+	// A block an add-on draws inside a built-in section (the Stripe section's slot) owns its data
+	// too. Its save runs after Lite's own, while that section is open.
+	const sectionSaves = useRef( {} );
+	const registerStripeSectionSave = useRef( ( save ) => {
+		sectionSaves.current.stripe = typeof save === 'function' ? save : null;
+	} ).current;
 	const handleHeaderSave = () => {
 		if ( ! addonTabs.some( ( tab ) => tab.id === activeTab ) ) {
-			handleSaveSettings();
+			const sectionSave = sectionSaves.current[ activeTab ];
+			const saved = handleSaveSettings();
+
+			if ( sectionSave ) {
+				Promise.resolve( saved )
+					.then( () => sectionSave() )
+					.catch( () => {} );
+			}
 			return;
 		}
 
@@ -178,6 +199,16 @@ const Settings = () => {
 		} );
 	const paypalLiveRefundCredentials = renderPayPalRefundCredentials( 'live' );
 	const paypalTestRefundCredentials = renderPayPalRefundCredentials( 'test' );
+
+	// An add-on's block at the end of the Stripe section. A free install draws nothing.
+	const stripeSettingsSection = applyFilters(
+		STRIPE_SETTINGS_SECTION_FILTER,
+		null,
+		{
+			active: activeTab === 'stripe',
+			registerSave: registerStripeSectionSave,
+		}
+	);
 
 	return (
 		<div className="tab-content bp-tab_active" id="setting">
@@ -482,7 +513,10 @@ const Settings = () => {
 									>
 										<div className="bp-flex justify-content-space_between align-items_center margin-bottom_20 bp-general_features">
 											<div className="bp-text_wrapper">
-												<h4 className="bp-font_ibm bp-content_header">
+												<h4
+													id="bp-setting-currency-label"
+													className="bp-font_ibm bp-content_header"
+												>
 													{ ' ' }
 													{ __(
 														'Currency',
@@ -509,39 +543,29 @@ const Settings = () => {
 													</a>
 												</p>
 											</div>
-											<div className="bp-content_wrapper">
-												<select
-													name="currency"
-													className="bp-font_ibm fx-4"
+											<div className="bp-content_wrapper bp-content_wrapper--menu">
+												<SelectMenu
 													id="currency"
-													onChange={ ( e ) =>
-														handleSettingChange(
-															'better_payment_settings_general_general_currency',
-															e.target.value
-														)
-													}
+													labelledBy="bp-setting-currency-label"
+													options={ currencyMenuOptions(
+														currencies,
+														currencyNames
+													) }
 													value={
 														settings?.better_payment_settings_general_general_currency ||
 														''
 													}
-												>
-													<option value="" disabled>
-														{ __(
-															'Select Currency',
-															'better-payment'
-														) }
-													</option>
-													{ Object.keys(
-														currencies
-													).map( ( key ) => (
-														<option
-															key={ key }
-															value={ key }
-														>
-															{ key }
-														</option>
-													) ) }
-												</select>
+													placeholder={ __(
+														'Select Currency',
+														'better-payment'
+													) }
+													onChange={ ( value ) =>
+														handleSettingChange(
+															'better_payment_settings_general_general_currency',
+															value
+														)
+													}
+												/>
 											</div>
 										</div>
 
@@ -1345,6 +1369,8 @@ const Settings = () => {
 												</div>
 											</form>
 										</div>
+
+										{ stripeSettingsSection }
 									</div>
 
 									<div
@@ -1992,41 +2018,49 @@ const Settings = () => {
 														</label>
 													</div>
 													<div className=" margin-bottom_20 bp-form_content">
-														<label className="bp-font_ibm  bp-content_header">
+														<label
+															id="bp-setting-send-as-label"
+															htmlFor="bp-setting-send-as"
+															className="bp-font_ibm  bp-content_header"
+														>
 															{ __(
 																'Send As',
 																'better-payment'
 															) }
 														</label>
-														<div className="margin-bottom_8 bp-down-arrow-select-wrapper">
-															<select
-																className=" bp-font_ibm fx-4 margin-0 bp-form_control bp-down-arrow"
+														<div className="margin-bottom_8">
+															<SelectMenu
+																id="bp-setting-send-as"
+																labelledBy="bp-setting-send-as-label"
+																options={ [
+																	{
+																		value: 'html',
+																		label: __(
+																			'Html',
+																			'better-payment'
+																		),
+																	},
+																	{
+																		value: 'plain',
+																		label: __(
+																			'Plain',
+																			'better-payment'
+																		),
+																	},
+																] }
 																value={
-																	settings?.better_payment_settings_general_email_send_as
+																	settings?.better_payment_settings_general_email_send_as ||
+																	'html'
 																}
 																onChange={ (
-																	e
+																	value
 																) =>
 																	handleSettingChange(
 																		'better_payment_settings_general_email_send_as',
-																		e.target
-																			.value
+																		value
 																	)
 																}
-															>
-																<option value="html">
-																	{ __(
-																		'Html',
-																		'better-payment'
-																	) }
-																</option>
-																<option value="plain">
-																	{ __(
-																		'Plain',
-																		'better-payment'
-																	) }
-																</option>
-															</select>
+															/>
 														</div>
 														<label className="bp-font_ibm fx-6 bp-form_control-info bp-content_sub-header">
 															{ __(
@@ -2306,41 +2340,49 @@ const Settings = () => {
 														</label>
 													</div>
 													<div className=" margin-bottom_20 bp-form_content">
-														<label className="bp-font_ibm  bp-content_header">
+														<label
+															id="bp-setting-send-as-customer-label"
+															htmlFor="bp-setting-send-as-customer"
+															className="bp-font_ibm  bp-content_header"
+														>
 															{ __(
 																'Send As',
 																'better-payment'
 															) }
 														</label>
-														<div className="margin-bottom_8 bp-down-arrow-select-wrapper">
-															<select
-																className=" bp-font_ibm fx-4 margin-0 bp-form_control bp-down-arrow"
+														<div className="margin-bottom_8">
+															<SelectMenu
+																id="bp-setting-send-as-customer"
+																labelledBy="bp-setting-send-as-customer-label"
+																options={ [
+																	{
+																		value: 'html',
+																		label: __(
+																			'Html',
+																			'better-payment'
+																		),
+																	},
+																	{
+																		value: 'plain',
+																		label: __(
+																			'Plain',
+																			'better-payment'
+																		),
+																	},
+																] }
 																value={
-																	settings?.better_payment_settings_general_email_send_as_customer
+																	settings?.better_payment_settings_general_email_send_as_customer ||
+																	'html'
 																}
 																onChange={ (
-																	e
+																	value
 																) =>
 																	handleSettingChange(
 																		'better_payment_settings_general_email_send_as_customer',
-																		e.target
-																			.value
+																		value
 																	)
 																}
-															>
-																<option value="html">
-																	{ __(
-																		'Html',
-																		'better-payment'
-																	) }
-																</option>
-																<option value="plain">
-																	{ __(
-																		'Plain',
-																		'better-payment'
-																	) }
-																</option>
-															</select>
+															/>
 														</div>
 														<label className="bp-font_ibm fx-6 bp-form_control-info bp-content_sub-header">
 															{ __(
@@ -2476,51 +2518,35 @@ const Settings = () => {
 													key={ key }
 												>
 													<div className="bp-text_wrapper">
-														<h4 className="bp-font_ibm bp-content_header">
+														<h4
+															id={ `${ key }-label` }
+															className="bp-font_ibm bp-content_header"
+														>
 															{ title }
 														</h4>
 														<p className="bp-font_ibm fx-5 bp-content_sub-header">
 															{ description }
 														</p>
 													</div>
-													<div className="bp-content_wrapper">
-														<select
-															className="bp-font_ibm fx-4"
+													<div className="bp-content_wrapper bp-content_wrapper--menu">
+														<SelectMenu
+															id={ key }
+															labelledBy={ `${ key }-label` }
+															options={ options }
 															value={
 																settings?.[
 																	key
 																] || fallback
 															}
-															onChange={ ( e ) =>
+															onChange={ (
+																value
+															) =>
 																handleSettingChange(
 																	key,
-																	e.target
-																		.value
+																	value
 																)
 															}
-														>
-															{ Object.entries(
-																options
-															).map(
-																( [
-																	value,
-																	label,
-																] ) => (
-																	<option
-																		key={
-																			value
-																		}
-																		value={
-																			value
-																		}
-																	>
-																		{
-																			label
-																		}
-																	</option>
-																)
-															) }
-														</select>
+														/>
 													</div>
 												</div>
 											);
@@ -2689,51 +2715,61 @@ const Settings = () => {
 
 										<form action="#">
 											<div className="margin-bottom_20 bp-form_content">
-												<label className="bp-font_ibm bp-content_header">
+												<label
+													id="bp-setting-ai-provider-label"
+													htmlFor="bp-setting-ai-provider"
+													className="bp-font_ibm bp-content_header"
+												>
 													{ __(
 														'AI Provider',
 														'better-payment'
 													) }
 												</label>
-												<div className="margin-bottom_8 bp-down-arrow-select-wrapper">
-													<select
-														className="bp-font_ibm fx-4 margin-0 bp-form_control bp-down-arrow"
+												<div className="margin-bottom_8">
+													<SelectMenu
+														id="bp-setting-ai-provider"
+														labelledBy="bp-setting-ai-provider-label"
+														options={ [
+															{
+																value: 'openai',
+																label: __(
+																	'OpenAI',
+																	'better-payment'
+																),
+															},
+															{
+																value: 'claude',
+																label: __(
+																	'Claude (Anthropic)',
+																	'better-payment'
+																),
+															},
+															{
+																value: 'gemini',
+																label: __(
+																	'Google Gemini',
+																	'better-payment'
+																),
+															},
+															{
+																value: 'openrouter',
+																label: __(
+																	'OpenRouter',
+																	'better-payment'
+																),
+															},
+														] }
 														value={
 															settings?.better_payment_settings_ai_provider ||
 															'openai'
 														}
-														onChange={ ( e ) =>
+														onChange={ ( value ) =>
 															handleSettingChange(
 																'better_payment_settings_ai_provider',
-																e.target.value
+																value
 															)
 														}
-													>
-														<option value="openai">
-															{ __(
-																'OpenAI',
-																'better-payment'
-															) }
-														</option>
-														<option value="claude">
-															{ __(
-																'Claude (Anthropic)',
-																'better-payment'
-															) }
-														</option>
-														<option value="gemini">
-															{ __(
-																'Google Gemini',
-																'better-payment'
-															) }
-														</option>
-														<option value="openrouter">
-															{ __(
-																'OpenRouter',
-																'better-payment'
-															) }
-														</option>
-													</select>
+													/>
 												</div>
 												<label className="bp-font_ibm fx-6 bp-form_control-info bp-content_sub-header">
 													{ __(

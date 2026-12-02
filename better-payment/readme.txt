@@ -3,211 +3,256 @@ Contributors: wpdevteam, re_enter_rupok, asif2bd, fuadragib, rahatsheikhleon
 Donate link: https://wpdeveloper.com
 Tags: donation, fundraising, donate, charity, crowdfunding
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.1
+Stable tag: 2.5.2
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Accept payments, donations and subscriptions, run fundraising campaigns and sell products on your Elementor and Gutenberg website.
+Build AI-powered fundraising campaigns, donation forms and payment forms with Stripe, PayPal and Paystack. Works with Elementor and Gutenberg.
 
 == Description ==
 
-**Transform your WordPress payment process with the leading plugin, [Better Payment](https://wpdeveloper.com/better-payment/) which comes with versatile payment form styles, unlimited customization, and fundraising platform.**
+**[Better Payment](https://wpdeveloper.com/better-payment/) is a WordPress donation plugin and fundraising campaign builder. Build a fundraising campaign page with a goal and a progress bar, add a donation form or a payment form to any page, and accept donations and payments through Stripe, PayPal and Paystack.**
 
-Better Payment allows you to manage your own website payments with one click, without any hassle. With seamless integration with Elementor & Gutenberg, your customers can pay through PayPal, Stripe, Paystack; skipping the long checkout process. 💳
+Better Payment works with Elementor and with the block editor (Gutenberg). You do not need WooCommerce, a cart or a checkout page.
 
-👉Simply by clicking the pay button, customers can complete their transactions for donations, subscriptions, fundraising, membership, eCommerce products, and the list goes on. You can easily send personalized success messages to customers without any coding. Also, retrieve all the payment history instantly at any time you want. 💰
+There is no platform fee and no commission, in the free plugin or in Pro. Your payment gateway's processing fees still apply.
 
-## ⚙️ ELEMENTOR & GUTENBERG COMPATIBILITY
-Better Payment is fully compatible with Elementor & Gutenberg. You can make tweaks to the way you want to your Better Payment form. Also, you can integrate with Elementor Form and make the appearance of the payment form more stunning.
+Better Payment is built for nonprofits, charities and NGOs; churches, mosques and other religious organizations that collect tithes, offerings, zakat or sadaqah; schools, clubs and community groups; medical, emergency, animal rescue and environmental fundraisers; and creators, freelancers and small businesses that need a simple payment form.
 
-## ✨ CREATE CAMPAIGNS WITH CAMPAIGN BUILDER
-Better Payment’s Campaign Builder makes it easy to create fundraising campaigns without any hassle. You can start from scratch or simply pick a ready-made template and customize it the way you want. Whether it’s for a cause, event, or fundraising goal, you get full flexibility to build a campaign that fits your needs in just a few steps.
+## Fundraising Campaign Builder
 
-## 🔄 COLLECT RECURRING PAYMENTS ON WOOCOMMERCE IN ONE CLICK
-Better Payment brings **WooCommerce subscriptions** and **recurring payments** to your store through the secure Stripe gateway. Turn any regular WooCommerce product into a subscription in a few clicks, set the billing cycle you want, and let Better Payment charge your customers automatically on schedule.
+The Campaign Builder is a visual drag-and-drop builder for fundraising campaigns. You see the real campaign page while you edit it.
 
-No separate product type is needed. You configure everything on the same product screen you already use.
+- **Fundraising goal and progress bar.** Set the goal as an amount, a number of donors or a number of donations. Show the amount raised, the number of donors, the percentage funded and the days left.
+- **Suggested donation amounts**, each with an optional description, a custom amount and a minimum donation.
+- **Donate button** that takes donors to your donation form page.
+- **11 campaign widgets.** Title, description, photo, progress bar, countdown, campaign summary, donation amounts, donate button, organizer, social sharing and social links.
+- **End date and automatic closing.** A campaign closes after its end date, when you close it or, if you choose, when it reaches its goal.
+- **A currency for each campaign.** Totals are never added across currencies.
+- **Style controls** for widths, colors, typography, borders, shadows and spacing.
+- **Mobile ready**, with a Donate bar on phones.
+- **Two ways to publish:** the campaign's own page, or the Campaign block on any page.
 
-## 🛠️ ONE-CLICK STRIPE PAYMENT INTEGRATION
-Better Payment lets you easily integrate your Stripe account into your website with one click. You will get a Stripe Elements Checkout option with a securely embedded feature, an on-site checkout option, etc.
+Use a campaign for a charity appeal, a donation-based crowdfunding campaign or a membership drive.
 
-Additionally, Better Payment provides credit cards, American Express, Visa, Master Card, and other payment methods as ways to complete the transaction.
+## AI Campaign Builder
 
-## 🔌 PAYPAL PAYMENT GATEWAY INTEGRATION
-Better Payment gives you another integration option; it offers a PayPal payment gateway, where you can easily connect your PayPal account and start accepting payments and donations.
+Describe your cause and the AI Assistant builds the fundraising campaign for you: the layout, the headline, the story and the donation amounts.
 
-https://youtu.be/Mwg7bjP-ISA?si=93QpysX_T2GryJ0i
+- Create a full campaign from one prompt or from a guided setup
+- Edit a campaign by chat: "shorten the story", "add a progress bar"
+- Rewrite, shorten or improve the text of a single widget
+- Get a review of your campaign and apply the suggestions you want
+- Generate campaign images with OpenAI or Google Gemini
+- Undo and redo every AI change
 
-## 🏆 COMPLETE PAYMENT DIRECTLY WITH PAYSTACK
-With Better Payment, you can effortlessly integrate with Paystack to donate & collect money in a quick and simple process. It is an easy process to set up a Paystack account with Better Payment.
+The AI Assistant is optional and off by default. It works with your own API key from OpenAI, Anthropic (Claude), Google Gemini or OpenRouter. No payment or donor data is sent to the AI provider.
 
-## 💷 MULTIPLE CURRENCY SUPPORT
-You can easily set up multiple currencies in Better Payment to facilitate your customers’ complete payments in their currency, regardless of where your business is set. At present, Better Payment supports 22+ global currencies.
+## Fundraising Campaign Templates
 
-## 🎨 ONE PLUGIN WITH VERSATILE PAYMENT FORM TEMPLATES
-Whether you want to add a simple payment form to your website or manage donation and product payments, you can do all with Better Payment. It offers a variety of payment form styles.
+Start from a ready-made fundraising template and customize every part of it.
 
-### 🖌️ GENERAL FORM STYLES [FREE]
-For general purposes, you can design custom payment forms with these beautiful general layouts, showing a custom name, email, payment amount, and total payment summaries. You can adjust the height, width, margin, etc.
+- 8 free campaign templates: refugee relief, medical emergency, child healthcare, disaster relief, student fund, animal rescue, tree plantation and club membership
+- A live preview of every template before you choose it
+- Blank one-column, two-column and custom layouts
 
-### 🖌️ DONATION FORM STYLES [PRO]
-Specially designed for collecting donations in one click from your website. You can add multiple payment amount buttons, custom payment amount buttons, and other additional donation, fundraising, and collecting input fields. 
+## Donation Forms and Payment Forms
 
-### 🖌️ WOO PAYMENT FORM STYLES [PRO]
-Better Payment can be integrated with Woo and collect product payments for available ones. You can pick the product for which you want to make a one-click payment by selecting Woo as the source. You can design and customize the payment forms' appearance easily.
+Add a donation form or a payment form to any page and start accepting payments.
 
-### 🖌️ SUBSCRIPTION FORM STYLES [PRO]
-Enable recurring payments in your payment form and manage subscriptions seamlessly for your product, service or anything. With Better Payment, you can create subscription payment forms with stunning designs and start collecting payments.
+- **Three free form layouts**, each usable as a donation form or a payment form. Layouts made only for donations are part of Pro.
+- **Fixed amount, amount list or custom amount**, with minimum and maximum
+- **Amount from Stripe:** use a Stripe product price as the form amount
+- **Stripe promotion codes**
+- **Success and error pages**, or a redirect to your own thank-you page
+- **Form design:** style the container, fields, amount buttons, pay button and sidebar
+- **Fundraising Campaign widget for Elementor** with three layouts
 
-### 🖌️ FUNDRAISING CAMPAIGN STYLES [FREE+PRO]
-Create a fundraising campaign for a cause and maximize collection with stylish and user-friendly payment form layouts with Better Payment. Manage collections, showcase updates, progress - get all must-have fundraising campaign features.
+## Elementor and Gutenberg
 
-## 🌟 POWERFUL DONATION FORMS AT YOUR FINGERTIPS 🌟
-Interactive design layouts and multiple donation fundraising options come with Better Payment plugin. It is very easy to set up your website checkout with the utmost flexibility at the touch of a finger.
+- **Elementor widgets:** Payment Form, Fundraising Campaign and User Dashboard
+- **Elementor Pro Forms** (requires Elementor Pro): add Stripe, PayPal or Paystack as an action after submit
+- **Gutenberg blocks:** Payment Form, Campaign and User Dashboard
 
-## 🛍️ MANAGE WOOCOMMERCE PAYMENTS EASILY
-If you have an online store built with WooCommerce, then you can create separate purchase forms for each product and place them anywhere you want on your website. Collect WooCommerce payments seamlessly.
+Elementor is optional. The blocks and the Campaign Builder work on any WordPress theme.
 
-## 📧CUSTOM EMAIL NOTIFICATION
-Better Payment allows you to send a notification email to both admin and customer with each transaction.
+## Stripe, PayPal and Paystack
 
-- **Admin notice email:** You can use the ready admin email template and send email notifications to customers for each transaction. You can add additional headers, shortcodes, etc.
-- **Customer notice email:** Customer email address will be auto-populated from the payment form. This email will be used to send email notifications for each transaction. Here you can also add details, shortcodes, etc.
+- **Stripe.** Accept credit and debit card payments through Stripe Checkout.
+- **PayPal.** Enter your PayPal business email and accept PayPal donations and payments.
+- **Paystack.** Accept payments and donations in GHS, KES, NGN, USD and ZAR.
+- **30+ currencies.** Stripe accepts all of them. PayPal accepts most of them, but not AED, BAM, BGN, GHS, KES, NGN, RON, RSD or ZAR. Your gateway account's country can limit this further.
+- **Test mode and live mode** for each payment gateway.
 
-https://youtu.be/tbK8G03QdxE?si=R9MPjU5xQBSBZpHy
+https://youtu.be/Mwg7bjP-ISA
 
-## 💸 TRACK EVERY PAYMENT TRANSACTIONS 
-Better Payment comes with a list of transaction pages for all transactions. This payment plugin has an advanced filter to search transactions based on transaction ID, email, amount, source, and payment dates.
+## Secure by Design
 
-## 🧾 GENERATE TRANSACTION INVOICES
-Send invoices to customers for every transaction they made. One can get invoices via email or print or download PDFs from Better Payment. Data fetched from payment every step will be previewed there.
+Payment amounts, currencies and prices are validated on the server, so values changed in the browser cannot override them. A transaction is marked as paid only after the payment gateway confirms it, and payment attempts are rate-limited.
 
-## ⏬ EXPORT & IMPORT PAYMENT TRANSACTIONS
-Better Payment provides you with a one-stop solution for storing all payment transactions. You can import transactions from other places and export files as well in CSV format.
+## Transactions, Receipts and Emails
 
-## 🥳 DESIGN ERROR & SUCCESS MESSAGE
-After every transaction, whether it is a success or something wrong happened - you can notify your customer directly from your website by designing a custom ‘Thank You’ message, success message with logo, error message, etc. 
+- **Transaction list** with search and filters for status, currency, date, source and campaign
+- **Transaction details**, with mark as completed and delete
+- **CSV export and import**
+- **Receipts** that donors and customers can print
+- **Email notifications** to the admin and to the donor or customer, with your own subject, sender, reply-to, CC, BCC, logo and attachment
 
-## 🔁 MANAGE SUBSCRIPTIONS [PRO]
-Build a unique type of membership site, subscriber site with Better Payment Subscription feature. Better Payment offers direct Stripe integration with its payment forms. So, you can easily create a subscription form, collect subscriptions, check the status and many more.
+https://youtu.be/tbK8G03QdxE
+
+## User Dashboard
+
+The User Dashboard widget and block give logged-in donors and customers a summary and the full list of their own payments.
+
+## WooCommerce Stripe Payments and Subscriptions
+
+- Use Better Payment as a Stripe payment gateway in the WooCommerce checkout, including the Checkout block
+- Turn a simple product into a subscription, with automatic or manual renewals, renewal invoices and subscription emails
+- A Subscriptions tab in My Account, where customers can cancel when you allow it
+- A Subscriptions screen in the admin, a user role for active subscribers and an optional auto-renew switch for customers
+
+## MCP Server for AI Assistants
+
+Better Payment includes an optional Model Context Protocol (MCP) server, off by default. AI assistants such as Claude, ChatGPT, Cursor and VS Code can then read your transactions and manage your campaigns, through an Application Password or OAuth 2.1. No tool can create a charge or refund a payment.
+
+## Better Payment Pro
+
+[Better Payment Pro](https://wpdeveloper.com/better-payment/#pricing) is the paid add-on. Every feature in this section needs Pro:
+
+- **Donation form layouts** with donation amount buttons
+- **Recurring donations and subscriptions** on payment forms, with Stripe
+- **One-time or recurring choice** for the donor, on the same form
+- **Popup donation form** that opens from the campaign's Donate button, with monthly donations through Stripe, a donor message and anonymous giving
+- **Split payments** in installments
+- **Donors Wall, FAQ and Video widgets** for the Campaign Builder
+- **Thermometer progress bar and impact cards** with a picture for each donation amount
+- **More campaign styling:** desktop, tablet and mobile values, gradients, hover effects and custom CSS
+- **Campaign updates** in the Fundraising Campaign widget for Elementor
+- **4 premium campaign templates**
+- **Product payment forms** for WooCommerce and FluentCart products
+- **Payment analytics and Campaign Analytics** with charts and optional currency conversion
+- **Refunds**, and sending a receipt again, from the transaction details
+- **User Dashboard extras:** analytics chart, subscription cards and cancellation
 
 https://youtu.be/gIRfxc9CQu0
 
-## 💹 BUILT-IN PAYMENT ANALYTICS [PRO] 
-Clear and short report or analytics on any type of Better Payment transaction that shows total, completed, and in-progress transactions. Also, you can keep track of refunded ones from here as well.
+## Documentation and Support
 
-## ⚡ COMING SOON
-Better Payment reign doesn’t stop here; more advanced and exclusive features are coming soon. Have a glimpse of the Better Payment roadmap here.
+Read the [documentation](https://betterpayment.co/docs) to get started, or contact our [support team](https://wpdeveloper.com/support/). Better Payment is translation ready, and developers can extend it with WordPress actions and filters.
 
-- Advanced email templates
-- Coupon management
-- New payment forms layouts
+## Enjoying Better Payment?
 
-🙌 After reading this feature list, you can probably imagine that Better Payment is the best WordPress payment plugin on the market. So, do you want to unlock the advanced features? [Upgrade to our Pro version](https://wpdeveloper.com/better-payment/#pricing).
-
-## 🔥 WHAT’S NEXT
-Consider checking out our other WordPress solutions & boost your WordPress website:
-
-🔝 [Essential Addons For Elementor](https://essential-addons.com/elementor/) – Most popular Elementor extensions with 2 million+ active users in the WordPress repository.
-
-🔔 [NotificationX](https://notificationx.com/) – Best Social Proof & FOMO Marketing Solution to increase conversion rates.
-
-📄 [EmbedPress](https://embedpress.com/): Easiest WordPress embedding plugin to add content from 250+ sources with one-click. Works in Gutenberg, Elementor, and more.
-
-⏰ [SchedulePress](https://wordpress.org/plugins/wp-scheduled-posts/) – Complete solution for scheduling WordPress posts through an editorial calendar & social share.
-
-Visit [WPDeveloper](https://wpdeveloper.com/) to learn more about how to do better in WordPress with [Help Tutorial, Tips & Tricks](https://wpdeveloper.com/blog).
-
-
-## 💙 LOVED BETTER PAYMENT? ##
-
-Join our [Facebook Group](https://www.facebook.com/groups/wpdevelopercommunity/)
-
-[Or rate us on WordPress](https://wordpress.org/support/plugin/better-payment/reviews/?rate=5#new-post). 😊
+Join our [Facebook Group](https://www.facebook.com/groups/wpdevelopercommunity/) or [rate us on WordPress](https://wordpress.org/support/plugin/better-payment/reviews/#new-post).
 
 == Installation ==
 
-= Modern Way: =
-1. Go to the WordPress Dashboard "Add New Plugin" section.
-2. Search For "Better Payment".
-3. Install, then Activate it.
-
-= Old Way: =
-1. Upload `better-payment` to the `/wp-content/plugins/` directory
-2. Activate the plugin through the 'Plugins' menu in WordPress
+1. Install Better Payment from Plugins → Add New Plugin, or upload the plugin zip file there.
+2. Activate it and follow the setup wizard.
+3. Go to Better Payment → Settings and connect Stripe, PayPal or Paystack in test mode.
+4. Create a campaign under Better Payment → Campaigns, or add the Payment Form block or the Better Payment widget in Elementor to a page.
+5. Make a test payment, then switch your gateway to live mode.
+6. For recurring donations, a popup donation form and more, get [Better Payment Pro](https://wpdeveloper.com/better-payment/#pricing).
 
 
 == Frequently Asked Questions ==
 
-= Does it work with any WordPress theme? =
+= How do I create a fundraising campaign? =
 
-Yes, it will work with any standard WordPress theme.
+Go to Better Payment → Campaigns and add a new campaign. Choose a template, describe your campaign to the AI Assistant, or start from a blank layout. Set the goal, the donation amounts and the Donate button, then publish. The campaign gets its own page, and you can also show it on any page with the Campaign block.
 
-= Can I Create Multiple Payment Forms? =
+= Do I need WooCommerce or Elementor? =
 
-Yes, you can create as many forms as needed on your website, donation, fundraising, product selling, etc. We provide a widget and a block as well as integration with the Elementor form widget.
+No. Donation forms, payment forms and fundraising campaigns work without WooCommerce and without Elementor. The Campaign Builder and the Payment Form, Campaign and User Dashboard blocks work in the block editor, with any standard WordPress theme. WooCommerce is needed only for the WooCommerce payment gateway and WooCommerce subscriptions. If you use Elementor, you also get the Elementor widgets and, with Elementor Pro, the Elementor Pro Forms integration.
 
-= Can I Collect More Than Just Payment Data? =
+= Does Better Payment charge a fee on donations or payments? =
 
-Currently only collecting payment data is available. But soon, you can gather more data using Better Payment.
+No. Better Payment charges no platform fee and no commission, in the free plugin or in Pro. Stripe, PayPal and Paystack charge their own processing fees.
 
-= Can I Accept Payment Without Leaving My Website? =
+= Which payment gateways and currencies are supported? =
 
-Currently, we are redirecting to PayPal or Stripe or Paystack. And after the completion of payment, we will redirect users back to your website.
+Stripe, PayPal and Paystack, with more than 30 currencies. Stripe accepts all of them, PayPal accepts most of them, and Paystack accepts GHS, KES, NGN, USD and ZAR. You can turn on one, two or all three gateways, and each fundraising campaign can use its own currency. Each gateway has a test mode in Better Payment → Settings, so you can make a test payment before you go live.
 
-= Can I Build Contact Forms or Others Without Payment Methods? =
+= Can I set a donation goal, a progress bar and suggested amounts? =
 
-Yes, you can build regular forms like contact forms without adding payment methods. It has a powerful form builder where you can build any sort of form.
+Yes. Each campaign has a goal: an amount, a number of donors or a number of donations. The progress bar and the campaign summary show the amount raised, the number of donors, the percentage funded and the days left, and the Countdown widget counts down to the end date. You can also offer suggested amounts with a short description under each, allow a custom amount and set a minimum donation.
+
+= Can a campaign close automatically? =
+
+Yes. A campaign stops taking donations after its end date. You can also close it yourself, or have it close when it reaches its goal.
+
+= Is the AI Assistant free? Which AI providers does it support? =
+
+The AI Assistant is part of the free plugin. You use your own API key from OpenAI, Anthropic (Claude), Google Gemini or OpenRouter, and you pay that provider for your usage. Image generation works with OpenAI and Google Gemini. The AI Assistant is off until you turn it on.
+
+= Can I use Better Payment for crowdfunding? =
+
+You can run a donation-based crowdfunding campaign: a public page with a goal, a progress bar and a donor count. Rewards and backer tiers are not included.
+
+= Can I accept recurring donations? =
+
+Recurring donations and subscriptions on payment forms are part of Better Payment Pro. So are monthly donations to a campaign, which donors start from the popup donation form and pay through Stripe. The free plugin can collect recurring payments for WooCommerce products through Stripe.
+
+= Does the donor leave my website to pay? =
+
+Yes, briefly. The donor pays on the secure Stripe, PayPal or Paystack page and then returns to your website, where the receipt is shown.
+
+= Where is donor and payment data stored? =
+
+Transactions are stored in your own WordPress database, and you can export them to a CSV file. Card details are entered on the Stripe, PayPal or Paystack page and are never stored on your website. The External services section below lists what is sent to each service.
+
+= What happens to my campaigns if I stop using Better Payment Pro? =
+
+Your campaigns, transactions and settings stay. Free features keep working. Pro widgets such as the Donors Wall are no longer shown to visitors, and a campaign that used the popup donation form links to your donation form page again. A thermometer is shown as the standard progress bar, and impact cards as the standard list of amounts. Your Pro settings are kept, so everything returns when you activate Pro again.
 
 
 == Screenshots ==
 
 1. Payment form layout
-2. Donation form layout
-3. WooCommerce form layout
+2. Donation form layout (Pro)
+3. WooCommerce form layout (Pro)
 4. Multiple payment methods
 5. Payment transaction details
-6. In-depth analytics for transaction
+6. In-depth analytics for transaction (Pro)
 7. Payment gateway settings
 8. Custom email settings
 
 
 == External services ==
 
-Better Payment connects to the third-party services below. Each one is used only for the purpose described. No data is sent to a service until you turn on the feature that needs it.
+Better Payment connects to the services below, each only for the purpose described.
 
 = Stripe =
-Processes card payments for the payment form widget and block, Elementor Form actions, fundraising campaigns and the WooCommerce gateway.
+Card payments for payment forms, Elementor Form actions, fundraising campaigns and the WooCommerce gateway.
 
-* When: a visitor pays with Stripe, the visitor returns from Stripe Checkout, a WooCommerce subscription renews, or you open the payment settings (to look up a Stripe product or price you entered). A form whose amount comes from a Stripe price also reads that price from Stripe each time a visitor views the page, to show it.
-* What is sent to `api.stripe.com`: the amount, currency, product or price ID, payment description, the payer's email address and name when the form collects them, the order ID, the return URLs and your Stripe secret key (as authentication). For WooCommerce subscriptions, the saved payment method ID is sent to charge each renewal.
-* Stripe.js is loaded from `js.stripe.com` on every page that shows a Better Payment payment form, a User Dashboard or an Elementor form with a Better Payment payment action, and on the WooCommerce order payment page when a customer pays with the Better Payment gateway. It loads on those pages even when Stripe is not enabled in the settings. The browser sends Stripe the visitor's IP address and browser details, as with any web request.
+* When: a visitor pays with Stripe or returns from Stripe Checkout, a WooCommerce subscription renews, or you open the payment settings (to look up a Stripe product or price). A form whose amount comes from a Stripe price reads that price each time a visitor views the page.
+* Sent to `api.stripe.com`: amount, currency, product or price ID, payment description, the payer's email and name when the form collects them, order ID, return URLs and your Stripe secret key (authentication). For a WooCommerce renewal, the saved payment method ID.
+* Stripe.js loads from `js.stripe.com` on pages with a payment form, a User Dashboard or an Elementor form with a Better Payment payment action, and on the WooCommerce order payment page of the Better Payment gateway. It loads there even when Stripe is not enabled in the settings. The browser sends Stripe the visitor's IP address and browser details.
 * Terms of service: https://stripe.com/legal/ssa
 * Privacy policy: https://stripe.com/privacy
 
 = PayPal =
-Processes PayPal payments for the payment form widget and block, Elementor Form actions and fundraising campaigns.
+PayPal payments for payment forms, Elementor Form actions and fundraising campaigns.
 
 * When: a visitor pays with PayPal, and when PayPal sends a payment notification (IPN) to your site.
-* What is sent: the visitor is redirected to `www.paypal.com` (or `www.sandbox.paypal.com` in test mode) with the amount, currency, item name, order ID, your PayPal business email and the return URLs. Each IPN message PayPal sends is posted back unchanged to `ipnpb.paypal.com` (or `ipnpb.sandbox.paypal.com`) to confirm that PayPal sent it.
+* Sent: the visitor is redirected to `www.paypal.com` (`www.sandbox.paypal.com` in test mode) with the amount, currency, item name, order ID, your PayPal business email and the return URLs. Each IPN message is posted back unchanged to `ipnpb.paypal.com` (`ipnpb.sandbox.paypal.com` in test mode) to confirm that PayPal sent it.
 * Terms of service: https://www.paypal.com/us/legalhub/useragreement-full
 * Privacy policy: https://www.paypal.com/us/legalhub/privacy-full
 
 = Paystack =
-Processes Paystack payments for the payment form widget and block, Elementor Form actions and fundraising campaigns.
+Paystack payments for payment forms, Elementor Form actions and fundraising campaigns.
 
 * When: a visitor pays with Paystack, and when the visitor returns from Paystack to confirm the payment.
-* What is sent to `api.paystack.co`: the amount, currency, the payer's email address, the payment reference, the return URL and your Paystack secret key (as authentication).
+* Sent to `api.paystack.co`: amount, currency, the payer's email address, payment reference, return URL and your Paystack secret key (authentication).
 * Terms of service: https://paystack.com/terms
 * Privacy policy: https://paystack.com/privacy/merchant
 
 = AI providers (OpenAI, Anthropic, Google Gemini, OpenRouter) =
-The optional AI Assistant in the Campaign Builder writes and edits campaign pages. It is off by default. It works only after an administrator turns it on, chooses a provider and enters their own API key in Settings. Only the provider you choose is contacted.
+The optional AI Assistant in the Campaign Builder. It is off until an administrator turns it on, chooses a provider and enters their own API key. Only that provider is contacted.
 
-* When: an administrator sends a request from the Campaign Builder's AI Assistant (generate, edit, analyze, refine a brief or generate an image). Site visitors never trigger it.
-* What is sent: the administrator's request text, the current campaign's layout, text and settings, the site's currency, and your API key (as authentication). No payment, transaction or customer data is sent.
+* When: an administrator sends a request from the AI Assistant (generate, edit, analyze, refine a brief or generate an image). Site visitors never trigger it.
+* Sent: the request text, the current campaign's layout, text and settings, the site's currency and your API key (authentication). No payment, transaction or customer data.
 * Generated images: the plugin downloads the image from the address the provider returns (the provider's own file storage) and saves it to your Media Library.
 * OpenAI (`api.openai.com`) — Terms of use: https://openai.com/policies/terms-of-use — Privacy policy: https://openai.com/policies/privacy-policy
 * Anthropic (`api.anthropic.com`) — Commercial terms: https://www.anthropic.com/legal/commercial-terms — Privacy policy: https://www.anthropic.com/legal/privacy
@@ -215,34 +260,34 @@ The optional AI Assistant in the Campaign Builder writes and edits campaign page
 * OpenRouter (`openrouter.ai`) — Terms of service: https://openrouter.ai/terms — Privacy policy: https://openrouter.ai/privacy
 
 = Google Fonts =
-The payment form and fundraising campaign styles, the admin screens and the email receipt template load their fonts from Google Fonts. In the block editor, a Google font chosen in a Better Payment block's typography settings is loaded the same way.
+Fonts for the payment form and fundraising campaign styles, the admin screens and the email receipt. A Google font chosen in a Better Payment block's typography settings loads the same way.
 
-* When: a page that shows one of these styles is opened, an email receipt is opened in an email client, or a Google font is chosen or shown in the block editor.
-* What is sent to `fonts.googleapis.com` and `fonts.gstatic.com`: the request for the font file, which includes the visitor's IP address and browser user agent, as with any web request.
+* When: a page with one of these styles is opened, an email receipt is opened in an email client, or a Google font is chosen or shown in the block editor.
+* Sent to `fonts.googleapis.com` and `fonts.gstatic.com`: the font request, with the visitor's IP address and browser user agent.
 * Terms of service: https://developers.google.com/fonts/terms
 * Privacy policy: https://policies.google.com/privacy
 
 = YouTube =
-The Better Payment dashboard in wp-admin has a product video.
+A product video on the Better Payment dashboard in wp-admin.
 
 * When: only when an administrator clicks the video to play it. Nothing loads before that click.
-* What is sent to `www.youtube-nocookie.com` (YouTube's privacy-enhanced mode): the request for the video player, which includes the administrator's IP address and browser details. YouTube sets no cookies until the video plays.
+* Sent to `www.youtube-nocookie.com` (YouTube's privacy-enhanced mode): the player request, with the administrator's IP address and browser details. No cookies are set until the video plays.
 * Terms of service: https://www.youtube.com/t/terms
 * Privacy policy: https://policies.google.com/privacy
 
 = Gravatar =
 The User Dashboard shows the logged-in user's avatar through WordPress's own avatar functions, which use Gravatar.
 
-* When: a logged-in user views a page with the User Dashboard, or an editor previews the User Dashboard block. Only while avatars are switched on in Settings → Discussion → Show Avatars.
-* What is sent to `secure.gravatar.com` (or a `gravatar.com` host): a hash of the user's email address, with the visitor's IP address and browser details.
+* When: a logged-in user views a page with the User Dashboard, or an editor previews its block. Only while Settings → Discussion → Show Avatars is on.
+* Sent to `secure.gravatar.com` (or a `gravatar.com` host): a hash of the user's email address, with the visitor's IP address and browser details.
 * Terms of service: https://wordpress.com/tos/
 * Privacy policy: https://automattic.com/privacy/
 
 = WPDeveloper usage tracking (WP Insights) =
-Optional usage statistics that help us keep the plugin compatible with other plugins and themes. It is off until an administrator chooses "Proceed To Next Step" on the first screen of the setup wizard. Choosing "Skip It" sends nothing.
+Optional usage statistics that help keep the plugin compatible with other plugins and themes. Off until an administrator chooses "Proceed To Next Step" on the first screen of the setup wizard. "Skip It" sends nothing.
 
-* When: only after an administrator opts in. Once right away when they choose "Proceed To Next Step", then once a day, and once when the plugin is deactivated. The daily send does not run while Better Payment Pro is active.
-* What is sent to `send.wpinsight.com`: your site URL and name; WordPress, PHP and server software versions; language, charset, text direction and whether the site is a multisite; your active plugins and theme, and how many plugins are inactive; the Better Payment version; a site ID the service assigns; which Better Payment widgets, blocks, campaign elements, features and gateways you use; and the email address of the administrator who opted in (or the site's admin email), to send the discount coupon. On deactivation it also sends the reason chosen in the optional deactivation form. No payment or transaction data, customer details, API keys, server file paths or inactive plugin names are sent.
+* When: only after that opt-in. Once right away, then once a day, and once when the plugin is deactivated. The daily send does not run while Better Payment Pro is active.
+* Sent to `send.wpinsight.com`: site URL and name; WordPress, PHP and server software versions; language, charset, text direction and multisite status; active plugins and theme, and the number of inactive plugins; the Better Payment version; a site ID the service assigns; which Better Payment widgets, blocks, campaign elements, features and gateways you use; and the email address of the administrator who opted in (or the site's admin email), to send the discount coupon. On deactivation, also the reason chosen in the optional deactivation form. No payment or transaction data, customer details, API keys, server file paths or inactive plugin names.
 * Terms and conditions: https://wpdeveloper.com/terms-and-conditions/
 * Privacy policy: https://wpdeveloper.com/privacy-policy/
 
@@ -258,6 +303,26 @@ The JavaScript and CSS files in `assets/` are compiled with `@wordpress/scripts`
 * `src/controls/` — the shared block editor controls, compiled into `assets/blocks/`
 
 == Changelog ==
+
+= 2.5.2 - 01/12/2026 =
+- Added: Countdown widget in the Campaign Builder, counting down to the campaign's end date, with its own Style options
+- Added: Campaign goal types, so a goal can count donors or donations as well as an amount
+- Added: Descriptions for suggested donation amounts, shown under the amounts on the campaign page
+- Added: Month and year grids in the date filter, with keyboard navigation and typed dates
+- Improved: Redesigned campaign Settings tab with a status summary, section navigation, a searchable currency list and new goal, end date and background controls
+- Improved: The campaign Ending Date no longer takes a past day, and "Accept donations" and "Stop at the goal" are switches
+- Improved: New select menus on the Settings page, in Quick Setup and in the Campaigns bulk actions
+- Improved: Faster per-campaign reports through a database index, and React 19 compatibility for the admin and the block editor
+- Improved: Compatibility with WordPress 7.2
+- Improved: The date filter takes no future date, starts the week on the site's first day and fits small screens
+- Improved: Currency dropdowns name a currency without repeating its symbol, and a long name wraps in the list
+- Fixed: Dark mode for the date filter popup and the chosen option of list dropdowns, and a long campaign name squeezing the Transactions toolbar
+- Fixed: The Campaign filter in Transactions lists deleted campaigns last and marks trashed ones
+- Fixed: CSV import reports a refused file as refused, and Quick Setup's Finish keeps the settings a site already has
+- Fixed: The WooCommerce gateway is no longer offered for three-decimal currencies (BHD, JOD, KWD, OMR, TND), which it could not charge correctly
+- Fixed: Deprecation notices on PHP 8.4 and later during CSV import and export
+- Fixed: WooCommerce subscription cancelled and completed e-mails were sent with an empty body
+- Few minor bug fixes and improvements
 
 = 2.5.1 - 18/11/2026 =
 - Added: Currency filter on Transactions and an All Time date range on Transactions and Subscriptions
@@ -275,7 +340,7 @@ The JavaScript and CSS files in `assets/` are compiled with `@wordpress/scripts`
 - Few minor bug fixes and improvements
 
 = 2.4.4 - 02/11/2026 =
-- Added: Advanced Campaign Builder styling with Content, Style and Advanced tabs, including widths, colours, borders, shadows, spacing and hover states
+- Added: Advanced Campaign Builder styling with Content, Style and Advanced tabs, including widths, colors, borders, shadows, spacing and hover states
 - Added: Redesigned all eight campaign templates (v3), a mobile sticky Donate bar, and themed designs for AI-generated campaigns
 - Added: Full desktop and mobile previews of Pro templates for Free users
 - Improved: Moved Pro-only features out of Free while retaining upgrade previews
@@ -331,352 +396,5 @@ The JavaScript and CSS files in `assets/` are compiled with `@wordpress/scripts`
 - Added: AI-powered fundraising campaign builder
 - Few minor bug fixes & improvements
 
-= 2.2.2 - 09/07/2026 =
-- Fixed: PayPal email related issues
-- Improved: Campaign Builder widgets
-- Few minor bug fixes & improvements
-
-= 2.2.1 - 18/06/2026 =
-- Fixed: Security enhancements based on Patchstack report
-- Improved: Campaign Builder widgets
-- Few minor bug fixes & improvements
-
-= 2.2.0 - 08/06/2026 =
-- Added: Visual Campaign Builder
-- Few minor bug fixes & improvements
-
-= 2.1.2 - 20/05/2026 =
-- Added: WordPress 7.0 Compatibility
-- Fixed: User image preview issue on the User Dashboard
-- Few minor bug fixes and improvements
-
-= 2.1.1 - 11/05/2026 =
-- Added: Dedicated User Dashboard Block for Gutenberg
-- Few minor bug fixes and improvements
-
-= 2.1.0 - 21/04/2026 =
-- Added: Dedicated Payment Form Block for Gutenberg
-- Few minor bug fixes and improvements
-
-= 2.0.4 - 16/03/2026 =
-- Fixed: Sidebar text style issue
-- Few minor bug fixes & improvements
-
-= 2.0.3 - 22/02/2026 =
-- Added: New controls and improved UI for the Payment Form Error Page
-- Fixed: Custom icons not displaying in the Payment Form
-- Few minor bug fixes & improvements
-
-= 2.0.2 - 21/01/2026 =
-- Added: Currency-based filtering option
-- Added: Export functionality for filtered data
-- Fixed: Filters aren't working properly
-- Few minor bug fixes & improvements
-
-= 2.0.1 - 05/01/2026 =
-- Added: BAM (Bosnia-Herzegovina Mark) & RSD (Serbian Dinar) Currency support
-- Fixed: Payment Form | Sidebar background color issues for layout-1 & layout-2
-- Few minor bug fixes & improvements
-
-= 2.0.0 - 15/12/2025 =
-- Revamped: Entire Admin Dashboard with a modern, faster, and more intuitive UI using React
-- Revamped: Quick Setup Wizard with a cleaner layout and improved onboarding experience
-- Improved: Overall performance for smoother user interactions
-- Few minor bug fixes & improvements
-
-= 1.4.6 - 17/11/2025 =
-- Added: FluentCart product payment support
-- Few minor bug fixes & improvements
-
-= 1.4.5 - 22/10/2025 =
-- Fixed: Widget icon is not visible in Elementor > Element Manager page
-- Added: Forms Integration | Info control instructing how to properly display success and error messages on payment redirection
-- Few minor bug fixes & improvements
-
-= 1.4.4 - 29/09/2025 =
-- Fixed: Payment Form | Duplicate controls for Product selection
-- Few minor bug fixes & improvements
-
-= 1.4.3 - 03/09/2025 =
-- Fixed: Payment Form | Payment gateway logo issue in Elementor editor
-- Fixed: Payment Form | Responsive issue on Thank You Page
-- Few minor bug fixes & improvements
-
-= 1.4.2 - 11/08/2025 =
-- Added: A Dismissible onboarding info banner in settings page for new users
-- Added: Stripe coupon support
-- Added: Coupon information in payment details
-- Improved: Better Payment menu visibility when Elementor is not installed
-- Few minor bug fixes & improvements
-
-= 1.4.1 - 08/07/2025 =
-- Added: GHS (Ghanaian Cedi) currency support
-- Added: Template support for user dashboard widget
-- Few minor bug fixes & improvements
-
-= 1.4.0 - 30/06/2025 =
-- Added: Fundraising Campaign | Complete campaign widget with 3 distinct layouts
-- Improved: JavaScript files refactored for better readability and performance
-- Improved: Dynamic value dependency handling and form functionality
-- Fixed: Quick Setup Wizard | Redirection issue on ajax request
-- Few minor bug fixes & improvements
-
-= 1.3.2 - 04/06/2025 =
-- Added: NGN currency support
-- Added: Error message for Stripe minimum amount limit
-- Added: Notice for unsupported currencies in payment gateways
-- Fixed: Currency symbol issue in Elementor Form
-- Fixed: CSS/JS enqueue issue for Elementor Form in frontend
-- Fixed: Static method issue in Handler class
-- Fixed: Trait name issue across multiple files
-- Few minor bug fixes & improvements
-
-= 1.3.1 - 28/05/2025 =
-- Added: KES currency support
-- Added: Custom redirection after payment for Paystack
-- Fixed: Resubmit button remained disabled after form submission error, preventing users from correcting and resubmitting the form
-- Few minor bug fixes & improvements
-
-= 1.3.0 - 13/05/2025 =
-- Added: Payment success screen new design
-- Fixed: Transaction List | Copy button tooltip not showing for filtered transactions
-- Fixed: Quick Setup Wizard | Redirection issue on ajax request
-- Few minor bug fixes & improvements
-
-= 1.2.13 - 17/04/2025 =
-- Fixed: Function _load_textdomain_just_in_time was called incorrectly notice
-- Few minor bug fixes & improvements
-
-= 1.2.12 - 07/04/2025 =
-- Added: Transaction Details | Mark as Completed button added to update transaction status
-- Few minor bug fixes & improvements
-
-= 1.2.11 - 18/02/2025 =
-- Fixed: Recurring payment ends date issue
-- Few minor bug fixes & improvements
-
-= 1.2.10 - 21/01/2025 =
-- Added: Translation support added for validation messages 
-- Fixed: Forms Integration | PayPal redirection not working
-- Few minor bug fixes & improvements
-
-= 1.2.9 - 16/01/2025 =
-- Fixed: Forms Integration | Redirection not working 
-- Few minor bug fixes & improvements
-
-= 1.2.8 - 05/01/2025 =
-- Added: RON currency support
-- Added: User Dashboard | Transactions tab no items label control
-- Revamped: User Dashboard | Responsive design improved
-- Fixed: Transaction Details | Sidebar design issues
-- Fixed: Transaction List | Import Export button overlapping issue
-- Few minor bug fixes & improvements
-
-= 1.2.7 - 22/12/2024 =
-- Fixed: Misconfiguration notice not showing properly
-- Fixed: Import Export | Subscription data not showing correctly 
-- Few minor bug fixes & improvements
-
-= 1.2.6 - 17/12/2024 =
-- Added: Decimal point support added for dynamic value 
-- Revamped: User Dashboard | Responsive design improved 
-- Fixed: Textdomain mismatched issue fixed
-- Fixed: Function _load_textdomain_just_in_time was called incorrectly notice
-- Few minor bug fixes & improvements
-
-= 1.2.5 - 27/11/2024 =
-- Fixed: Form visibility issue fixed
-- Few minor bug fixes & improvements
-
-= 1.2.4 - 25/11/2024 =
-- Added: MYR currency support
-- Fixed: Woo Layout | Validation message not showing input name
-- Improved: Security enhancement
-- Few minor bug fixes & improvements
-
-= 1.2.3 - 14/11/2024 =
-- Added: WordPress 6.7 compatibility. 
-- Added: User Dashboard | Dashboard tab added
-- Added: Widget Email Settings | PDF support added for customer attachment
-- Revamped: Copy to Clipboard feature 
-- Fixed: Use Woo Currency dropdown selection not working
-- Fixed: User Dashboard | Table extra spacing issues
-- Fixed: Email Notification | Plain content type email shows extra stylesheets and markups
-- Fixed: Email Notification | Message typography issues
-- Few minor bug fixes & improvements
-
-= 1.2.2 - 23/10/2024 =
-- Added: User Dashboard | Transactions tab added
-- Added: Documentation links on the dashboard settings page
-- Fixed: Fatal error while fetching widget settings data 
-- Few minor bug fixes & improvements
-
-= 1.2.1 - 02/10/2024 =
-- Added: Split Payment support added
-- Fixed: Decimal value not working for PayPal
-- Few minor bug fixes & improvements
-
-= 1.2.0 - 17/09/2024 =
-- Added: User Dashboard widget to allow subscription cancellation
-- Few minor bug fixes & improvements
-
-= 1.1.8 - 25/08/2024 =
-- Added: WooCommerce multi-product selection support
-- Added: Dynamic default price using url parameter
-- Few minor bug fixes & improvements
-
-= 1.1.7 - 13/08/2024 =
-- Revamped: Email Notification | Admin and customer email templates
-- Improved: Security Enhancement
-- Few minor bug fixes & improvements
-
-= 1.1.6 - 28/07/2024 =
-- Fixed: Forms Integration | Customer email is not fetched from form fields
-- Few minor bug fixes & improvements
-
-= 1.1.5 - 01/07/2024 =
-- Fixed: Minimum WordPress versions number updated
-- Few minor bug fixes & improvements
-
-= 1.1.4 - 30/06/2024 =
-- Added: Payment gateways documentation link on the dashboard settings page
-- Fixed: Minimum PHP and WordPress versions not showing during plugin zip file installation
-- Few minor bug fixes & improvements
-
-= 1.1.3 - 27/05/2024 =
-- Fixed: Fatal error on Quick Setup Wizard
-- Few minor bug fixes & improvements
-
-= 1.1.2 - 06/05/2024 =
-- Few minor bug fixes & improvements
-
-= 1.1.1 - 23/04/2024 =
-- Added: Attachment support for customer email on each transaction notification
-- Fixed: Settings blank screen due to plugin conflict
-- Few minor bug fixes & improvements
-
-= 1.1.0 - 25/03/2024 =
-- Added: Bulgarian currency BGN (Stripe only)
-- Added: Pre loader added on submit buttons
-- Added: Quantity support added for amount list buttons
-- Added: Quantity support added for Woo products
-- Revamped: Admin notice mechanism for better performance
-- Few minor bug fixes & improvements
-
-= 1.0.8 - 18/03/2024 =
-- Fixed: Dashboard Transactions List | Imported icon showing for all transactions
-- Few minor bug fixes & improvements
-
-= 1.0.7 - 11/03/2024 =
-- Added: Dashboard Transactions List | Email address copy button
-- Added: Widget Email Settings | Custom logo support
-- Added: Widget Email Settings | Greeting text hide show option added
-- Improved: Dashboard Transactions List | Action button texts are replaced with icons
-- Improved: Dashboard Transactions List | Source column will now show logo instead of text
-- Few minor bug fixes & improvements
-
-= 1.0.6 - 28/02/2024 =
-- Revamped: Admin notice mechanism for better performance
-- Added: On dashboard transactions page imported transactions will now have imported text.
-- Few minor bug fixes & improvements
-
-= 1.0.5 - 13/02/2024 =
-- Revamped: Code structure for better performance
-- Few minor bug fixes & improvements
-
-= 1.0.4 - 22/01/2024 =
-- Added: Option to hide show layout sidebar
-- Added: Documentation url for payment methods on Dashboard => Settings page
-- Revamped: Currency listing order updated to show popular currencies first
-- Fixed: Undefined variable related errors on Setup Wizard
-- Few minor bug fixes & improvements
-
-= 1.0.3 - 09/01/2024 =
-- Added: Import transactions feature to bulk import Better Payment transactions
-- Added: Banners added to display pro features for better visibility
-- Added: Form fields icon size and color controls
-- Fixed: WooCommerce currency symbols are now shown on the layout sidebar
-- Fixed: Undefined variable related errors
-- Few minor bug fixes & improvements
-
-= 1.0.2 - 27/12/2023 =
-- Revamped: Admin notice mechanism for better performance
-- Few minor bug fixes & improvements
-
-= 1.0.1 - 11/12/2023 =
-- Added: Min, max and default value support for amount field.
-- Added: Fixed amount feature using readonly field.
-- Added: Forms Integration | Amount list option
-- Added: Forms Integration | Paystack payment gateway support
-- Improved: Code structure
-- Improved: Upgraded minimum required PHP version to 7.3
-- Fixed: Amount text not showing for all presets
-- Fixed: Layout responsiveness issues
-- Fixed: Image alt tag missing issues
-- Fixed: Undefined variable and dynamic property related errors
-- Fixed: Several console errors
-- Fixed: Accessibility improvements on label without for attribute
-- Fixed: Forms Integration | Names missing in Dashboard => Transactions page
-- Fixed: Forms Integration | PayPal redirection url issue
-- Few minor bug fixes & improvements
-
-= 1.0.0 - 13/11/2023 =
-- Added: Paystack payment gateway integrated
-- Added: Transaction delete feature
-- Added: Forms Integration | Default value option
-- Added: Forms Integration | Actions after submit related info
-- Added: Dashboard settings page doc links
-- Fixed: Typography related errors
-- Fixed: Global Stripe settings are now properly fetched to local (widget) settings
-- Fixed: Forms Integration | Payment status is incomplete
-- Fixed: Forms Integration | min and max value not working
-- Few minor bug fixes & improvements
-
-= 0.0.7 - 17/10/2023 =
-- Fixed: Settings page link missing in plugins list page
-- Few minor bug fixes & improvements
-
-= 0.0.6 - 26/07/2023 =
-- Fixed: Transaction status not getting updated
-- Added: Compatibility support for Elementor 3.15
-- Few minor bug fixes & improvements
-
-= 0.0.5 - 10/07/2023 =
-- Added: Export transactions feature
-- Added: Two additional currencies (AED & ZAR) support
-- Added: Layout's border radius responsive control
-- Added: Payment button text change control
-- Added: Custom currency position support
-- Added: Custom redirection after payment
-- Fixed: Amount field is required error when hidden
-- Fixed: Elementor form integration shows error when required is enabled
-- Improved: If different email is used to do payment, then we send email to both addresses.
-- Improved: Write with AI control used where needed.
-- Improved: Pagination improved with dots
-- Improved: Search filter pagination support
-- Few minor bug fixes & improvements
-
-= 0.0.4 - 19/06/2023 =
-- Revamped: Code structure for better performance
-- Improved: Asset mechanism
-- Improved: Search filter in Dashboard => Transactions page
-- Few minor bug fixes & improvements
-
-= 0.0.3 - 18/04/2022 =
-- Revamped: Code structure for better performance
-- Added: 3 new layouts
-- Added: WooCommerce product payment supports
-- Improved: Payment success screen design
-- Improved: Filtering options for transactions
-- Few minor bug fixes & improvements
-
-= 0.0.2 - 09/02/2022 =
-- Added: Quick Setup Wizard
-- Few minor bug fixes & improvements
-
-= 0.0.1 - 05/10/2021 =
-- Initial beta release
-
-
-== Upgrade Notice ==
-
+= Older versions =
+The changelog for 2.2.2 and earlier is in `changelog.txt`, in the plugin folder.

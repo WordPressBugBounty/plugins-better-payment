@@ -14,7 +14,7 @@
  */
 
 import { getElement, getDefaultSettings } from '../fields/FieldRegistry';
-import { getCampaignCurrencySymbol } from '../utils/currency';
+import { getCampaignCurrencyPrefix } from '../utils/currency';
 
 /**
  * Registry defaults under the model's own settings, so a key the model omitted
@@ -437,7 +437,7 @@ function formatItem( item ) {
 		item.amount !== ''
 	) {
 		const amount = formatNumber( item.amount );
-		if ( amount ) return `${ getCampaignCurrencySymbol() }${ amount }`;
+		if ( amount ) return `${ getCampaignCurrencyPrefix() }${ amount }`;
 	}
 
 	for ( const key of ITEM_LABEL_KEYS ) {

@@ -379,6 +379,7 @@ class StyleControls {
                     self::size( 'amt_font_size', __( 'Font Size', 'better-payment' ), [ $chip => 'font-size: {{VALUE}}' ], 8, 60, 'px', 0.5 ),
                 ]
             ),
+            self::amount_description_section(),
             self::section(
                 '_amt_field',
                 __( 'Custom Amount Field', 'better-payment' ),
@@ -393,6 +394,47 @@ class StyleControls {
                     ]
                 )
             ),
+        ];
+    }
+
+    /**
+     * Donate Amount: the line under the amounts that says what the picked one pays
+     * for. Shown only while the element's "Show Descriptions" is on; an element
+     * saved before that setting has no value for it and prints no line.
+     */
+    private static function amount_description_section(): array {
+        $section              = self::text_section( '_amt_description', __( 'Description', 'better-payment' ), 'amt_desc_', '{{EL}} .bp-amount-description' );
+        $section['condition'] = [ 'show_descriptions' => true ];
+
+        return $section;
+    }
+
+    /**
+     * Countdown: headline, the unit boxes, their figures and their labels.
+     *
+     * The unit controls apply in both displays. "Inline" draws no box of its own,
+     * so a background or border chosen here is the only one it has.
+     */
+    public static function countdown(): array {
+        $unit = '{{EL}} .bp-countdown-unit';
+
+        return [
+            self::text_section( '_cd_headline', __( 'Headline', 'better-payment' ), 'cd_headline_', '{{EL}} .bp-countdown-headline' ),
+            self::section(
+                '_cd_units',
+                __( 'Units', 'better-payment' ),
+                array_merge(
+                    [ self::color( 'cd_unit_background', __( 'Background', 'better-payment' ), [ $unit => 'background-color: {{VALUE}}' ] ) ],
+                    self::border( 'cd_unit_', $unit ),
+                    [
+                        self::dimensions( 'cd_unit_border_radius', __( 'Border Radius', 'better-payment' ), [ $unit => 'border-radius: {{TOP}} {{RIGHT}} {{BOTTOM}} {{LEFT}}' ], [ 'px', '%' ], [ 'min' => 0 ] ),
+                        self::dimensions( 'cd_unit_padding', __( 'Padding', 'better-payment' ), [ $unit => 'padding: {{TOP}} {{RIGHT}} {{BOTTOM}} {{LEFT}}' ], [ 'px', 'em' ], [ 'min' => 0 ] ),
+                        self::size( 'cd_unit_gap', __( 'Gap', 'better-payment' ), [ '{{EL}} .bp-countdown-units' => 'gap: {{VALUE}}' ], 0, 60 ),
+                    ]
+                )
+            ),
+            self::text_section( '_cd_value', __( 'Numbers', 'better-payment' ), 'cd_value_', '{{EL}} .bp-countdown-value' ),
+            self::text_section( '_cd_label', __( 'Labels', 'better-payment' ), 'cd_label_', '{{EL}} .bp-countdown-label' ),
         ];
     }
 

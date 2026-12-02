@@ -20,11 +20,11 @@ import {
 	ToggleControl,
 	RangeControl,
 	ComboboxControl,
-	__experimentalDivider as Divider,
 	ButtonGroup,
 	Button,
 	BaseControl,
 } from '@wordpress/components';
+import Divider from '../../../components/Divider';
 
 import {
 	ColorControl,

@@ -2,6 +2,8 @@
 
 namespace Better_Payment\Lite\Campaign\Support;
 
+use Better_Payment\Lite\Classes\Helper;
+
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
@@ -62,25 +64,53 @@ class Money {
      * @return string
      */
     public static function with_symbol( string $symbol, $amount, int $decimals = 2 ): string {
-        return $symbol . self::format( $amount, $decimals );
+        return self::prefix( $symbol ) . self::format( $amount, $decimals );
+    }
+
+    /**
+     * A symbol as it stands before an amount: followed by a space when it is a currency
+     * code and not a sign.
+     *
+     * The Swiss franc and the Malaysian ringgit have no sign: their symbol is the code
+     * ("CHF", "MYR"), and so is that of any currency the plugin does not offer. Set
+     * against the digits it read "CHF500". A sign stays against them ("$500", "€500",
+     * "Ksh.500"). A code is three capital letters and nothing else, so a symbol that
+     * already carries its space ("CHF ") is left alone.
+     *
+     * @since 2.5.2
+     *
+     * @param string $symbol Currency symbol, already resolved.
+     * @return string
+     */
+    public static function prefix( string $symbol ): string {
+        return 1 === preg_match( '/^[A-Z]{3}$/', $symbol ) ? $symbol . ' ' : $symbol;
     }
 
     /**
      * The symbol campaign surfaces print for a currency code; the code itself when unknown.
      *
+     * Read from the plugin's one symbol table (Traits\Helper::get_currency_symbol()), the
+     * table the payment form, the receipt and Pro's popup and Donors Wall read. This class
+     * kept a table of its own until 2.5.2: a campaign page then printed "A$500" above a
+     * popup that asked for "$", and the bare code ("HKD500") for seventeen currencies the
+     * other table had a symbol for.
+     *
      * @param string $code ISO currency code.
      * @return string
      */
     public static function symbol( string $code ): string {
-        $map = [
-            'USD' => '$', 'EUR' => '€', 'GBP' => '£', 'JPY' => '¥',
-            'CAD' => 'CA$', 'AUD' => 'A$', 'INR' => '₹', 'BRL' => 'R$',
-            'MXN' => 'MX$', 'SGD' => 'S$', 'CHF' => 'CHF', 'SEK' => 'kr',
-            'NOK' => 'kr', 'DKK' => 'kr', 'NZD' => 'NZ$', 'ZAR' => 'R',
-            'BDT' => '৳', 'PKR' => '₨', 'NGN' => '₦', 'KES' => 'KSh',
-        ];
+        return (string) ( new Helper() )->get_currency_symbol( strtoupper( trim( $code ) ) );
+    }
 
-        return $map[ strtoupper( $code ) ] ?? $code;
+    /**
+     * Every symbol the plugin knows, code => symbol, for a script that prints amounts
+     * (the Campaign Builder). The same table symbol() reads.
+     *
+     * @since 2.5.2
+     * @return array<string, string>
+     */
+    public static function symbols(): array {
+        return (array) ( new Helper() )->get_currency_symbols_list();
     }
 
     /**

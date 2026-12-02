@@ -38,7 +38,30 @@ export const initialCampaignFilter = ( search = '' ) =>
 	);
 
 /**
- * FilterDropdown options: "All" first, then each campaign by the server's order.
+ * A campaign's name as the screen prints it: "{title} (Trash)" while it is in the Trash.
+ *
+ * A trashed campaign still exists and keeps its real title, so without the mark it reads
+ * as a live one, in the filter and in the Campaign column alike.
+ *
+ * @param {Object} campaign A `TransactionCampaign::describe()` object.
+ * @param {string} fallback Shown when the campaign has no title.
+ * @return {string} Label.
+ */
+export const campaignLabel = ( campaign, fallback = '' ) => {
+	const title = campaign?.title || fallback;
+
+	if ( campaign?.trashed !== true || title === '' ) {
+		return title;
+	}
+
+	/* translators: %s: campaign title. */
+	return sprintf( __( '%s (Trash)', 'better-payment' ), title );
+};
+
+/**
+ * FilterDropdown options: "All" first, then each campaign by the server's order
+ * (campaigns that still exist by title, then deleted ones; see
+ * `TransactionCampaign::options()`). Never re-sort here.
  *
  * A campaign the URL asked for but the list does not hold (no transactions yet) still
  * gets an option, so the dropdown never shows "Campaign" while the list is filtered.
@@ -53,7 +76,7 @@ export const campaignFilterOptions = ( campaigns = [], selected = '' ) => {
 	( Array.isArray( campaigns ) ? campaigns : [] ).forEach( ( campaign ) => {
 		const id = sanitizeCampaignFilter( campaign?.id );
 		if ( id !== '' ) {
-			options.push( { label: campaign?.title || id, value: id } );
+			options.push( { label: campaignLabel( campaign, id ), value: id } );
 		}
 	} );
 
@@ -81,7 +104,10 @@ export const campaignDisplay = ( transaction ) => {
 	const campaign = transaction?.campaign;
 
 	if ( campaign?.title ) {
-		return { title: campaign.title, url: campaign?.edit_url ?? '' };
+		return {
+			title: campaignLabel( campaign ),
+			url: campaign?.edit_url ?? '',
+		};
 	}
 
 	const id = sanitizeCampaignFilter( transaction?.campaign_id );

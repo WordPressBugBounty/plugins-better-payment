@@ -128,6 +128,7 @@ export default function DatePopover( {
 	startOfWeek = 0,
 	onSelect,
 	onClose,
+	reveal = true,
 } ) {
 	const ref = useRef( null );
 
@@ -179,9 +180,14 @@ export default function DatePopover( {
 
 	// The panel scrolls, and an absolutely positioned popover is clipped by it.
 	// Opening the calendar is only useful if it stays in view.
+	// `reveal={ false }` for a caller that brings it into view itself: this
+	// also scrolls the window, which the Settings tab must not (its top bar
+	// would leave the screen).
 	useEffect( () => {
-		ref.current?.scrollIntoView( { block: 'nearest' } );
-	}, [] );
+		if ( reveal ) {
+			ref.current?.scrollIntoView( { block: 'nearest' } );
+		}
+	}, [ reveal ] );
 
 	const weeks = useMemo(
 		() => buildMonthGrid( view.year, view.month, startOfWeek ),

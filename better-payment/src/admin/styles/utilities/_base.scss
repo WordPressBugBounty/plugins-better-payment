@@ -877,11 +877,374 @@ body {
 			background-color: transparent !important;
 		}
 
+		// A day of the next or previous month is not part of the picture: the
+		// library hides its selection band, and the `span { display: flex }`
+		// above brought it back as a band with unreadable numbers.
+		.rdrDayPassive .rdrInRange,
+		.rdrDayPassive .rdrStartEdge,
+		.rdrDayPassive .rdrEndEdge,
+		.rdrDayPassive .rdrSelected,
+		.rdrDayPassive .rdrDayStartPreview,
+		.rdrDayPassive .rdrDayInPreview,
+		.rdrDayPassive .rdrDayEndPreview {
+			display: none !important;
+		}
+
 		.rdrStaticRange {
 			border-bottom: 1px solid #eff2f7 !important;
 
 			span {
 				padding: 10px 20px;
+			}
+		}
+
+		// The two typed dates. The library's boxes were 37px over a 60px month
+		// row: shorter here, so the calendar itself starts higher.
+		.rdrDateDisplay {
+			margin: 10px 10px 4px;
+		}
+
+		.rdrDateDisplayItem input {
+			height: 30px;
+			min-height: 0;
+			padding: 0 8px;
+			font-size: 13px;
+			line-height: 30px;
+		}
+
+		// The navigator's title names the month, so the library's own month
+		// label under it ("Nov 2026") said it twice.
+		.rdrMonthName {
+			display: none;
+		}
+
+		.rdrMonth {
+			padding-bottom: 10px;
+		}
+
+		// The calendar's header (components/CalendarNavigator.js): previous,
+		// a title that opens the month grid and then the year grid, next. It
+		// stands in for the library's two native selects, whose year list ran
+		// the height of the screen.
+		.bp-cal-nav {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+			padding: 4px 10px;
+
+			button {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				height: 30px;
+				margin: 0;
+				// The popup's preset rule draws a line under every button.
+				border: 0 !important;
+				border-radius: 6px;
+				background: transparent;
+				color: #1d2939;
+				font-family: inherit;
+				cursor: pointer;
+				transition:
+					background 0.15s ease,
+					color 0.15s ease;
+
+				&:hover:not(:disabled) {
+					background: #eff2f7;
+				}
+
+				&:focus-visible {
+					outline: 2px solid #6b59ee;
+					outline-offset: 1px;
+				}
+
+				&:disabled {
+					opacity: 0.35;
+					cursor: default;
+				}
+			}
+		}
+
+		.bp-cal-nav__arrow {
+			width: 30px;
+			padding: 0;
+			color: #6a758c !important;
+		}
+
+		.bp-cal-nav__title {
+			gap: 6px;
+			padding: 0 10px;
+			font-size: 14px;
+			font-weight: 600;
+			line-height: 1;
+
+			svg {
+				color: #8f9ab0;
+				transition: transform 0.15s ease;
+			}
+		}
+
+		.bp-cal-nav.is-open .bp-cal-nav__title {
+			background: #f3f1ff;
+			color: #6b59ee;
+
+			svg {
+				color: #6b59ee;
+				transform: rotate(180deg);
+			}
+		}
+
+		// The month grid and the year grid take the days' place, at the days'
+		// size (five weeks), so the popup does not jump when one opens.
+		.rdrCalendarWrapper:has(.bp-cal-grid) .rdrMonths {
+			display: none;
+		}
+
+		.bp-cal-grid {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			grid-template-rows: repeat(4, 1fr);
+			gap: 6px;
+			box-sizing: border-box;
+			width: 332px;
+			height: 222px;
+			padding: 6px 10px 10px;
+		}
+
+		.bp-cal-grid__cell {
+			margin: 0;
+			padding: 0;
+			border: 1px solid transparent !important;
+			border-radius: 8px;
+			background: transparent;
+			color: #1d2939;
+			font-family: inherit;
+			font-size: 13px;
+			font-weight: 500;
+			cursor: pointer;
+			transition:
+				background 0.15s ease,
+				color 0.15s ease;
+
+			&:hover:not(:disabled):not(.is-current) {
+				background: #eff2f7;
+			}
+
+			&:focus-visible {
+				outline: 2px solid #6b59ee;
+				outline-offset: 1px;
+			}
+
+			&:disabled {
+				opacity: 0.35;
+				cursor: default;
+			}
+
+			// This month, or this year.
+			&.is-today {
+				border-color: #c9c2fa !important;
+				color: #6b59ee;
+			}
+
+			// The month, or the year, the calendar is on.
+			&.is-current {
+				border-color: #6b59ee !important;
+				background: #6b59ee;
+				color: #fff;
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.bp-cal-nav button,
+			.bp-cal-nav__title svg,
+			.bp-cal-grid__cell {
+				transition: none;
+			}
+		}
+
+		// A typed date the calendar cannot read. The library adds a small
+		// warning sign to the box and never takes it away, so the popup keeps
+		// its own flag (`has-unread-date`, utils/calendarTypedDates.js), raised
+		// when the sign appears and lowered by the next change.
+		// `!important`: the popup's own rule makes every span a flex box.
+		.rdrDateInput .rdrWarning {
+			display: none !important;
+		}
+
+		&.has-unread-date .rdrDateDisplayItem:has(.rdrWarning) {
+			border-color: #d92d20;
+			box-shadow: 0 0 0 1px #d92d20;
+		}
+
+		&.has-unread-date .rdrDateInput .rdrWarning {
+			display: block !important;
+			top: 50%;
+			right: 8px;
+			font-size: 14px;
+			line-height: 1;
+			color: #d92d20;
+			transform: translateY(-50%);
+		}
+
+		// A day after today cannot be picked (`maxDate`): plain, not a grey slab.
+		.rdrDayDisabled {
+			background-color: transparent;
+			cursor: default;
+
+			.rdrDayNumber span {
+				color: #c3c9d4;
+			}
+		}
+
+		// A phone: the popup is 558px wide with the presets beside the calendar,
+		// wider than the screen. The presets go above it, as one wrapping row.
+		@media (max-width: 600px) {
+			max-width: calc(100vw - 16px);
+			overflow-x: auto;
+
+			.rdrDateRangePickerWrapper {
+				display: flex;
+				flex-direction: column;
+			}
+
+			.rdrDefinedRangesWrapper {
+				width: 100%;
+				border-right: 0;
+				border-bottom: 1px solid #eff2f7;
+			}
+
+			.rdrStaticRanges {
+				flex-direction: row;
+				flex-wrap: wrap;
+				padding: 6px 6px 0;
+			}
+
+			.rdrStaticRange {
+				border-bottom: 0 !important;
+				border-radius: 6px;
+
+				span {
+					padding: 7px 10px;
+				}
+			}
+
+			.rdrInputRanges {
+				padding: 4px 0 8px;
+			}
+
+			.rdrCalendarWrapper {
+				align-self: center;
+			}
+		}
+
+		// The popup takes the focus when it opens, so that Tab starts inside
+		// it: no ring around the whole card for that.
+		&:focus {
+			outline: none;
+		}
+
+		// One day is in the tab order and the arrow keys move from it
+		// (CalendarNavigator): the focused day has to show, on a picked day
+		// too. A ring in the brand colour vanished on the brand-coloured
+		// band, so the ring is the text colour (white in dark mode).
+		.rdrDay:focus-visible {
+			outline: 2px solid #1d2939;
+			outline-offset: -2px;
+			border-radius: 6px;
+		}
+
+		// Today's mark. The library underlines the BROWSER's today
+		// (`.rdrDayToday`), in its own blue; an administrator in another
+		// timezone saw it on a day the site was not on. The mark is drawn
+		// instead on the day CalendarNavigator names as the site's today
+		// (`aria-current="date"`), in the brand colour, white on a picked day.
+		.rdrDayToday .rdrDayNumber span {
+			font-weight: inherit;
+		}
+
+		.rdrDayToday .rdrDayNumber span::after {
+			content: none;
+		}
+
+		.rdrDay[aria-current="date"] .rdrDayNumber span {
+			font-weight: 500;
+		}
+
+		.rdrDay[aria-current="date"] .rdrDayNumber span::after {
+			content: "";
+			position: absolute;
+			bottom: 4px;
+			left: 50%;
+			width: 18px;
+			height: 2px;
+			border-radius: 2px;
+			background: #6b59ee;
+			transform: translate(-50%, 0);
+		}
+
+		.rdrDay[aria-current="date"]:not(.rdrDayPassive)
+			.rdrInRange
+			~ .rdrDayNumber
+			span::after,
+		.rdrDay[aria-current="date"]:not(.rdrDayPassive)
+			.rdrStartEdge
+			~ .rdrDayNumber
+			span::after,
+		.rdrDay[aria-current="date"]:not(.rdrDayPassive)
+			.rdrEndEdge
+			~ .rdrDayNumber
+			span::after,
+		.rdrDay[aria-current="date"]:not(.rdrDayPassive)
+			.rdrSelected
+			~ .rdrDayNumber
+			span::after {
+			background: #fff;
+		}
+
+		// "days up to today": the library's box is 30px, and All Time over
+		// three years is a four-digit number.
+		.rdrInputRangeInput {
+			width: 46px;
+		}
+
+		// What a typed date has to look like, while one cannot be read. It
+		// sits between Reset and Apply and is empty the rest of the time, so
+		// nothing moves when it appears (shown above the footer it pushed the
+		// buttons down as the box was left, out from under a click on Apply).
+		.bp-date-range-hint {
+			flex: 1 1 0;
+			min-width: 0;
+			max-height: 36px;
+			margin: 0;
+			overflow: hidden;
+			color: #d92d20;
+			font-size: 12px;
+			line-height: 1.5;
+			text-align: center;
+		}
+
+		.bp-date-range-dropdown_footer {
+			align-items: center;
+		}
+
+		// A right-to-left site. The calendar itself stays left to right: the
+		// library rounds a week's ends and draws its range band with `left` /
+		// `right`, so mirrored it broke the band at every week's end, and the
+		// header's arrows pointed away from the month they led to. The presets
+		// beside it follow the page, so their divider moves to their other side.
+		.rdrCalendarWrapper {
+			direction: ltr;
+		}
+
+		@at-root html[dir="rtl"] #{&} .rdrDefinedRangesWrapper {
+			border-right: 0;
+			border-left: 1px solid #eff2f7;
+		}
+
+		@media (max-width: 600px) {
+			@at-root html[dir="rtl"] #{&} .rdrDefinedRangesWrapper {
+				border-left: 0;
 			}
 		}
 
@@ -934,6 +1297,179 @@ body {
 		.bp-date-range-dropdown_apply:focus-visible {
 			outline: 2px solid #6b59ee;
 			outline-offset: 2px;
+		}
+
+		// Dark mode. react-date-range ships a light theme only, so every part it
+		// paints is restated here: the popup used to be a white card on the dark
+		// page. Each rule sits under the popup's own scope, so it outranks the
+		// library's stylesheet whichever of the two the bundle prints first.
+		@include mode("dark") {
+			background-color: $bp-dark-card-payment-box;
+			border: 1px solid #292e39;
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+			.rdrDateRangePickerWrapper,
+			.rdrCalendarWrapper,
+			.rdrDefinedRangesWrapper {
+				background: $bp-dark-card-payment-box;
+				color: $bp-dark-primary-text-color;
+			}
+
+			.rdrDefinedRangesWrapper {
+				border-right-color: #292e39;
+			}
+
+			// The base rule is `!important`, so this one must be too.
+			.rdrStaticRange {
+				background: transparent;
+				color: $bp-dark-primary-text-color;
+				border-bottom: 1px solid #292e39 !important;
+
+				&:hover .rdrStaticRangeLabel,
+				&:focus .rdrStaticRangeLabel {
+					background: rgba(255, 255, 255, 0.06);
+				}
+			}
+
+			// The chosen preset takes the range colour inline (#6B59EE), which
+			// is too dim on the dark card: the label carries a lighter one.
+			.rdrStaticRangeSelected .rdrStaticRangeLabel {
+				color: #a79cf8;
+			}
+
+			.rdrInputRangeInput {
+				background: $bp-dark-bg-color;
+				border-color: #3a414f;
+				color: $bp-dark-primary-text-color;
+
+				&:focus,
+				&:hover {
+					border-color: #586174;
+					color: #fff;
+				}
+			}
+
+			.rdrDateDisplayItem {
+				background-color: $bp-dark-bg-color;
+				border-color: #3a414f;
+				box-shadow: none;
+
+				input {
+					background: transparent;
+					color: $bp-dark-primary-text-color;
+				}
+			}
+
+			.rdrDateDisplayItemActive {
+				border-color: #6b59ee;
+			}
+
+			// The calendar's header and its month / year grids.
+			.bp-cal-nav button {
+				color: $bp-dark-primary-text-color;
+
+				&:hover:not(:disabled) {
+					background: rgba(255, 255, 255, 0.08);
+				}
+			}
+
+			.bp-cal-nav__arrow {
+				color: #b9bfca !important;
+			}
+
+			.bp-cal-nav__title svg {
+				color: #8f9ab0;
+			}
+
+			.bp-cal-nav.is-open .bp-cal-nav__title {
+				background: rgba(107, 89, 238, 0.22);
+				color: #a79cf8;
+
+				svg {
+					color: #a79cf8;
+				}
+			}
+
+			.bp-cal-grid__cell {
+				color: $bp-dark-primary-text-color;
+
+				&:hover:not(:disabled):not(.is-current) {
+					background: rgba(255, 255, 255, 0.08);
+				}
+
+				&.is-today {
+					border-color: #4b3fb0 !important;
+					color: #a79cf8;
+				}
+
+				&.is-current {
+					border-color: #6b59ee !important;
+					background: #6b59ee;
+					color: #fff;
+				}
+			}
+
+			.rdrMonthName,
+			.rdrWeekDay {
+				color: #8f9ab0;
+			}
+
+			.rdrDayNumber span {
+				color: $bp-dark-primary-text-color;
+			}
+
+			.rdrDayPassive .rdrDayNumber span {
+				color: #4d5668;
+			}
+
+			.rdrDayDisabled {
+				background-color: transparent;
+
+				.rdrDayNumber span {
+					color: #4d5668;
+				}
+			}
+
+			@media (max-width: 600px) {
+				.rdrDefinedRangesWrapper {
+					border-bottom-color: #292e39;
+				}
+			}
+
+			// A day inside the selection stays white on the brand colour.
+			.rdrDay:not(.rdrDayPassive) .rdrInRange ~ .rdrDayNumber span,
+			.rdrDay:not(.rdrDayPassive) .rdrStartEdge ~ .rdrDayNumber span,
+			.rdrDay:not(.rdrDayPassive) .rdrEndEdge ~ .rdrDayNumber span,
+			.rdrDay:not(.rdrDayPassive) .rdrSelected ~ .rdrDayNumber span {
+				color: #fff;
+			}
+
+			@at-root html[dir="rtl"] #{&} .rdrDefinedRangesWrapper {
+				border-left-color: #292e39;
+			}
+
+			.bp-date-range-hint {
+				color: #f97066;
+			}
+
+			.rdrDay:focus-visible {
+				outline-color: #fff;
+			}
+
+			.bp-date-range-dropdown_footer {
+				border-top-color: #292e39;
+			}
+
+			.bp-date-range-dropdown_reset {
+				color: $bp-dark-secondary-text-color;
+				border-color: #3a414f;
+
+				&:hover,
+				&:focus-visible {
+					border-color: #586174;
+					background: #252d3a;
+				}
+			}
 		}
 	}
 }

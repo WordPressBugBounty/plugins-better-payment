@@ -11,6 +11,7 @@ use Better_Payment\Lite\AI\Operations\OperationValidator;
 use Better_Payment\Lite\AI\Operations\StateDeriver;
 use Better_Payment\Lite\AI\Schema\CampaignSchema;
 use Better_Payment\Lite\Campaign\CampaignCurrency;
+use Better_Payment\Lite\Campaign\CampaignGoal;
 use Better_Payment\Lite\Campaign\CampaignLifecycle;
 use Better_Payment\Lite\Campaign\CampaignStats;
 use Better_Payment\Lite\Campaign\Elements\ElementRegistry;
@@ -197,6 +198,16 @@ class Campaigns implements ToolProvider {
 						'goal_amount'  => array(
 							'type'        => 'number',
 							'description' => 'Fundraising goal. Omit to create a campaign with no goal.',
+							'minimum'     => 0,
+						),
+						'goal_type'    => array(
+							'type'        => 'string',
+							'description' => 'What the goal counts: amount (money, the default), donors (unique people) or donations. For donors or donations pass goal_count, not goal_amount.',
+							'enum'        => CampaignGoal::types(),
+						),
+						'goal_count'   => array(
+							'type'        => 'integer',
+							'description' => 'Target for a donors or donations goal. Ignored for an amount goal.',
 							'minimum'     => 0,
 						),
 						'end_date'     => Schema::date( 'Campaign end date (YYYY-MM-DD). Must be in the future. Omit for no deadline.' ),
@@ -501,6 +512,22 @@ class Campaigns implements ToolProvider {
 			$meta['bpc_goal_amount'] = (float) $input['goal_amount'];
 		}
 
+		// What the goal counts. A count target is stored apart from the amount (CampaignGoal).
+		if ( isset( $input['goal_type'] ) ) {
+			$meta['bpc_goal_type'] = CampaignGoal::sanitize_type( $input['goal_type'] );
+		}
+
+		if ( isset( $input['goal_count'] ) && is_numeric( $input['goal_count'] ) ) {
+			$meta['bpc_goal_count'] = CampaignGoal::sanitize_count( $input['goal_count'] );
+		}
+
+		// A donor or donation goal reads only the count. `goal_type: donors` with
+		// `goal_amount: 500` (the natural mistake) made a campaign with no goal at all, and
+		// said nothing. Refused, so the caller sends the count.
+		if ( CampaignGoal::is_count( $meta ) && ! CampaignGoal::has_goal( $meta ) && ! empty( $meta['bpc_goal_amount'] ) ) {
+			return Result::invalid( __( 'A donors or donations goal takes goal_count, not goal_amount. Pass goal_count with the number of donors or donations to aim for.', 'better-payment' ) );
+		}
+
 		if ( ! empty( $input['end_date'] ) ) {
 			$end_date = sanitize_text_field( (string) $input['end_date'] );
 
@@ -708,12 +735,26 @@ class Campaigns implements ToolProvider {
 	 * (`stableIds()` in campaignStore.js): a key the caller omitted takes the
 	 * element's default, and a key it sent, even empty, is kept.
 	 *
-	 * @param array $layout Layout with `columns`.
+	 * @param array $layout        Layout with `columns`.
+	 * @param array $stored_layout The layout the campaign holds now (see below).
 	 * @return array
 	 */
-	private static function with_element_defaults( array $layout ) {
+	private static function with_element_defaults( array $layout, array $stored_layout = array() ) {
 		if ( empty( $layout['columns'] ) || ! is_array( $layout['columns'] ) ) {
 			return $layout;
+		}
+
+		// The elements the campaign holds now, by id. An element that comes back with its id
+		// and type is the same element, and gains no setting it did not have: defaults are
+		// for a new element. A Donate Amount element saved before `show_descriptions` existed
+		// has no such key (the renderer reads that as off); merging the default switched it on.
+		$stored = array();
+		foreach ( (array) ( $stored_layout['columns'] ?? array() ) as $stored_column ) {
+			foreach ( (array) ( is_array( $stored_column ) ? ( $stored_column['elements'] ?? array() ) : array() ) as $stored_element ) {
+				if ( is_array( $stored_element ) && isset( $stored_element['id'] ) && is_scalar( $stored_element['id'] ) && ! isset( $stored[ (string) $stored_element['id'] ] ) ) {
+					$stored[ (string) $stored_element['id'] ] = $stored_element;
+				}
+			}
 		}
 
 		foreach ( $layout['columns'] as $c => $column ) {
@@ -728,10 +769,15 @@ class Campaigns implements ToolProvider {
 
 				$settings = isset( $element['settings'] ) && is_array( $element['settings'] ) ? $element['settings'] : array();
 
-				$layout['columns'][ $c ]['elements'][ $e ]['settings'] = array_merge(
-					ElementRegistry::get_defaults( (string) $element['type'] ),
-					$settings
-				);
+				$defaults = ElementRegistry::get_defaults( (string) $element['type'] );
+				$id       = isset( $element['id'] ) && is_scalar( $element['id'] ) ? (string) $element['id'] : '';
+
+				if ( '' !== $id && isset( $stored[ $id ] ) && ( $stored[ $id ]['type'] ?? '' ) === $element['type'] ) {
+					$held     = isset( $stored[ $id ]['settings'] ) && is_array( $stored[ $id ]['settings'] ) ? $stored[ $id ]['settings'] : array();
+					$defaults = array_intersect_key( $defaults, $held );
+				}
+
+				$layout['columns'][ $c ]['elements'][ $e ]['settings'] = array_merge( $defaults, $settings );
 			}
 		}
 
@@ -903,7 +949,9 @@ class Campaigns implements ToolProvider {
 		$derived = StateDeriver::derive( $valid );
 
 		if ( null !== $derived['layout'] ) {
-			$derived['layout'] = self::with_element_defaults( $derived['layout'] );
+			$stored_layout     = isset( $meta['bpc_fields_layout'] ) ? $meta['bpc_fields_layout'] : array();
+			$stored_layout     = is_string( $stored_layout ) ? json_decode( $stored_layout, true ) : $stored_layout;
+			$derived['layout'] = self::with_element_defaults( $derived['layout'], is_array( $stored_layout ) ? $stored_layout : array() );
 		}
 
 		// After validation and derivation, before anything is written: a preview that

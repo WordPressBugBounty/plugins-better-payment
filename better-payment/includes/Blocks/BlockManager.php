@@ -1809,6 +1809,9 @@ class BlockManager {
             'ajaxurl'    => admin_url( 'admin-ajax.php' ),
             'nonce'      => wp_create_nonce( 'better_payment_block_nonce' ),
             'currencies' => $this->get_currency_list(),
+            // code => symbol, from the plugin's one table: the editor preview prints the
+            // symbol the frontend form prints (the block kept a copy of the table in JS).
+            'currencySymbols' => $this->get_currency_symbols_list(),
             'assetUrl'   => BETTER_PAYMENT_ASSETS,
             'assetsUrl'  => BETTER_PAYMENT_ASSETS,
             'siteName'   => get_bloginfo( 'name' ),

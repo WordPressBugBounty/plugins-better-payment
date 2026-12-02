@@ -110,17 +110,6 @@ export const FEATURE_TOGGLES = [
 	{ key: 'emailNotifications', label: 'Email Notifications' },
 ];
 
-export const CURRENCIES = [
-	{ id: 'USD', label: 'USD' },
-	{ id: 'EUR', label: 'EUR' },
-	{ id: 'GBP', label: 'GBP' },
-	{ id: 'BDT', label: 'BDT' },
-	{ id: 'INR', label: 'INR' },
-	{ id: 'AUD', label: 'AUD' },
-	{ id: 'CAD', label: 'CAD' },
-	{ id: 'JPY', label: 'JPY' },
-];
-
 export const PAYMENT_GATEWAY_FIELDS = {
 	paypal: [
 		{

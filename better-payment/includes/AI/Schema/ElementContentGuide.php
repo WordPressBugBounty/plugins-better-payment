@@ -66,11 +66,13 @@ class ElementContentGuide {
 
             'campaign_summary' => __( 'A compact live stats block (raised, donors, percent, days left) — the numbers come from the campaign, never from you. `headline` names the block in 2–4 words ("Where we stand"). Turn off any stat the campaign cannot support: `show_days` on a campaign with no end date shows nothing useful.', 'better-payment' ),
 
+            'countdown' => __( 'A live timer to the campaign\'s end date — the figures come from the campaign, never from you. Add it only when the campaign has an end date: without one it shows nothing to visitors. `headline` is 2–5 words of urgency in words, not numbers or dates ("Campaign ends in", "Time left to give"); never write a date, a day count or a deadline into it.', 'better-payment' ),
+
             'donation_form' => __( 'The primary call to action. `button_label` is an imperative of 2–4 words, specific to the cause where it can be ("Fund Amara\'s Surgery", "Give Shelter Tonight") rather than a bare "Submit". An amount inside the button text is fine here — unlike a `*_label` key, this one is echoed on its own.', 'better-payment' ),
 
             'organizer' => __( 'Who is behind the campaign, for trust. `role_title` is the role or relationship ("Amara\'s sister", "Shelter Director"), never a personal name — the name comes from the linked WordPress user. `description` is 1–2 sentences of credibility in the organiser\'s own first-person voice.', 'better-payment' ),
 
-            'donate_amount' => __( 'The giving tiers. `headline` invites a choice in a few words ("Choose your impact"). The tiers themselves go in the separate `set_donation_amounts` operation, where each amount\'s description states what that specific sum concretely does ("Feeds one family for a week") — an impact, never a restatement of the number.', 'better-payment' ),
+            'donate_amount' => __( 'The giving tiers. `headline` invites a choice in a few words ("Choose your impact"). The tiers themselves go in the separate `set_donation_amounts` operation, where each amount\'s description is shown to donors under the picked amount. Write a description ONLY from a cost or impact the brief itself states ("Feeds one family for a week" when the brief says so); when the brief gives no such fact, leave the description empty. Never invent what a sum buys: an invented claim is a public promise the organiser never made. Never restate the number.', 'better-payment' ),
 
             'social_sharing' => __( 'Share buttons for this page. `headline` is a short ask ("Share Amara\'s story"). The network toggles only decide which buttons appear — the links are generated from the campaign URL, so there is nothing for you to write into them.', 'better-payment' ),
 

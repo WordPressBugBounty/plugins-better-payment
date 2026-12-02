@@ -69,6 +69,14 @@ body.bp-fullscreen {
 		height: calc(100vh - 32px - 36px);
 		overflow: hidden;
 	}
+
+	// Settings fills the frame too, so its view scrolls inside it: the top bar
+	// (and its Save button) stays in reach on a long page, and the section nav
+	// can stick.
+	&--settings {
+		height: calc(100vh - 32px - 36px);
+		overflow: hidden;
+	}
 }
 
 // ── Top nav bar ────────────────────────────────────────────────────────────────
@@ -2056,53 +2064,6 @@ body.bp-fullscreen {
 	}
 }
 
-// ── Color picker popup (portal, rendered at body) ─────────────────────────────
-.bp-color-picker-popup {
-	// position: fixed + bottom/left set via inline style in JS
-	filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.18));
-
-	.bp-color-picker {
-		border-radius: 8px;
-		overflow: hidden;
-	}
-
-	// Caret pointing down (picker is above swatch)
-	&__caret {
-		position: absolute;
-		bottom: -9px;
-		transform: translateX(-50%);
-		width: 0;
-		height: 0;
-		border-left: 9px solid transparent;
-		border-right: 9px solid transparent;
-		border-top: 9px solid $border;
-
-		&::after {
-			content: "";
-			position: absolute;
-			top: -10px;
-			left: -8px;
-			border-left: 8px solid transparent;
-			border-right: 8px solid transparent;
-			border-top: 8px solid #fff;
-		}
-
-		// Caret pointing up (picker is below swatch)
-		&.is-top {
-			bottom: auto;
-			top: -9px;
-			border-top: none;
-			border-bottom: 9px solid $border;
-
-			&::after {
-				top: 2px;
-				border-top: none;
-				border-bottom: 8px solid #fff;
-			}
-		}
-	}
-}
-
 // ── Color Picker ──────────────────────────────────────────────────────────────
 .bp-color-picker {
 	background: #fff;
@@ -2203,6 +2164,13 @@ body.bp-fullscreen {
 
 		&:focus {
 			border-color: $primary;
+		}
+
+		// Not a full #rrggbb yet: nothing is applied until it is.
+		&.is-invalid,
+		&.is-invalid:focus {
+			border-color: $danger;
+			color: $danger;
 		}
 	}
 
@@ -2511,57 +2479,195 @@ label.bp-cb-field-label {
 	font-family: monospace;
 }
 
-// ── Settings tab (full-width) ──────────────────────────────────
+// ── Settings tab ───────────────────────────────────────────────────────────────
+//
+// A status strip, a section nav and one card per section. Everything that is
+// particular to this page is scoped to `.bp-settings-tab`: `.bp-settings-prefix-input`
+// and the shared form rules above are also used by the Customize sidebar.
+$settings-text-soft: #5b6275; // 5.9:1 on white — hints and descriptions
+$settings-border: #d9dce5;
+$settings-radius: 8px;
+$settings-nav-width: 184px;
+
 .bp-settings-tab {
-	max-width: 760px;
+	max-width: 1000px;
 	margin: 0 auto;
 	display: flex;
 	flex-direction: column;
 	gap: 20px;
 }
 
+// ── Status strip ──
+.bp-settings-status {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 14px 18px;
+	background: $white;
+	border: 1px solid $border;
+	border-radius: 12px;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+
+	&__line {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 10px;
+	}
+
+	&__state {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 5px 12px 5px 10px;
+		border-radius: 999px;
+		font-size: 13px;
+		font-weight: 600;
+		line-height: 1.4;
+		background: #e9f7ef;
+		color: #17633c;
+	}
+
+	&__dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: #22a35a;
+		flex-shrink: 0;
+	}
+
+	&__fact {
+		padding: 5px 12px;
+		border-radius: 999px;
+		background: $bg;
+		font-size: 12.5px;
+		line-height: 1.4;
+		color: $text;
+		white-space: nowrap;
+	}
+
+	&--closed &__state {
+		background: #fdecec;
+		color: #9b1c1c;
+	}
+
+	&--closed &__dot {
+		background: #dc3545;
+	}
+
+	// Why it is closed, in the strip: the reason and the state read as one.
+	.bp-settings-lifecycle-notice {
+		border-radius: $settings-radius;
+	}
+}
+
+// ── Nav + cards ──
+.bp-settings-layout {
+	display: grid;
+	grid-template-columns: $settings-nav-width minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+}
+
+.bp-settings-nav {
+	position: sticky;
+	top: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+
+	&__item {
+		appearance: none;
+		border: 0;
+		background: transparent;
+		text-align: left;
+		padding: 9px 12px;
+		border-radius: $settings-radius;
+		font: inherit;
+		font-size: 13px;
+		font-weight: 500;
+		color: $settings-text-soft;
+		cursor: pointer;
+		transition:
+			background 0.15s ease,
+			color 0.15s ease;
+
+		&:hover {
+			background: rgba($primary, 0.06);
+			color: $text;
+		}
+
+		&.is-active {
+			background: rgba($primary, 0.1);
+			color: $primary;
+			font-weight: 600;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $primary;
+			outline-offset: 1px;
+		}
+	}
+}
+
+.bp-settings-sections {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+}
+
 .bp-settings-section {
 	background: $white;
 	border: 1px solid $border;
-	border-radius: 8px;
-	overflow: hidden;
+	border-radius: 12px;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
 
 	&__header {
-		padding: 14px 20px;
-		border-bottom: 1px solid $border;
-		background: #fafafa;
+		padding: 20px 24px 0;
 
 		h3 {
 			margin: 0;
-			font-size: 13px;
+			font-size: 15px;
 			font-weight: 600;
+			line-height: 1.4;
 			color: $text;
 		}
 	}
 
+	&__description {
+		margin: 2px 0 0;
+		font-size: 12.5px;
+		line-height: 1.5;
+		color: $settings-text-soft;
+	}
+
 	&__body {
-		padding: 20px;
+		padding: 18px 24px 24px;
 		display: flex;
 		flex-direction: column;
-		gap: 16px;
+		gap: 20px;
 	}
 }
 
 .bp-settings-row {
 	display: flex;
-	gap: 16px;
+	gap: 20px;
 }
 
 .bp-settings-col {
 	flex: 1;
+	min-width: 0;
 	display: flex;
 	flex-direction: column;
-	gap: 5px;
+	gap: 6px;
 
-	label {
-		font-size: 12px;
+	label,
+	.bp-settings-label {
+		font-size: 13px;
 		font-weight: 600;
-		color: $muted;
+		line-height: 1.4;
+		color: $text;
 	}
 
 	&--full {
@@ -2570,21 +2676,858 @@ label.bp-cb-field-label {
 }
 
 .bp-settings-hint {
-	font-size: 11px;
-	color: $muted;
-	margin: 2px 0 0;
+	font-size: 12px;
+	line-height: 1.5;
+	color: $settings-text-soft;
+	margin: 0;
 }
 
-.bp-settings-toggle-label {
-	display: flex;
-	align-items: center;
-	gap: 7px;
-	font-size: 12px;
-	font-weight: 500;
-	cursor: pointer;
-	input[type="checkbox"] {
-		width: auto;
+// The page's own controls: one height, one radius, one focus ring, full width.
+// wp-admin's forms.css sets `select { max-width: 25rem }` and its own padding and
+// line height with (0,1,1) specificity, hence the descendant selector and
+// `!important` (js-coding-standards.md, Rule 2a).
+.bp-settings-tab .bp-settings-section__body {
+	input[type="text"],
+	input[type="number"],
+	input[type="date"],
+	select,
+	textarea {
+		max-width: none !important;
+		min-height: 40px;
+		padding: 8px 12px !important;
+		border: 1px solid $settings-border !important;
+		border-radius: $settings-radius !important;
+		font-size: 13px !important;
+		line-height: 1.5 !important;
+		color: $text;
+		box-shadow: none;
+		transition:
+			border-color 0.15s ease,
+			box-shadow 0.15s ease;
+
+		&::placeholder {
+			color: #9aa0b1;
+		}
+
+		&:hover:not(:disabled):not(:focus) {
+			border-color: #bfc4d1 !important;
+		}
+
+		&:focus {
+			border-color: $primary !important;
+			box-shadow: 0 0 0 3px rgba($primary, 0.16) !important;
+			outline: none;
+		}
+
+		&:disabled {
+			background: #f6f7f9;
+			color: $settings-text-soft;
+			cursor: not-allowed;
+		}
+	}
+
+	select {
+		padding-right: 36px !important;
+		background-position: right 12px center;
+		background-repeat: no-repeat;
+	}
+
+	textarea {
+		min-height: 76px;
+		resize: vertical;
+	}
+
+	// The currency symbol and its field are one control: the wrapper carries
+	// the border and the ring, the input none.
+	.bp-settings-prefix-input {
+		border-color: $settings-border;
+		border-radius: $settings-radius;
+		transition:
+			border-color 0.15s ease,
+			box-shadow 0.15s ease;
+
+		input[type="number"] {
+			border: 0 !important;
+			border-radius: 0 !important;
+			box-shadow: none !important;
+		}
+
+		&:hover:not(:focus-within) {
+			border-color: #bfc4d1;
+		}
+
+		&:focus-within {
+			border-color: $primary;
+			box-shadow: 0 0 0 3px rgba($primary, 0.16);
+		}
+	}
+
+	.bp-settings-prefix {
+		padding: 0 12px;
+		font-weight: 600;
+		border-right-color: $settings-border;
+	}
+
+	// The Appearance card's colour row: label, then the colour and its value as
+	// one control, then how to get the theme's colour back.
+	.bp-theme-colors {
+		padding: 0;
+	}
+
+	.bp-theme-color-row {
+		margin-bottom: 0;
+		justify-content: flex-start;
+		flex-wrap: wrap;
+		gap: 10px 14px;
+
+		&__label {
+			flex: 0 0 auto;
+			min-width: 96px;
+			font-weight: 600;
+		}
+
+		&__control {
+			gap: 0;
+			height: 40px;
+			padding: 0 4px 0 6px;
+			border: 1px solid $settings-border;
+			border-radius: $settings-radius;
+			background: $white;
+			transition:
+				border-color 0.15s ease,
+				box-shadow 0.15s ease;
+
+			&:hover {
+				border-color: #bfc4d1;
+			}
+
+			&:focus-within {
+				border-color: $primary;
+				box-shadow: 0 0 0 3px rgba($primary, 0.16);
+			}
+		}
+
+		&__swatch {
+			width: 26px;
+			height: 26px;
+			border-radius: 6px;
+			box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+
+			&:hover,
+			&.is-active {
+				box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+			}
+
+			&:focus-visible {
+				outline: 2px solid $primary;
+				outline-offset: 2px;
+			}
+		}
+
+		// The value is part of the control above: no box of its own.
+		input.bp-theme-color-row__input {
+			width: 112px;
+			min-height: 0;
+			padding: 0 8px !important;
+			border: 0 !important;
+			border-radius: 0 !important;
+			box-shadow: none !important;
+			background: transparent;
+			font-size: 13px !important;
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+				monospace;
+			letter-spacing: 0.02em;
+			text-align: left;
+			cursor: pointer;
+
+			&:focus {
+				box-shadow: none !important;
+			}
+		}
+
+		&__note {
+			font-size: 12px;
+			color: $settings-text-soft;
+		}
+
+		&__reset {
+			appearance: none;
+			padding: 6px 12px;
+			border: 1px solid $settings-border;
+			border-radius: 999px;
+			background: $white;
+			font: inherit;
+			font-size: 12px;
+			font-weight: 500;
+			color: $settings-text-soft;
+			cursor: pointer;
+			transition:
+				border-color 0.15s ease,
+				color 0.15s ease;
+
+			&:hover {
+				border-color: $primary;
+				color: $primary;
+			}
+
+			&:focus-visible {
+				outline: 2px solid $primary;
+				outline-offset: 1px;
+			}
+		}
+	}
+
+	// Custom CSS Class is code.
+	input#bp-settings-css-class {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 12.5px !important;
+	}
+}
+
+// ── Settings tab — its own controls ──────────────────────────────────────────
+
+// Currency: a select with a search box (components/SearchSelect.js).
+.bp-cb-searchselect {
+	position: relative;
+
+	&__trigger {
+		appearance: none;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		width: 100%;
+		min-height: 40px;
+		padding: 6px 12px 6px 8px;
+		border: 1px solid $settings-border;
+		border-radius: $settings-radius;
+		background: $white;
+		font: inherit;
+		font-size: 13px;
+		line-height: 1.5;
+		color: $text;
+		text-align: left;
 		cursor: pointer;
+		transition:
+			border-color 0.15s ease,
+			box-shadow 0.15s ease;
+
+		&:hover:not(:disabled) {
+			border-color: #bfc4d1;
+		}
+
+		&:focus-visible,
+		.is-open > & {
+			border-color: $primary;
+			box-shadow: 0 0 0 3px rgba($primary, 0.16);
+			outline: none;
+		}
+
+		&:disabled {
+			background: #f6f7f9;
+			color: $settings-text-soft;
+			cursor: not-allowed;
+		}
+	}
+
+	// The button stays one line: a long choice is cut with an ellipsis (its
+	// `title` holds the whole name).
+	&__value {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	// In the list a long name takes a second line and is read whole
+	// ("Bosnia and Herzegovina Convertible Mark").
+	&__label {
+		flex: 1;
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	&__badge {
+		flex-shrink: 0;
+		min-width: 44px;
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.02em;
+		padding: 2px 6px;
+		border-radius: 6px;
+		background: #eef0f4;
+		font-size: 12px;
+		font-weight: 600;
+		line-height: 1.5;
+		color: $settings-text-soft;
+		text-align: center;
+		box-sizing: border-box;
+	}
+
+	&__chevron {
+		flex-shrink: 0;
+		color: $muted;
+		transition: transform 0.15s ease;
+
+		.is-open & {
+			transform: rotate(180deg);
+		}
+	}
+
+	&__panel {
+		position: absolute;
+		top: calc(100% + 6px);
+		left: 0;
+		right: 0;
+		z-index: 40;
+		padding: 8px;
+		border: 1px solid $border;
+		border-radius: 12px;
+		background: $white;
+		box-shadow:
+			0 12px 32px -8px rgba(15, 23, 42, 0.22),
+			0 4px 10px -4px rgba(15, 23, 42, 0.12);
+	}
+
+	&__list {
+		max-height: 232px;
+		margin: 8px 0 0;
+		padding: 0;
+		overflow-y: auto;
+		list-style: none;
+		// The highlight is placed with offsetTop.
+		position: relative;
+	}
+
+	&__option {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0;
+		padding: 7px 8px;
+		border-radius: 6px;
+		font-size: 13px;
+		line-height: 1.5;
+		color: $text;
+		cursor: pointer;
+
+		&.is-active {
+			background: rgba($primary, 0.08);
+		}
+
+		&.is-selected {
+			color: $primary;
+			font-weight: 600;
+
+			.bp-cb-searchselect__badge {
+				background: rgba($primary, 0.14);
+				color: $primary;
+			}
+		}
+	}
+
+	&__empty {
+		margin: 8px 0 2px;
+		padding: 10px 8px;
+		font-size: 12.5px;
+		color: $settings-text-soft;
+		text-align: center;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bp-cb-searchselect__chevron {
+		transition: none;
+	}
+}
+
+// Goal Type: three segments in one track. Also a real radio group
+// (components/SegmentedControl.js).
+.bp-cb-segmented {
+	display: flex;
+	gap: 2px;
+	min-height: 40px;
+	padding: 3px;
+	border-radius: $settings-radius;
+	background: #eef0f4;
+	box-sizing: border-box;
+
+	&__option {
+		appearance: none;
+		flex: 1 1 0;
+		min-width: 0;
+		padding: 6px 10px;
+		border: 0;
+		border-radius: 6px;
+		background: transparent;
+		font: inherit;
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 1.4;
+		color: $settings-text-soft;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		cursor: pointer;
+		transition:
+			background 0.15s ease,
+			color 0.15s ease,
+			box-shadow 0.15s ease;
+
+		&:hover:not(.is-checked) {
+			color: $text;
+		}
+
+		&.is-checked {
+			background: $white;
+			color: $primary;
+			font-weight: 600;
+			box-shadow:
+				0 1px 2px rgba(16, 24, 40, 0.1),
+				0 0 0 1px rgba(16, 24, 40, 0.04);
+		}
+
+		&:focus-visible {
+			outline: 2px solid $primary;
+			outline-offset: 1px;
+		}
+	}
+}
+
+.bp-settings-tab .bp-settings-section__body {
+	// A goal target: the browser's spin buttons give way to − and +.
+	.bp-settings-number {
+		input[type="number"] {
+			appearance: textfield;
+			-moz-appearance: textfield;
+
+			&::-webkit-inner-spin-button,
+			&::-webkit-outer-spin-button {
+				-webkit-appearance: none;
+				margin: 0;
+			}
+		}
+	}
+
+	.bp-settings-number__steps {
+		display: flex;
+		flex-shrink: 0;
+		border-left: 1px solid $settings-border;
+	}
+
+	.bp-settings-number__step {
+		appearance: none;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 38px;
+		border: 0;
+		background: #f9fafb;
+		color: $settings-text-soft;
+		cursor: pointer;
+		transition:
+			background 0.15s ease,
+			color 0.15s ease;
+
+		& + & {
+			border-left: 1px solid $settings-border;
+		}
+
+		&:hover:not(:disabled) {
+			background: rgba($primary, 0.08);
+			color: $primary;
+		}
+
+		&:disabled {
+			color: #c3c7d1;
+			cursor: not-allowed;
+		}
+	}
+
+	// Ending Date: the field with the builder's calendar under it.
+	.bp-settings-date {
+		position: relative;
+	}
+
+	.bp-settings-date__field {
+		position: relative;
+
+		input[type="date"] {
+			padding-right: 44px !important;
+
+			// The browser's own calendar button: ours opens the builder's.
+			&::-webkit-calendar-picker-indicator {
+				display: none;
+			}
+		}
+	}
+
+	// The calendar button covers the field from the end of the date to its
+	// right edge: a click anywhere but on the date opens the calendar. The
+	// date keeps its own clicks, so it can still be typed. 132px clears
+	// "dd / mm / yyyy" in every locale's order and separators at this size.
+	.bp-settings-date__open {
+		appearance: none;
+		position: absolute;
+		top: 1px;
+		right: 1px;
+		bottom: 1px;
+		left: 132px;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		padding: 0 4px 0 0;
+		border: 0;
+		border-radius: 0 ($settings-radius - 1px) ($settings-radius - 1px) 0;
+		background: transparent;
+		color: $settings-text-soft;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid $primary;
+			outline-offset: -2px;
+		}
+	}
+
+	.bp-settings-date__icon {
+		box-sizing: content-box;
+		padding: 8px;
+		border-radius: 6px;
+		transition:
+			background 0.15s ease,
+			color 0.15s ease;
+	}
+
+	.bp-settings-date__open:hover .bp-settings-date__icon,
+	.bp-settings-date__open[aria-expanded="true"] .bp-settings-date__icon {
+		background: rgba($primary, 0.08);
+		color: $primary;
+	}
+
+	// The field shows it is the one in use while its calendar is open.
+	.bp-settings-date__field:has(.bp-settings-date__open[aria-expanded="true"])
+		input[type="date"] {
+		border-color: $primary !important;
+		box-shadow: 0 0 0 3px rgba($primary, 0.16) !important;
+	}
+
+	// The AI wizard hangs this calendar above its select; here it opens under
+	// the field, at a size that suits a full-width page.
+	.bp-cb-aiw__datepop {
+		top: calc(100% + 6px);
+		bottom: auto;
+		left: 0;
+		width: 288px;
+		padding: 14px;
+		border-radius: 12px;
+	}
+
+	// No room under the field, and room above it (utils/dropSide.js).
+	.bp-settings-date.is-above .bp-cb-aiw__datepop {
+		top: auto;
+		bottom: calc(100% + 6px);
+		transform-origin: bottom left;
+	}
+
+	.bp-cb-aiw__datepop {
+		transform-origin: top left;
+		animation: bp-settings-drop-in 0.14s ease-out;
+	}
+
+	.bp-cb-aiw__datepop-month {
+		font-size: 13px;
+	}
+
+	.bp-cb-aiw__datepop-nav {
+		width: 28px;
+		height: 28px;
+	}
+
+	.bp-cb-aiw__datepop-grid th {
+		font-size: 11px;
+		padding-bottom: 6px;
+	}
+
+	.bp-cb-aiw__datepop-day {
+		padding: 7px 0;
+		font-size: 13px;
+	}
+
+	// Shortcuts under the Ending Date.
+	.bp-settings-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin-top: 2px;
+	}
+
+	.bp-settings-chip {
+		appearance: none;
+		padding: 5px 12px;
+		border: 1px solid $settings-border;
+		border-radius: 999px;
+		background: $white;
+		font: inherit;
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 1.4;
+		color: $settings-text-soft;
+		cursor: pointer;
+		transition:
+			background 0.15s ease,
+			border-color 0.15s ease,
+			color 0.15s ease;
+
+		&:hover {
+			border-color: #bfc4d1;
+			color: $text;
+		}
+
+		&.is-active {
+			border-color: rgba($primary, 0.4);
+			background: rgba($primary, 0.08);
+			color: $primary;
+			font-weight: 600;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $primary;
+			outline-offset: 1px;
+		}
+	}
+
+	// An on/off setting: name and state on the left, the switch on the right.
+	// The row is the label, so all of it toggles.
+	label.bp-settings-switch-row {
+		display: flex;
+		align-items: center;
+		align-self: stretch;
+		justify-content: space-between;
+		gap: 20px;
+		padding: 14px 16px;
+		border: 1px solid $border;
+		border-radius: 10px;
+		background: #fbfbfd;
+		cursor: pointer;
+		transition:
+			border-color 0.15s ease,
+			background 0.15s ease;
+
+		&:hover {
+			border-color: #cfd3dc;
+		}
+
+		&:has(input:checked) {
+			border-color: rgba($primary, 0.3);
+			background: rgba($primary, 0.035);
+		}
+	}
+
+	.bp-settings-switch-row__text {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
+
+	.bp-settings-switch-row__title {
+		font-size: 13px;
+		font-weight: 600;
+		line-height: 1.4;
+		color: $text;
+	}
+
+	.bp-settings-switch-row .bp-settings-hint {
+		font-weight: 400;
+	}
+
+	// The message grows with its text (SettingsTab.js sets the height).
+	textarea#bp-settings-closed-message {
+		max-height: 220px;
+		overflow-y: auto;
+		resize: none;
+	}
+}
+
+// ── Settings tab — things that come and go ───────────────────────────────────
+
+// components/Collapse.js: content that slides open and shut. A grid row going
+// 0fr → 1fr animates the height with nothing measured.
+.bp-cb-collapse {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	// Collapsed, it must take no room at all, the gap of the flex column it
+	// sits in included: it enters and leaves at zero height.
+	margin-top: calc(var(--bp-collapse-gap, 20px) * -1);
+	transition:
+		grid-template-rows 0.24s cubic-bezier(0.2, 0, 0, 1),
+		margin-top 0.24s cubic-bezier(0.2, 0, 0, 1),
+		opacity 0.18s ease;
+
+	&.is-open {
+		grid-template-rows: 1fr;
+		opacity: 1;
+		margin-top: 0;
+	}
+
+	&__inner {
+		min-height: 0;
+		overflow: hidden;
+	}
+
+	// Open and still: a focus ring or a dropdown inside is not clipped.
+	&.is-settled > &__inner {
+		overflow: visible;
+	}
+
+	// In the status strip, whose rows are 10px apart.
+	&--tight {
+		--bp-collapse-gap: 10px;
+	}
+
+	// Under a field, where the parent leaves 6px between its children.
+	&--flush {
+		--bp-collapse-gap: 6px;
+	}
+}
+
+// The goal field's currency symbol slides shut for a count goal and open for
+// an amount: a grid column going 1fr → 0fr, so no width is measured. The field
+// itself is never swapped, so nothing blinks when the goal type changes.
+.bp-settings-prefix-slot {
+	display: grid;
+	grid-template-columns: 1fr;
+	flex-shrink: 0;
+	opacity: 1;
+	transition:
+		grid-template-columns 0.22s cubic-bezier(0.2, 0, 0, 1),
+		opacity 0.16s ease;
+
+	&__clip {
+		display: flex;
+		min-width: 0;
+		overflow: hidden;
+	}
+
+	&.is-shut {
+		grid-template-columns: 0fr;
+		opacity: 0;
+	}
+}
+
+.bp-theme-color-row__reset,
+.bp-theme-color-row__note {
+	animation: bp-settings-fade-in 0.2s ease;
+}
+
+.bp-cb-searchselect__panel {
+	transform-origin: top center;
+	animation: bp-settings-drop-in 0.14s ease-out;
+}
+
+// No room under the button, and room above it (utils/dropSide.js).
+.bp-cb-searchselect.is-above .bp-cb-searchselect__panel {
+	top: auto;
+	bottom: calc(100% + 6px);
+	transform-origin: bottom center;
+}
+
+.bp-settings-status__state,
+.bp-settings-status__dot {
+	transition:
+		background 0.2s ease,
+		color 0.2s ease;
+}
+
+@keyframes bp-settings-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(-3px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes bp-settings-drop-in {
+	from {
+		opacity: 0;
+		transform: scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bp-cb-collapse {
+		transition: none;
+	}
+
+	.bp-theme-color-row__reset,
+	.bp-theme-color-row__note,
+	.bp-cb-searchselect__panel,
+	.bp-settings-tab .bp-cb-aiw__datepop {
+		animation: none;
+	}
+
+	.bp-settings-status__state,
+	.bp-settings-status__dot,
+	.bp-settings-prefix-slot {
+		transition: none;
+	}
+}
+
+// Narrow: the nav becomes a row of chips above the cards, and nothing sits
+// side by side.
+@media (max-width: 1100px) {
+	.bp-settings-layout {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	.bp-settings-nav {
+		position: static;
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 6px;
+
+		&__item {
+			padding: 7px 14px;
+			border-radius: 999px;
+			background: $white;
+			border: 1px solid $border;
+
+			&.is-active {
+				border-color: rgba($primary, 0.35);
+			}
+		}
+	}
+}
+
+@media (max-width: 782px) {
+	.bp-cb-settings-view {
+		padding: 16px 12px;
+	}
+
+	.bp-settings-row--pair {
+		flex-direction: column;
+	}
+
+	.bp-settings-section {
+		&__header {
+			padding: 16px 16px 0;
+		}
+
+		&__body {
+			padding: 14px 16px 18px;
+		}
+	}
+
+	.bp-settings-status__fact {
+		white-space: normal;
 	}
 }
 
@@ -2854,6 +3797,23 @@ $sa-del-w: 32px;
 	&--desc {
 		flex: 1;
 		padding-right: 4px;
+	}
+}
+
+// Compact mode (the widget panel): the description sits on its own line under the
+// amount, indented past the drag handle.
+.bp-sa-editor--compact {
+	.bp-sa-row {
+		flex-wrap: wrap;
+	}
+
+	.bp-sa-cell--desc-line {
+		flex: 0 0 100%;
+		// The line is the row's full width WITH its padding. Without this the
+		// padding was added to the 100% and the field ran 40px past the editor's
+		// right edge, where `overflow: hidden` cut it off.
+		box-sizing: border-box;
+		padding: 0 8px 8px $sa-drag-w;
 	}
 }
 
@@ -8138,13 +9098,29 @@ label.bp-cb-switch-wrap {
 	line-height: 1.5;
 }
 
+// Why a field did not take a value (a past Ending Date).
+.bp-settings-field-error {
+	margin: 2px 0 0;
+	font-size: 11px;
+	line-height: 1.5;
+	color: #b42318;
+}
+
+// The Donations switches: the label is the setting's name, not a field label.
+.bp-settings-col label.bp-settings-switch {
+	align-self: flex-start;
+	font-size: 13px;
+	font-weight: 600;
+	color: $text;
+
+	// The checkbox is visually hidden, so the track carries the keyboard ring.
+	input:focus-visible ~ .bp-cb-switch-track {
+		outline: 2px solid $primary;
+		outline-offset: 2px;
+	}
+}
+
 // Under the Currency select, after its hint.
 .bp-settings-currency-notice {
 	margin-top: 8px;
-}
-
-.bp-settings-col textarea {
-	width: 100%;
-	min-height: 60px;
-	resize: vertical;
 }

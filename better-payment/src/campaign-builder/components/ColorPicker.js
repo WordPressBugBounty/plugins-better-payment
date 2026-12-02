@@ -184,6 +184,16 @@ const CANVAS_H = 130;
 //
 // `alpha` adds an opacity slider (the style controls): the picker then reads
 // `#RRGGBBAA` / rgba() and writes `#RRGGBBAA` below full opacity, `#RRGGBB` at it.
+/**
+ * Whether a string is a full hex colour, `#rrggbb`.
+ *
+ * @param {*} value Candidate.
+ * @return {boolean} True for six hex digits after a hash.
+ */
+export function isHexColor( value ) {
+	return /^#[0-9a-fA-F]{6}$/.test( String( value ?? '' ) );
+}
+
 export default function ColorPicker( {
 	value,
 	defaultValue,
@@ -301,7 +311,7 @@ export default function ColorPicker( {
 	const handleHexInput = ( e ) => {
 		const raw = e.target.value;
 		setHexInput( raw );
-		if ( /^#[0-9a-fA-F]{6}$/.test( raw ) ) {
+		if ( isHexColor( raw ) ) {
 			const hsv = hexToHsv( raw );
 			setHue( hsv.h );
 			setSat( hsv.s );
@@ -395,7 +405,13 @@ export default function ColorPicker( {
 				{ mode === 'hex' && (
 					<input
 						type="text"
-						className="bp-color-picker__text-input"
+						// Half typed, or not a colour: said at once. The value
+						// is applied only once it is a full #rrggbb, and the
+						// field goes back to the colour in use on blur.
+						className={ `bp-color-picker__text-input${
+							isHexColor( hexInput ) ? '' : ' is-invalid'
+						}` }
+						aria-invalid={ ! isHexColor( hexInput ) }
 						value={ hexInput }
 						onChange={ handleHexInput }
 						onBlur={ () => setHexInput( currentHex ) }

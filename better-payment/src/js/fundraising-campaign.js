@@ -1,5 +1,7 @@
 import { blocksDonation, hasAmountPicker } from './_campaign-minimum';
 import { initAskBars } from './_campaign-ask-bar';
+import { initCountdowns } from './_campaign-countdown';
+import { initAmountDescriptions } from './_campaign-amount-description';
 
 ( function ( $ ) {
 	// Function to initialize the slider
@@ -376,6 +378,8 @@ import { initAskBars } from './_campaign-ask-bar';
 
 	// The campaign page's mobile Donate bar (see _campaign-ask-bar.js).
 	$( () => initAskBars( document, window ) );
+	$( () => initCountdowns( document, window ) );
+	$( () => initAmountDescriptions( document, window ) );
 
 	// Initialize for Elementor editor
 	$( window ).on( 'elementor/frontend/init', function () {

@@ -1732,12 +1732,14 @@
 						}
 					}
 
-					// Every select inside an inline setting row's control box —
-					// the Currency select and the E-commerce > Subscription
-					// selects alike. Keyed to the wrapper (not #currency alone)
-					// so a new inline select can't fall back to wp-admin's own
-					// bordered select chrome inside the wrapper's border.
-					#currency,
+					// A native select inside an inline setting row's control box.
+					// The Settings page's own selects are SelectMenu buttons now
+					// (`.bp-select-menu`, admin.scss) and `#currency` is one of
+					// them, so this rule must not name it: it would strip the
+					// button's border and paint a second chevron on it. Kept for
+					// any native select an add-on puts in a row, so it cannot
+					// fall back to wp-admin's own bordered chrome inside the
+					// wrapper's border.
 					.bp-content_wrapper select {
 						border: none;
 						width: 100%;
@@ -2167,6 +2169,19 @@
 			.analytics-page-go-pro {
 				border-radius: 18px;
 			}
+
+			.analytics-campaign-go-pro_link {
+				display: block;
+				max-width: 1280px;
+				margin-top: 24px;
+			}
+
+			.analytics-campaign-go-pro {
+				display: block;
+				width: 100%;
+				height: auto;
+				border-radius: 18px;
+			}
 		}
 	}
 
@@ -2569,6 +2584,9 @@
 									background-position: 90% 50%;
 
 									@include mode("dark") {
+										// The item's own dark block below paints every option in the
+										// list's colour, the chosen one too. Its hover colour marks it.
+										background-color: #1c232e;
 										color: #cbcfd5;
 										background-image: url("data:image/svg+xml;utf8,<svg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M3.2002 8.71468L5.94305 11.8565L12.8002 4.00195' stroke='%23CBCFD5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
 									}
@@ -3102,6 +3120,16 @@
 										background-repeat: no-repeat;
 										background-size: auto;
 										background-position: 90% 50%;
+
+										// The item's own dark block below paints every option in the
+										// list's colour, the chosen one too. Its hover colour marks it.
+										@include mode("dark") {
+											background-color: #1c232e;
+											color: #cbcfd5;
+											// The light rule's tick is drawn in a dark stroke: on this
+											// background it could hardly be seen.
+											background-image: url("data:image/svg+xml;utf8,<svg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M3.2002 8.71468L5.94305 11.8565L12.8002 4.00195' stroke='%23CBCFD5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+										}
 									}
 
 									@include mode("dark") {

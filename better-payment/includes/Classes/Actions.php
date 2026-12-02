@@ -383,6 +383,14 @@ class Actions {
 
         }
 
+        // A recurring answer for a campaign's own form (PaymentRequestGuard::campaign_form_payment())
+        // is carried out only by the block Stripe handler (see PaymentEntitlement's recurring checkout).
+        // This handler builds a one-time session for a free form, so it refuses: the payer chose
+        // a recurring gift, and charging them once instead is not a fallback.
+        if ( ! empty( $guarded['is_recurring'] ) && ! PaymentEntitlement::is_pro_form( $el_settings ) ) {
+            wp_send_json_error( esc_html( PaymentEntitlement::recurring_unsupported()->get_error_message() ) );
+        }
+
         // Recurring, split-payment and mixed checkouts are Pro's: refused without Pro, built by
         // Pro — see PaymentEntitlement.
         if ( PaymentEntitlement::is_pro_form( $el_settings ) ) {

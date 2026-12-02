@@ -5,6 +5,7 @@ namespace Better_Payment\Lite\Campaign;
 use Better_Payment\Lite\AI\AIManager;
 use Better_Payment\Lite\Controller;
 use Better_Payment\Lite\Campaign\Elements\ElementRegistry;
+use Better_Payment\Lite\Campaign\Support\Money;
 use Better_Payment\Lite\Campaign\Templates\CategoryRegistry;
 use Better_Payment\Lite\Campaign\Templates\TemplateManager;
 
@@ -446,8 +447,14 @@ class CPT extends Controller {
             // created before 2.5.0 (no `bpc_currency`) still follows. A campaign's own
             // currency is its `bpc_currency` meta (Campaign\CampaignCurrency).
             'globalCurrency' => $global_currency,
+            // Today in the site's timezone (Y-m-d). An end date is judged in site time, so the
+            // Settings tab offers no day before this one, whatever the browser's clock says.
+            'siteToday'      => current_time( 'Y-m-d' ),
             // Settings → Currency's choices, `code => name`.
             'currencies'     => CampaignCurrency::currencies(),
+            // Every currency's symbol, `code => symbol`, from the plugin's one table
+            // (Traits\Helper), so the builder prints the symbol the campaign page prints.
+            'currencySymbols' => Money::symbols(),
             // Which enabled gateway cannot charge which currency, for the Settings notice.
             'gatewayCurrencies' => CampaignCurrency::gateway_currencies(),
             // Which weekday the AI wizard's calendar starts on (0 = Sunday), per

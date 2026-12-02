@@ -99,7 +99,78 @@ class Import extends Controller{
         return isset( $_SERVER['HTTP_REFERER'] ) ? esc_url_raw( wp_unslash( $_SERVER['HTTP_REFERER'] ) ) : '';
     }
 
+    /**
+     * The `admin_post_` handler behind Transactions → Import Data.
+     *
+     * The dialog posts with `response=json` and reads the answer: a refused file is
+     * a JSON error with the reason, so the dialog can show it. The handler used to
+     * redirect back whatever happened and keep the reason in a transient nothing
+     * read, and the dialog took the redirect for a success: "File imported
+     * successfully" for a file that inserted no row.
+     *
+     * A request without `response=json` (a plain form post) still gets the redirect
+     * and the transients.
+     *
+     * @return void
+     */
     public function import_transactions() {
+        $result = $this->process_import();
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Chooses the answer's format only; process_import() verified the nonce.
+        $wants_json = isset( $_REQUEST['response'] ) && 'json' === sanitize_key( wp_unslash( $_REQUEST['response'] ) );
+
+        if ( $wants_json ) {
+            $data = array(
+                'message' => $result['message'],
+                'rows'    => $result['rows'],
+            );
+
+            if ( $result['success'] ) {
+                wp_send_json_success( $data );
+            }
+
+            wp_send_json_error( $data, $result['status'] );
+        }
+
+        set_transient(
+            $result['success'] ? 'better_payment_import_transactions_success' : 'better_payment_import_transactions_error',
+            esc_html( $result['message'] ),
+            30
+        );
+        wp_safe_redirect( self::referer() );
+        exit;
+    }
+
+    /**
+     * One import's outcome, in the shape import_transactions() answers with.
+     *
+     * @since 2.5.2
+     *
+     * @param bool   $success Whether rows were inserted.
+     * @param string $message What to tell the admin.
+     * @param int    $rows    Rows inserted.
+     * @param int    $status  HTTP status for a JSON answer.
+     * @return array{success: bool, message: string, rows: int, status: int}
+     */
+    private static function import_result( $success, $message, $rows, $status ) {
+        return array(
+            'success' => (bool) $success,
+            'message' => (string) $message,
+            'rows'    => (int) $rows,
+            'status'  => (int) $status,
+        );
+    }
+
+    /**
+     * Check the request and the uploaded CSV, and insert its rows.
+     *
+     * Never redirects or exits, so it can be called from a test.
+     *
+     * @since 2.5.2
+     *
+     * @return array{success: bool, message: string, rows: int, status: int}
+     */
+    public function process_import() {
         $message = __('Invalid File!', 'better-payment');
         
         // phpcs:ignore PluginCheck.Security.VerifyNonce.UnsafeVerifyNonceStatement -- The result is checked: $invalid_nonce aborts the import below.
@@ -107,9 +178,7 @@ class Import extends Controller{
         $invalid_access = ! current_user_can('manage_options') || ! isset( $_FILES['better-payment-transaction-import-input'] ); 
 
 		if ( $invalid_nonce || $invalid_access ) {
-            set_transient('better_payment_import_transactions_error', esc_html( $message ), 30);
-            wp_safe_redirect( self::referer() );
-            exit;
+            return self::import_result( false, $message, 0, 403 );
 		}
 
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Upload array; tmp_name is set by PHP and the name is checked by validate_csv_file(). Nonce verified above.
@@ -174,20 +243,15 @@ class Import extends Controller{
 
             $table = DB::get_table_name();
             $rowsInserted = $this->bulk_insert_transactions( $table, $data );
-            if ( $rowsInserted !== false && $rowsInserted > 0 ) {
-                /* translators: %d: number of imported transaction rows. */
-                set_transient('better_payment_import_transactions_success', sprintf( esc_html__( '%d rows inserted successfully!', 'better-payment' ), $rowsInserted ), 30);
-            } else {
+            if ( $rowsInserted === false || $rowsInserted <= 0 ) {
                 throw new Exception( __('Failed to insert records into database!', 'better-payment') );
             }
-        } catch (\Exception $exception) {
-            set_transient('better_payment_import_transactions_error', esc_html( $exception->getMessage() ), 30);
-            wp_safe_redirect( self::referer() );
-            exit;
-        }
 
-        wp_safe_redirect( self::referer() );
-        exit;
+            /* translators: %d: number of imported transaction rows. */
+            return self::import_result( true, sprintf( __( '%d rows inserted successfully!', 'better-payment' ), $rowsInserted ), (int) $rowsInserted, 200 );
+        } catch (\Exception $exception) {
+            return self::import_result( false, $exception->getMessage(), 0, 400 );
+        }
     }
 
     /**
@@ -243,7 +307,7 @@ class Import extends Controller{
 
     public function validate_csv_file( $file ){
         if ( empty( $file ) ){
-            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Caught in import_transactions(), which esc_html()s the message before storing it; escaping here too would double-escape.
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Caught in process_import(); import_transactions() escapes the message for the transient or sends it as JSON text; escaping here too would double-escape.
             throw new Exception( __('Invalid File!', 'better-payment') );
         }
 
@@ -251,7 +315,7 @@ class Import extends Controller{
         $allowed_extensions = ['csv'];
 
         if ( empty( $extension ) || ! in_array( $extension, $allowed_extensions ) ) {
-            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Caught in import_transactions(), which esc_html()s the message before storing it; escaping here too would double-escape.
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Caught in process_import(); import_transactions() escapes the message for the transient or sends it as JSON text; escaping here too would double-escape.
             throw new Exception( __('Invalid File!', 'better-payment') );
         }
 

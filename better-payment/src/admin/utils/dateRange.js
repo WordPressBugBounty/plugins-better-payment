@@ -6,33 +6,7 @@
  * and word the trigger the way Pro's Analytics date range does ("Oct 28, 2026 - Nov 11, 2026").
  */
 import { toIsoDate, parseIsoDate } from './helper';
-
-const MONTHS = [
-	'Jan',
-	'Feb',
-	'Mar',
-	'Apr',
-	'May',
-	'Jun',
-	'Jul',
-	'Aug',
-	'Sep',
-	'Oct',
-	'Nov',
-	'Dec',
-];
-
-/**
- * A local date as "Oct 28, 2026".
- *
- * @param {Date} date Date.
- * @return {string} Label.
- */
-const shortDate = ( date ) =>
-	`${ MONTHS[ date.getMonth() ] } ${ String( date.getDate() ).padStart(
-		2,
-		'0'
-	) }, ${ date.getFullYear() }`;
+import { shortDateLabel } from './calendarSettings';
 
 /**
  * Whether a filter is All Time: no usable start or end.
@@ -51,15 +25,16 @@ export const isAllTimeFilter = ( dateFrom, dateTo ) =>
  * @param {string} dateFrom     `YYYY-MM-DD` or ''.
  * @param {string} dateTo       `YYYY-MM-DD` or ''.
  * @param {string} allTimeLabel The translated "All Time".
+ * @param {Object} [locale]     The calendar's date-fns locale (month names); English when omitted.
  * @return {string} Label.
  */
-export const dateRangeLabel = ( dateFrom, dateTo, allTimeLabel ) => {
+export const dateRangeLabel = ( dateFrom, dateTo, allTimeLabel, locale ) => {
 	if ( isAllTimeFilter( dateFrom, dateTo ) ) {
 		return allTimeLabel;
 	}
 
-	const from = shortDate( parseIsoDate( dateFrom ) );
-	const to = shortDate( parseIsoDate( dateTo ) );
+	const from = shortDateLabel( parseIsoDate( dateFrom ), locale );
+	const to = shortDateLabel( parseIsoDate( dateTo ), locale );
 
 	return from === to ? from : `${ from } - ${ to }`;
 };

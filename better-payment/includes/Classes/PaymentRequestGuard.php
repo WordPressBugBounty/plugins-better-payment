@@ -151,6 +151,9 @@ class PaymentRequestGuard {
             'is_recurring'         => false,
             'recurring_price_id'   => '',
             'installment_price_id' => '',
+            // Set only by campaign_form_payment(), for a campaign's own form.
+            'recurring_interval'       => '',
+            'recurring_interval_count' => 0,
         ];
 
         if ( $is_pro_form ) {
@@ -182,7 +185,93 @@ class PaymentRequestGuard {
             return $amount;
         }
 
-        return array_merge( $resolved, $amount );
+        $resolved = array_merge( $resolved, $amount );
+
+        // A campaign's own form (an add-on's: Pro's popup) may take the donation as a
+        // recurring one. Asked only for a campaign posted as its own page, after the amount
+        // passed the campaign's rules.
+        if ( $is_campaign_page ) {
+            return self::campaign_form_payment(
+                $resolved,
+                $settings,
+                $fields,
+                [
+                    'page_id'  => $page_id,
+                    'gateway'  => $gateway,
+                    'campaign' => $campaign,
+                ]
+            );
+        }
+
+        return $resolved;
+    }
+
+    /** Billing periods a campaign's own form may ask for. */
+    const RECURRING_INTERVALS = [ 'day', 'week', 'month', 'year' ];
+
+    /**
+     * Whether a campaign's own form takes this donation as a recurring one.
+     *
+     * Lite has no recurring donation: the default answer is `null` and the payment is the
+     * one-time payment already resolved. An add-on (Pro's popup payment form) may answer:
+     *
+     *   - a `WP_Error`, which refuses the payment;
+     *   - an array with `is_recurring => true` and a `recurring_interval` (one of
+     *     RECURRING_INTERVALS; `recurring_interval_count` 1–12, default 1).
+     *
+     * Only those three keys are read. The amount, the currency and the campaign stay the
+     * guard's own: an add-on decides HOW OFTEN the resolved amount is charged, never how
+     * much. Anything else it returns is ignored, and an answer without a usable interval
+     * refuses the payment rather than charging it once.
+     *
+     * A recurring resolution is honoured only by the block Stripe handler, through
+     * PaymentEntitlement::recurring_checkout(). For any other gateway it is refused here:
+     * charging a donor once who chose "monthly" is not a fallback.
+     *
+     * @param array $resolved The resolution so far (amount, currency, campaign_id, …).
+     * @param array $settings Stored form settings.
+     * @param array $fields   Submitted fields, unslashed.
+     * @param array $context  `page_id`, `gateway`, `campaign` (the verified campaign).
+     * @return array|WP_Error
+     */
+    private static function campaign_form_payment( array $resolved, array $settings, array $fields, array $context ) {
+        /**
+         * Filters whether a campaign's own form takes a donation as a recurring one.
+         *
+         * @param array|WP_Error|null $answer   Null: a one-time payment.
+         * @param array               $resolved The guard's resolution (read-only).
+         * @param array               $settings Stored form settings.
+         * @param array               $fields   Submitted fields, unslashed.
+         * @param array               $context  `page_id`, `gateway`, `campaign`.
+         */
+        $answer = apply_filters( 'better_payment/payment_guard/campaign_form_payment', null, $resolved, $settings, $fields, $context );
+
+        if ( is_wp_error( $answer ) ) {
+            return $answer;
+        }
+
+        if ( ! is_array( $answer ) || empty( $answer['is_recurring'] ) ) {
+            return $resolved;
+        }
+
+        $interval = isset( $answer['recurring_interval'] ) && is_string( $answer['recurring_interval'] ) ? sanitize_key( $answer['recurring_interval'] ) : '';
+        $count    = isset( $answer['recurring_interval_count'] ) && is_numeric( $answer['recurring_interval_count'] ) ? (int) $answer['recurring_interval_count'] : 1;
+
+        if ( ! in_array( $interval, self::RECURRING_INTERVALS, true ) || $count < 1 || $count > 12 || $resolved['amount'] <= 0 ) {
+            return self::form_unavailable();
+        }
+
+        // Only Stripe's handler can start a recurring payment. Refused here, for every
+        // handler at once, so none of them can charge it as a one-time payment.
+        if ( 'stripe' !== ( isset( $context['gateway'] ) ? $context['gateway'] : '' ) ) {
+            return PaymentEntitlement::recurring_unsupported();
+        }
+
+        $resolved['is_recurring']             = true;
+        $resolved['recurring_interval']       = $interval;
+        $resolved['recurring_interval_count'] = $count;
+
+        return $resolved;
     }
 
     /**

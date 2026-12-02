@@ -5,6 +5,7 @@
 @import "./utilities/color";
 @import "./utilities/structure";
 @import "./utilities/base";
+@import "./select-menu";
 
 // Import from mixogen
 @import "./transitional/chart-skeleton";
@@ -1183,32 +1184,6 @@
 		}
 	}
 
-	.bp-campaigns_select {
-		height: 36px !important;
-		min-height: 0 !important;
-		line-height: normal !important;
-		box-sizing: border-box !important;
-		padding: 0 8px !important;
-		border: 1px solid #dde1e7 !important;
-		border-radius: 8px !important;
-		font-size: 13px !important;
-		color: #394357 !important;
-		background: #fff !important;
-		cursor: pointer;
-		box-shadow: none !important;
-
-		&:hover {
-			border-color: #c4c9d4 !important;
-			box-shadow: none !important;
-		}
-		&:focus,
-		&:focus-visible {
-			outline: none !important;
-			border-color: #dde1e7 !important;
-			box-shadow: none !important;
-		}
-	}
-
 	// Bulk row
 	.bp-campaigns_bulk-row {
 		padding: 8px 0;
@@ -1779,24 +1754,6 @@
 		stroke: #6a758c;
 	}
 
-	.bp-campaigns_select {
-		background: #1c232e !important;
-		border-color: #292e39 !important;
-		color: #b9bfca !important;
-		box-shadow: none !important;
-		&:hover {
-			background: #222a36 !important;
-			border-color: #3a4560 !important;
-			box-shadow: none !important;
-		}
-		&:focus,
-		&:focus-visible {
-			outline: none !important;
-			border-color: #292e39 !important;
-			box-shadow: none !important;
-		}
-	}
-
 	.bp-campaigns_apply-btn {
 		background: #1c232e !important;
 		border-color: #292e39 !important;
@@ -1940,6 +1897,10 @@
 					}
 					&.bp-selected {
 						background-color: #141d28;
+						// The light rule's tick is drawn in a dark stroke: on this
+						// background it could hardly be seen.
+						// stylelint-disable-next-line function-url-quotes
+						background-image: url("data:image/svg+xml;utf8,<svg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M3.2002 8.71468L5.94305 11.8565L12.8002 4.00195' stroke='%23CBCFD5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
 					}
 				}
 			}
@@ -2574,6 +2535,9 @@
 								background-position: 90% 50%;
 
 								@include mode("dark") {
+									// The item's own dark block below paints every option in the
+									// list's colour, the chosen one too. Its hover colour marks it.
+									background-color: #1c232e;
 									color: #cbcfd5;
 									background-image: url("data:image/svg+xml;utf8,<svg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M3.2002 8.71468L5.94305 11.8565L12.8002 4.00195' stroke='%23CBCFD5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
 								}
@@ -3701,5 +3665,191 @@ $bp-mcp-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 			#161b25 75%
 		);
 		background-size: 200% 100%;
+	}
+}
+
+// ── List toolbars: a long filter label (Transactions, Subscriptions) ─────────
+//
+// The toolbar is one flex row: search box, filters (components/FilterDropdown.js),
+// Reset. A filter's button shows the chosen option, and a campaign's title can
+// be any length. Nothing in the row had a width of its own, so a long title
+// wrapped inside its 40px button and the row took the space back from its
+// neighbours: the search box shrank from 105px until it read "Sear", and
+// "All Time" broke onto two lines.
+//
+// The chosen label is one line, cut with an ellipsis at $bp-filter-label-max
+// (FilterDropdown puts the whole text in `title`), and no item in the row
+// shrinks. The list under a filter grows with its options up to
+// $bp-filter-list-max, then wraps them, and keeps the tick clear of the text.
+$bp-filter-label-max: 200px;
+$bp-filter-list-max: 320px;
+
+// Under 992px each page made this row a scroll box (`overflow: auto`). A scroll
+// box clips whatever hangs below it, so every filter's list and the whole date
+// popup were cut off at the row's bottom edge: on a phone the date popup showed
+// its first 60px. The row wraps onto more lines instead. `!important`: the
+// pages' own rules sit six and more classes deep.
+@media (max-width: 992px) {
+	.better-payment .bp-transactions_list-section_header-content {
+		flex-wrap: wrap !important;
+		overflow: visible !important;
+		padding-bottom: 0 !important;
+	}
+}
+
+.better-payment .bp-transactions_list-section_header-content {
+	.search-box,
+	.bp-transactions_list-form-select,
+	.bp-transactions_list-form-reset-btn {
+		flex-shrink: 0;
+	}
+
+	.bp-transactions_list-form-select {
+		.bp-filter-dropdown-trigger {
+			min-width: 0;
+		}
+
+		.select-name {
+			display: block;
+			max-width: $bp-filter-label-max;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+	}
+
+	.bp-transactions_list-form-select-dropdown {
+		// `!important`: each page's own rule (`width: 170px`, six and more
+		// classes deep, in mixin/_common.scss and above) outranks this one.
+		right: auto !important;
+		width: max-content !important;
+		min-width: max(100%, 170px) !important;
+		max-width: $bp-filter-list-max !important;
+		box-sizing: border-box;
+
+		.bp-transactions_list-form-select-dropdown-item {
+			overflow-wrap: anywhere;
+
+			&.bp-selected {
+				padding-right: 32px !important;
+				background-position: right 8px center !important;
+			}
+		}
+	}
+
+	// Wide enough not to scroll sideways (that starts at 992px): a row that
+	// no longer fits goes onto a second line.
+	@media (min-width: 993px) {
+		flex-wrap: wrap;
+		row-gap: 8px;
+	}
+}
+
+// ── The select menu (components/settings/SelectMenu.js) ──────────────────────
+//
+// Every select on the Settings page and the Campaigns list's Bulk actions. Its
+// rules are the `bp-select-menu` mixin (./_select-menu.scss), shared with the
+// Quick Setup wizard's stylesheet.
+
+// An inline row's control box draws its own border and clips its content. The
+// menu carries the border itself and its list must reach outside the box.
+.better-payment .bp-content_wrapper.bp-content_wrapper--menu {
+	border: 0 !important;
+	border-radius: 0 !important;
+	overflow: visible !important;
+}
+
+.better-payment {
+	@include bp-select-menu;
+}
+
+// The Campaigns list's Bulk actions: a compact menu beside the 36px Apply
+// button, wide enough for "Delete Permanently".
+.better-payment .bp-campaigns_bulk-menu {
+	flex: 0 0 190px;
+
+	.bp-select-menu .bp-select-menu__trigger {
+		min-height: 36px;
+		padding-top: 4px;
+		padding-bottom: 4px;
+		font-size: 13px;
+	}
+
+	.bp-select-menu .bp-select-menu__option {
+		font-size: 13px;
+	}
+}
+
+// Text inputs beside it in a form are taller than an inline row's control.
+.better-payment .bp-form_content .bp-select-menu .bp-select-menu__trigger {
+	min-height: 46px;
+}
+
+// Dark mode: the theme class is on the app root (App.js).
+.better-payment-dark .bp-select-menu {
+	.bp-select-menu__trigger {
+		border-color: #292e39;
+		background: #0e1421;
+		color: $bp-dark-primary-text-color;
+
+		&:hover:not(:disabled) {
+			border-color: #3a4152;
+		}
+
+		&:focus-visible {
+			border-color: #8f82f5;
+		}
+
+		&:disabled {
+			background: #161c2a;
+			color: #89909d;
+		}
+	}
+
+	&.is-open .bp-select-menu__trigger {
+		border-color: #8f82f5;
+	}
+
+	.bp-select-menu__value.is-placeholder {
+		color: $bp-dark-secondary-text-color;
+	}
+
+	.bp-select-menu__badge {
+		background: #232a3a;
+		color: $bp-dark-secondary-text-color;
+	}
+
+	.bp-select-menu__chevron {
+		color: #b0b6bf;
+	}
+
+	.bp-select-menu__panel {
+		border-color: #292e39;
+		background: #161c2a;
+		box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.6);
+	}
+
+	.bp-select-menu__option {
+		color: $bp-dark-primary-text-color;
+
+		&.is-active {
+			background: rgba(143, 130, 245, 0.16);
+		}
+
+		&.is-selected {
+			color: #b3a9ff;
+
+			.bp-select-menu__badge {
+				background: rgba(143, 130, 245, 0.22);
+				color: #b3a9ff;
+			}
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.better-payment .bp-select-menu .bp-select-menu__trigger,
+	.better-payment .bp-select-menu .bp-select-menu__chevron {
+		transition: none;
 	}
 }

@@ -80,14 +80,48 @@ class CampaignLifecycle {
     }
 
     /**
+     * The same last second as end_timestamp(), as a real (UTC) Unix time.
+     *
+     * end_timestamp() is a site-local "timestamp", right for comparing with
+     * current_time( 'timestamp' ) at any moment. It is not a real instant, and turning it into
+     * one with today's UTC offset is an hour wrong when a daylight-saving change lies between
+     * now and the end date. A clock that counts down to the end (the Countdown element) needs
+     * the instant itself: the end date read in the site's timezone, with the offset in force
+     * ON that date.
+     *
+     * @since 2.5.2
+     *
+     * @param string $end_date Stored `_bpc_end_date` (usually Y-m-d).
+     * @return int|null Unix time, or null with no usable end date.
+     */
+    public static function end_instant( string $end_date ): ?int {
+        $end_date = trim( $end_date );
+        if ( '' === $end_date || null === self::end_timestamp( $end_date ) ) {
+            return null;
+        }
+
+        $has_time = (bool) preg_match( '/\d{1,2}:\d{2}/', $end_date );
+
+        try {
+            $end = new \DateTimeImmutable( $has_time ? $end_date : $end_date . ' 23:59:59', wp_timezone() );
+        } catch ( \Exception $e ) {
+            return null;
+        }
+
+        return $end->getTimestamp();
+    }
+
+    /**
      * The state of a campaign from its meta and raised total. Pure: no database read.
      *
-     * @param array $meta   Campaign meta as MetaBox::get_all() returns it (no leading underscore).
-     * @param float $raised Approved total (CampaignStats `total_raised`).
-     * @param int   $now    Site-local "timestamp" (current_time( 'timestamp' )); 0 = now.
+     * @param array $meta    Campaign meta as MetaBox::get_all() returns it (no leading underscore).
+     * @param float $reached How far the campaign is towards its goal, in the goal's own unit:
+     *                       CampaignGoal::reached() — the approved total for an amount goal
+     *                       (CampaignStats `total_raised`), a donor or donation count otherwise.
+     * @param int   $now     Site-local "timestamp" (current_time( 'timestamp' )); 0 = now.
      * @return string One of the state constants.
      */
-    public static function state_from( array $meta, float $raised, int $now = 0 ): string {
+    public static function state_from( array $meta, float $reached, int $now = 0 ): string {
         if ( self::STATUS_CLOSED === self::normalize_status( $meta['bpc_status'] ?? '' ) ) {
             return self::CLOSED_MANUAL;
         }
@@ -98,8 +132,8 @@ class CampaignLifecycle {
             return self::ENDED_DATE;
         }
 
-        $goal = (float) ( $meta['bpc_goal_amount'] ?? 0 );
-        if ( ! empty( $meta['bpc_close_on_goal'] ) && $goal > 0 && $raised + 0.005 >= $goal ) {
+        $goal = CampaignGoal::target( $meta );
+        if ( ! empty( $meta['bpc_close_on_goal'] ) && $goal > 0 && $reached + 0.005 >= $goal ) {
             return self::ENDED_GOAL;
         }
 
@@ -117,14 +151,13 @@ class CampaignLifecycle {
     public static function state( int $campaign_id, bool $fresh = false ): string {
         $meta = MetaBox::get_all( $campaign_id );
 
-        // The goal is the only rule that needs the total; skip the query when it cannot apply.
-        $raised = 0.0;
-        if ( ! empty( $meta['bpc_close_on_goal'] ) && (float) ( $meta['bpc_goal_amount'] ?? 0 ) > 0 ) {
-            $stats  = CampaignStats::get_stats( $campaign_id, ! $fresh );
-            $raised = (float) ( $stats['total_raised'] ?? 0 );
+        // The goal is the only rule that needs the stats; skip the query when it cannot apply.
+        $reached = 0.0;
+        if ( ! empty( $meta['bpc_close_on_goal'] ) && CampaignGoal::has_goal( $meta ) ) {
+            $reached = CampaignGoal::reached( $meta, CampaignStats::get_stats( $campaign_id, ! $fresh ) );
         }
 
-        return self::state_from( $meta, $raised );
+        return self::state_from( $meta, $reached );
     }
 
     /**

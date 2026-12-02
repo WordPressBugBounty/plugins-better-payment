@@ -33,12 +33,13 @@ class CampaignListColumns extends Controller {
         if ( $column === 'campaign_stats' ) {
             $stats    = CampaignStats::get_stats( $post_id );
             $meta     = MetaBox::get_all( $post_id );
-            $goal     = (float) ( $meta['bpc_goal_amount'] ?? 0 );
+            $goal     = CampaignGoal::target( $meta );
             // The currency the total and the goal are in: the campaign's own
             // (CampaignCurrency), which is also what the stats were summed in.
             $currency = (string) ( $stats['currency'] ?? CampaignCurrency::of( $post_id ) );
             $raised   = $stats['total_raised'];
-            $progress = $stats['progress'];
+            // Against the goal the meta holds now, not the one the stats were cached with.
+            $progress = CampaignGoal::progress( $meta, $stats );
 
             printf(
                 '<strong>%s %s</strong> raised<br><small>%d donors &nbsp;|&nbsp; %d%%</small>',
@@ -54,7 +55,11 @@ class CampaignListColumns extends Controller {
                 printf( '<br><small>+ %s</small>', esc_html( Money::list_by_currency( $others ) ) );
             }
 
-            if ( $goal > 0 ) {
+            if ( $goal > 0 && CampaignGoal::is_count( $meta ) ) {
+                // A count goal is not money: "goal: 500 donors".
+                /* translators: %s: a count goal, e.g. "500 donors". */
+                printf( '<br><small>%s</small>', esc_html( sprintf( __( 'goal: %s', 'better-payment' ), CampaignGoal::count_text( $meta ) ) ) );
+            } elseif ( $goal > 0 ) {
                 printf( '<br><small>of %s %s goal</small>', esc_html( $currency ), esc_html( Money::format( $goal ) ) );
             }
         }

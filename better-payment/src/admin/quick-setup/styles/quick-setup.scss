@@ -1,6 +1,7 @@
 // Reset & Base
 
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap");
+@import "../../styles/select-menu";
 
 #wpcontent,
 .auto-fold #wpcontent {
@@ -527,113 +528,20 @@
 	}
 
 	// ============================================
-	// CURRENCY DROPDOWN
+	// CURRENCY MENU (components/settings/SelectMenu.js, shared with Settings)
 	// ============================================
-	.bp-currency-dropdown {
-		position: relative;
-		display: inline-block;
-		cursor: pointer;
+	@include bp-select-menu;
 
-		&__trigger {
-			display: flex;
-			align-items: center;
-			gap: 8px;
-			padding: 9px 16px 9px 16px;
-			font-size: 14px;
-			line-height: 150%;
-			font-weight: 500;
-			color: #222b3d;
-			background: transparent;
-			border: 1px solid #dfe2ed;
-			border-radius: 8px;
-			cursor: pointer;
-			transition: all 0.3s ease;
-			min-width: 92px;
-			justify-content: space-between;
+	// A button does not inherit its font, and the wizard has no `bp-font_ibm`.
+	.bp-select-menu .bp-select-menu__trigger,
+	.bp-select-menu .bp-select-menu__list {
+		font-family: inherit;
+	}
 
-			// &:before {
-			//   content: "";
-			//   position: absolute;
-			//   top: 50%;
-			//   right: -9px;
-			//   transform: translateY(-50%);
-			//   border: 7px solid;
-			//   border-color: transparent #0101012b transparent transparent;
-			//   border-radius: 4px;
-			//   box-shadow: 0 0 0 #000;
-
-			// }
-
-			&:hover {
-				border-color: #c1d0e5;
-			}
-		}
-
-		&__value {
-			flex: 1;
-			text-align: left;
-		}
-
-		&__icon {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			flex-shrink: 0;
-			line-height: 0;
-
-			svg {
-				transition: transform 0.3s ease;
-			}
-		}
-
-		&-icon-open {
-			transform: rotate(180deg) !important;
-		}
-
-		&__list {
-			position: absolute;
-			bottom: 0;
-			right: -68px;
-			background: #fcfcfc;
-			border: 1px solid #edeff5;
-			border-radius: 8px;
-			box-shadow: -4px 4px 8px 0px rgba(0, 2, 54, 0.0705882353);
-			list-style: none;
-			margin: 0;
-			padding: 8px;
-			z-index: 1000;
-			max-height: 164px;
-			overflow-y: auto;
-			box-sizing: border-box;
-		}
-
-		&__item {
-			font-size: 12px;
-			font-weight: 500;
-			line-height: 140%;
-			color: #6a758c;
-			background: transparent;
-			padding: 6px 10px;
-			border-radius: 4px;
-			margin-bottom: 2px;
-			transition: all 0.25s ease-in-out;
-			cursor: pointer;
-
-			&:last-child {
-				margin-bottom: 0;
-			}
-
-			&:hover {
-				color: #222b3d;
-				background: #f0f3f7;
-			}
-
-			&--active {
-				color: #222b3d;
-				background: #f0f3f7;
-				font-weight: 600;
-			}
-		}
+	// The Currency card: the text on the left, the menu on the right.
+	.bp-setting-card__menu {
+		flex: 0 0 220px;
+		max-width: 100%;
 	}
 
 	// ============================================
@@ -1374,20 +1282,10 @@
 			max-width: 300px;
 		}
 
-		.bp-currency-dropdown {
-			&__trigger {
-				font-size: 12px;
-				padding: 8px 12px 8px 12px;
-			}
-			&__list {
-				bottom: 42px;
-				right: 0;
-				left: 0;
-				max-height: 160px;
-			}
-			&__item {
-				font-size: 11px;
-			}
+		// The Currency card stacks: the menu takes the card's width.
+		.bp-setting-card__menu {
+			flex: 0 0 auto;
+			width: 100%;
 		}
 	}
 

@@ -17,6 +17,8 @@ import { useDraggable } from '@dnd-kit/core';
 import { getAllElements, getElement } from '../fields/FieldRegistry';
 import SuggestedAmountsEditor from './SuggestedAmountsEditor';
 import DonationModeLock from './DonationModeLock';
+import ProgressStyleLock from './ProgressStyleLock';
+import TierStyleLock from './TierStyleLock';
 import RepeaterControl, {
 	liteDrawsRepeater,
 } from '../transitional/RepeaterControl';
@@ -627,20 +629,41 @@ function CustomizationPanel( {
  *
  * A control with no `condition` always shows, so existing schemas are unaffected.
  *
+ * `conditionNot` is the opposite: the control hides when the settings match it
+ * (any listed key matching hides it). It exists because `condition` cannot say
+ * "every mode but this one" for an element saved before the mode setting
+ * existed: such an element has no value for the key, and no value equals
+ * nothing. An add-on uses it to hide the controls of a look it replaced.
+ *
  * @param {Object} control  Schema control.
  * @param {Object} settings The element's current settings.
  * @return {boolean} True when the control should render.
  */
 export function isControlVisible( control, settings = {} ) {
-	const condition = control?.condition;
-	if ( ! condition || typeof condition !== 'object' ) return true;
-
-	return Object.entries( condition ).every( ( [ key, expected ] ) => {
+	const matches = ( key, expected ) => {
 		const actual = settings?.[ key ];
 		return Array.isArray( expected )
 			? expected.includes( actual )
 			: actual === expected;
-	} );
+	};
+
+	const hiddenWhen = control?.conditionNot;
+	if (
+		hiddenWhen &&
+		typeof hiddenWhen === 'object' &&
+		Object.entries( hiddenWhen ).some( ( [ key, expected ] ) =>
+			matches( key, expected )
+		)
+	) {
+		return false;
+	}
+
+	const condition = control?.condition;
+	if ( ! condition || typeof condition !== 'object' ) return true;
+
+	return Object.entries( condition ).every( ( [ key, expected ] ) =>
+		matches( key, expected )
+	);
 }
 
 const EMPTY_TAB_HINT = {
@@ -1727,6 +1750,36 @@ function SettingsControl( {
 			<div className="bp-cb-control">
 				<label className="bp-cb-field-label">{ label }</label>
 				<DonationModeLock onRequestUpgrade={ onRequestUpgrade } />
+			</div>
+		);
+	}
+
+	if ( type === 'progress_style' ) {
+		// Lock stub for Pro's thermometer (Pro replaces the schema entry).
+		// Pro active but not answering (an older Pro): nothing, never an upsell.
+		if ( proEnabled ) {
+			return null;
+		}
+
+		return (
+			<div className="bp-cb-control">
+				<label className="bp-cb-field-label">{ label }</label>
+				<ProgressStyleLock onRequestUpgrade={ onRequestUpgrade } />
+			</div>
+		);
+	}
+
+	if ( type === 'tier_style' ) {
+		// The "Cards" style is Pro's. Free: the list chosen, cards locked. Pro
+		// active but not answering (an older Pro): nothing, never an upsell.
+		if ( proEnabled ) {
+			return null;
+		}
+
+		return (
+			<div className="bp-cb-control">
+				<label className="bp-cb-field-label">{ label }</label>
+				<TierStyleLock onRequestUpgrade={ onRequestUpgrade } />
 			</div>
 		);
 	}

@@ -3,6 +3,7 @@
 namespace Better_Payment\Lite\Campaign\Services;
 
 use Better_Payment\Lite\Campaign\CampaignCurrency;
+use Better_Payment\Lite\Campaign\CampaignGoal;
 use Better_Payment\Lite\Campaign\CampaignLifecycle;
 use Better_Payment\Lite\Campaign\CampaignStats;
 use Better_Payment\Lite\Campaign\MetaBox;
@@ -88,7 +89,7 @@ class RendererService {
         // The mobile "Donate" bar: one per page (the first campaign rendered), never
         // in a preview, and only when the page has an ask to jump to. A closed
         // campaign has none: its notice replaces the button and the amounts.
-        $accepting  = CampaignLifecycle::ACCEPTING === CampaignLifecycle::state_from( $meta, (float) ( $stats['total_raised'] ?? 0 ) );
+        $accepting  = CampaignLifecycle::ACCEPTING === CampaignLifecycle::state_from( $meta, CampaignGoal::reached( $meta, $stats ) );
         $ask_target = ( ! $is_preview && $accepting && ! self::$ask_bar_printed ) ? self::ask_target_id( $columns ) : '';
         $ask_anchor = 'bp-campaign-ask-' . $campaign_id;
         if ( '' !== $ask_target ) {
@@ -502,10 +503,18 @@ class RendererService {
                 break;
 
             case 'progress_bar':
-                $raised        = (float) $stats['total_raised'];
-                $goal          = (float) ( $meta['bpc_goal_amount'] ?? 0 );
+                // The goal is money, donors or donations (CampaignGoal); `$raised` and `$goal`
+                // are in that unit, so one calculation serves all three.
+                $raised        = CampaignGoal::reached( $meta, $stats );
+                $goal          = CampaignGoal::target( $meta );
+                $count_goal    = CampaignGoal::is_count( $meta );
                 $currency      = self::stats_currency( $stats, $meta );
-                $progress      = $stats['progress'];
+                // Measured here, against the goal this meta holds, like the summary's tile.
+                // The cached `$stats['progress']` was measured against the goal the stats were
+                // cached with: after a goal change the bar kept the old percentage beside the
+                // new goal text for as long as the cache lived. Stats that carry only a
+                // percentage (no count or total to measure from) keep it.
+                $progress      = self::progress_from( $meta, $stats );
                 $primary       = $meta['bpc_color_primary'] ?: '#6b63f6';
                 $headline      = ! empty( $settings['headline'] ) ? $settings['headline'] : '';
                 $show_donated  = isset( $settings['show_donated'] ) ? (bool) $settings['show_donated'] : true;
@@ -546,6 +555,63 @@ class RendererService {
                     $goal_fmt         = Money::format( $goal );
                 }
 
+                // A count goal is not money: "Goal: 500 donors", never "Goal: €500".
+                $goal_text = $count_goal ? CampaignGoal::count_text( $meta ) : Money::prefix( $currency_sym ) . $goal_fmt;
+
+                // The figure reached, for a listener that prints it (the bar itself prints only
+                // the percentage). The same rule: "12 donors", never "€12".
+                $raised_fmt  = $round_amounts ? number_format( (int) ceil( $raised ) ) : Money::format( $raised );
+                $raised_text = $count_goal ? CampaignGoal::reached_text( $meta, $stats ) : Money::prefix( $currency_sym ) . $raised_fmt;
+
+                // Extension seam for another progress style (Pro's thermometer). The
+                // listener gets every figure already resolved by the rules above —
+                // no goal, cleared labels, rounding — and MUST return escaped HTML,
+                // or null to keep the bar. Nothing answers on a free install.
+                //
+                // `raised` and `goal` are in the unit of `goal_type` (money, or a count
+                // of donors or donations), so `currency_sym` belongs to them only for
+                // an amount goal. A listener that prints a figure prints `goal_text` /
+                // `raised_text`, which are already right for every type.
+                $custom_progress = apply_filters(
+                    'better_payment/campaign/render_progress_bar',
+                    null,
+                    [
+                        'element'     => $element,
+                        'settings'    => $settings,
+                        'campaign_id' => $campaign_id,
+                        'post'        => $post,
+                        'meta'        => $meta,
+                        'stats'       => $stats,
+                        'is_preview'  => $is_preview,
+                        'data'        => [
+                            'raised'           => $raised,
+                            'raised_fmt'       => $raised_fmt,
+                            'raised_text'      => $raised_text,
+                            'goal'             => $goal,
+                            'goal_fmt'         => $goal_fmt,
+                            'goal_text'        => $goal_text,
+                            'goal_type'        => CampaignGoal::type( $meta ),
+                            'has_goal'         => $has_goal,
+                            'progress'         => $progress,
+                            'display_progress' => $display_progress,
+                            'currency'         => $currency,
+                            'currency_sym'     => $currency_sym,
+                            'primary'          => $primary,
+                            'headline'         => $headline,
+                            'show_donated'     => $show_donated,
+                            'show_goal'        => $show_goal,
+                            'donate_label'     => $donate_label,
+                            'goal_label'       => $goal_label,
+                            'wrap_style'       => $wrap_style,
+                            'state'            => CampaignLifecycle::state_from( $meta, $raised ),
+                        ],
+                    ]
+                );
+                if ( is_string( $custom_progress ) ) {
+                    echo $custom_progress; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the listener's escaped markup.
+                    break;
+                }
+
                 ?>
                 <div class="bp-campaign-progress"
                      style="<?php echo esc_attr( $wrap_style ); ?>">
@@ -574,7 +640,7 @@ class RendererService {
                          aria-valuenow="<?php echo esc_attr( (string) $progress ); ?>"
                          aria-label="<?php echo esc_attr( '' !== $headline ? $headline : __( 'Fundraising progress', 'better-payment' ) ); ?>"<?php endif; ?>>
                         <div class="bp-progress-bar"
-                             style="width:<?php echo esc_attr( $progress ); ?>%;
+                             style="width:<?php echo esc_attr( (string) $progress ); ?>%;
                                     background-color:<?php echo esc_attr( $primary ); ?>;
                                     --bp-progress-color:<?php echo esc_attr( $primary ); ?>;"></div>
                     </div>
@@ -587,7 +653,7 @@ class RendererService {
                             <?php endif; ?>
                             <?php if ( $show_goal ) : ?>
                                 <span class="bp-progress-goal">
-                                    <?php echo esc_html( trim( $goal_label . ' ' . $currency_sym . $goal_fmt ) ); ?>
+                                    <?php echo esc_html( trim( $goal_label . ' ' . $goal_text ) ); ?>
                                 </span>
                             <?php endif; ?>
                         </div>
@@ -604,15 +670,16 @@ class RendererService {
                 $show_days     = (bool) ( $settings['show_days']    ?? true );
                 $sm_width      = self::resolve_element_width( $settings );
                 $sm_align      = in_array( $settings['align'] ?? '', [ 'left', 'center', 'right' ], true ) ? $settings['align'] : 'left';
-                $goal          = (float) ( $meta['bpc_goal_amount'] ?? 0 );
-                $percent       = $goal > 0 ? min( 100, round( ( (float) $stats['total_raised'] / $goal ) * 100, 1 ) ) : 0;
+                // Towards the campaign's goal, whatever it counts (CampaignGoal).
+                $goal          = CampaignGoal::target( $meta );
+                $percent       = CampaignGoal::progress( $meta, $stats );
                 // A figure the campaign cannot support is omitted, never shown as 0:
                 // no goal → no percentage; no end date → no "Days Left" (it used to
                 // read "0 Days Left", i.e. tell every visitor the appeal was over).
                 $show_percent  = $show_percent && $goal > 0;
                 // A campaign that stopped taking donations has no days left to count.
                 $show_days     = $show_days && isset( $stats['days_remaining'] )
-                    && CampaignLifecycle::ACCEPTING === CampaignLifecycle::state_from( $meta, (float) ( $stats['total_raised'] ?? 0 ) );
+                    && CampaignLifecycle::ACCEPTING === CampaignLifecycle::state_from( $meta, CampaignGoal::reached( $meta, $stats ) );
                 $sm_currency     = self::stats_currency( $stats, $meta );
                 $sm_currency_sym = self::currency_symbol( $sm_currency );
 
@@ -642,20 +709,20 @@ class RendererService {
                         <?php if ( $show_donors ) : ?>
                             <div class="bp-summary-item bp-summary-item--donors">
                                 <strong><?php echo esc_html( $stats['donor_count'] ); ?></strong>
-                                <span><?php esc_html_e( 'Donors', 'better-payment' ); ?></span>
+                                <span><?php echo esc_html( _n( 'Donor', 'Donors', (int) $stats['donor_count'], 'better-payment' ) ); ?></span>
                             </div>
                         <?php endif; ?>
                         <?php if ( $show_percent ) : ?>
                             <div class="bp-summary-item bp-summary-item--percent">
-                                <strong><?php echo esc_html( $percent ); ?>%</strong>
+                                <strong><?php echo esc_html( (string) $percent ); ?>%</strong>
                                 <?php // "Funded", not "Raised": the amount tile already says "Raised", and two tiles with one label read as one figure twice. ?>
-                                <span><?php esc_html_e( 'Funded', 'better-payment' ); ?></span>
+                                <span><?php echo esc_html( CampaignGoal::percent_label( $meta ) ); ?></span>
                             </div>
                         <?php endif; ?>
                         <?php if ( $show_days ) : ?>
                             <div class="bp-summary-item bp-summary-item--days">
                                 <strong><?php echo esc_html( (string) (int) $stats['days_remaining'] ); ?></strong>
-                                <span><?php esc_html_e( 'Days Left', 'better-payment' ); ?></span>
+                                <span><?php echo esc_html( _n( 'Day Left', 'Days Left', (int) $stats['days_remaining'], 'better-payment' ) ); ?></span>
                             </div>
                         <?php endif; ?>
                     </div>
@@ -688,7 +755,7 @@ class RendererService {
                 // the payment guard refuses them too). Visitors get the closed message in place
                 // of the button. The builder keeps the button, so the element stays editable,
                 // and says what visitors see instead.
-                $lifecycle           = CampaignLifecycle::state_from( $meta, (float) ( $stats['total_raised'] ?? 0 ) );
+                $lifecycle           = CampaignLifecycle::state_from( $meta, CampaignGoal::reached( $meta, $stats ) );
                 $preview_closed_note = '';
                 if ( CampaignLifecycle::ACCEPTING !== $lifecycle ) {
                     $closed_message = CampaignLifecycle::closed_message( $meta, $lifecycle );
@@ -697,7 +764,10 @@ class RendererService {
                         $closed_style = 'width:' . $width . '%;' . ( 'center' === $align ? 'margin:0 auto;' : ( 'right' === $align ? 'margin-left:auto;' : '' ) );
                         ?>
                         <div class="bp-campaign-donate-wrap bp-campaign-donate-wrap--closed" style="<?php echo esc_attr( $closed_style ); ?>">
-                            <p class="bp-campaign-closed-notice" role="status" data-state="<?php echo esc_attr( $lifecycle ); ?>"><?php echo esc_html( $closed_message ); ?></p>
+                            <p class="bp-campaign-closed-notice" role="status" data-state="<?php echo esc_attr( $lifecycle ); ?>"><?php
+                                // The message is a textarea: its line breaks are the owner's.
+                                echo nl2br( esc_html( $closed_message ) );
+                            ?></p>
                         </div>
                         <?php
                         break;
@@ -864,7 +934,7 @@ class RendererService {
             case 'donate_amount':
                 // Nothing to pick on a campaign that takes no donations: the Donate Button's
                 // slot carries the closed message. Kept in the builder so it stays editable.
-                if ( ! $is_preview && CampaignLifecycle::ACCEPTING !== CampaignLifecycle::state_from( $meta, (float) ( $stats['total_raised'] ?? 0 ) ) ) {
+                if ( ! $is_preview && CampaignLifecycle::ACCEPTING !== CampaignLifecycle::state_from( $meta, CampaignGoal::reached( $meta, $stats ) ) ) {
                     break;
                 }
                 $amounts_meta    = $meta['bpc_suggested_amounts'] ?? [];
@@ -915,29 +985,101 @@ class RendererService {
                 $da_default_index = self::default_amount_index( $amounts_meta );
                 $da_default_value = null === $da_default_index ? '' : self::amount_input_value( $amounts_meta[ $da_default_index ]['amount'] ?? 0 );
                 ?>
+                <?php
+                // Each amount as the picker shows it. `description` is what that amount pays
+                // for ("Feeds a family for a week"), printed only while the element's
+                // `show_descriptions` is on. A Donate Amount element saved before the setting
+                // existed has no such key and stays as it was: descriptions were stored for
+                // years without ever being shown, some of them written by the AI and never
+                // read by the owner, so they must not appear on a live page by themselves.
+                $da_show_desc = ! empty( $settings['show_descriptions'] );
+                $da_tiers     = [];
+                foreach ( $amounts_meta as $i => $item ) {
+                    $da_amt     = floatval( $item['amount'] ?? 0 );
+                    $da_tiers[] = [
+                        'id'          => isset( $item['id'] ) && is_scalar( $item['id'] ) ? (string) $item['id'] : '',
+                        'uid'         => 'bp_camt_' . $da_group . '_' . $i,
+                        'amount'      => $da_amt,
+                        'label'       => Money::with_symbol( $currency_symbol, $da_amt ),
+                        'description' => $da_show_desc && isset( $item['description'] ) && is_scalar( $item['description'] )
+                            ? trim( sanitize_text_field( (string) $item['description'] ) )
+                            : '',
+                        'is_default'  => $i === $da_default_index,
+                    ];
+                }
+                $da_has_desc     = (bool) array_filter( wp_list_pluck( $da_tiers, 'description' ) );
+                $da_default_desc = null === $da_default_index ? '' : $da_tiers[ $da_default_index ]['description'];
+
+                /**
+                 * Filters the Donate Amount element's list of amounts. `null` (the default)
+                 * draws Lite's chips. A string replaces the list — and only the list: the
+                 * headline and the custom amount field stay Lite's. Pro's "Cards" style answers.
+                 *
+                 * The markup MUST keep the picker's contract, which the campaign script, the
+                 * payment guard's amounts and Pro's popup read: one
+                 * `input[type=radio].bp-option-amount` per amount, named
+                 * `option_amount_{group}`, with the amount as its value and `uid` as its id.
+                 * It must already be escaped.
+                 *
+                 * @param string|null $html Null.
+                 * @param array       $ctx  `element`, `settings`, `campaign_id`, `meta`, `is_preview`
+                 *                          and `data`: `tiers` (id, uid, amount, label, description,
+                 *                          is_default), `group`, `currency_symbol`.
+                 */
+                $da_custom_list = apply_filters(
+                    'better_payment/campaign/render_donate_amount',
+                    null,
+                    [
+                        'element'     => $element,
+                        'settings'    => $settings,
+                        'campaign_id' => $campaign_id,
+                        'meta'        => $meta,
+                        'is_preview'  => $is_preview,
+                        'data'        => [
+                            'tiers'           => $da_tiers,
+                            'group'           => $da_group,
+                            'currency_symbol' => $currency_symbol,
+                        ],
+                    ]
+                );
+                $da_custom_list = is_string( $da_custom_list ) && '' !== trim( $da_custom_list ) ? $da_custom_list : null;
+                ?>
                 <div class="bp-campaign-donate" style="<?php echo esc_attr( $da_wrap_style ); ?>">
                     <?php if ( $da_headline ) : ?>
                         <h3 class="bp-donate-headline"><?php echo esc_html( $da_headline ); ?></h3>
                     <?php endif; ?>
+                    <?php if ( null !== $da_custom_list ) : ?>
+                        <?php echo $da_custom_list; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the filter's contract: already escaped, like render_element_{type}. ?>
+                    <?php else : ?>
                     <div class="bp-donate_amounts">
-                        <?php foreach ( $amounts_meta as $i => $item ) :
-                            $amt        = floatval( $item['amount'] ?? 0 );
-                            $uid        = 'bp_camt_' . $da_group . '_' . $i;
-                            $is_default = $i === $da_default_index;
-                        ?>
+                        <?php foreach ( $da_tiers as $da_tier ) : ?>
                             <input
                                 type="radio"
                                 class="bp-option-amount"
-                                id="<?php echo esc_attr( $uid ); ?>"
+                                id="<?php echo esc_attr( $da_tier['uid'] ); ?>"
                                 name="option_amount_<?php echo esc_attr( $da_group ); ?>"
-                                value="<?php echo esc_attr( $amt ); ?>"
-                                <?php checked( $is_default ); ?>
+                                value="<?php echo esc_attr( $da_tier['amount'] ); ?>"
+                                <?php if ( '' !== $da_tier['description'] ) : ?>
+                                data-bp-amount-description="<?php echo esc_attr( $da_tier['description'] ); ?>"
+                                <?php endif; ?>
+                                <?php checked( $da_tier['is_default'] ); ?>
                             />
-                            <label for="<?php echo esc_attr( $uid ); ?>" class="bp-amount-label">
-                                <?php echo esc_html( Money::with_symbol( $currency_symbol, $amt ) ); ?>
+                            <label for="<?php echo esc_attr( $da_tier['uid'] ); ?>" class="bp-amount-label">
+                                <?php echo esc_html( $da_tier['label'] ); ?>
                             </label>
                         <?php endforeach; ?>
                     </div>
+                    <?php
+                    // What the picked amount pays for. Printed with the default amount's text
+                    // (so it is right without JavaScript and on the builder canvas) and kept in
+                    // step by the campaign script. Empty, not removed, while the picked amount
+                    // has none: the line keeps its height, so the Donate button below does not
+                    // move when the donor picks another amount.
+                    if ( $da_has_desc ) :
+                        ?>
+                        <p class="bp-amount-description" aria-live="polite"><?php echo esc_html( $da_default_desc ); ?></p>
+                    <?php endif; ?>
+                    <?php endif; ?>
                     <?php if ( $allow_custom ) : ?>
                     <div class="other_amount_section">
                         <span class="bp-amount-currency"><?php echo esc_html( $currency_symbol ); ?></span>
@@ -1041,6 +1183,85 @@ class RendererService {
                 </div>
                 <?php
                 endif;
+                break;
+
+            case 'countdown':
+                // Counts down to the campaign's end date — the same last second the lifecycle
+                // closes it on (CampaignLifecycle::end_timestamp(), inclusive to 23:59:59).
+                $cd_end   = CampaignLifecycle::end_timestamp( is_string( $meta['bpc_end_date'] ?? null ) ? $meta['bpc_end_date'] : '' );
+                $cd_now   = (int) current_time( 'timestamp' );
+                // The real instant of that last second, in the site's timezone. The seconds
+                // left are counted to it, never to the site-local "timestamp" above: across a
+                // daylight-saving change the two are an hour apart, and the countdown said
+                // "ended" an hour before (or after) the campaign stopped taking donations.
+                $cd_end_utc = CampaignLifecycle::end_instant( is_string( $meta['bpc_end_date'] ?? null ) ? $meta['bpc_end_date'] : '' );
+                $cd_left    = null !== $cd_end && null !== $cd_end_utc && $cd_end > $cd_now ? max( 0, $cd_end_utc - time() ) : 0;
+                $cd_state = CampaignLifecycle::state_from( $meta, CampaignGoal::reached( $meta, $stats ) );
+
+                // Nothing to count down to: no end date, the date has passed, or the campaign
+                // stopped taking donations another way. Visitors get no element at all (like
+                // the summary's Days Left). The builder says why, in words: a blank placeholder
+                // cannot tell "set an end date" from a broken widget.
+                if ( null === $cd_end || $cd_left <= 0 || CampaignLifecycle::ACCEPTING !== $cd_state ) {
+                    if ( $is_preview ) {
+                        $cd_note = null === $cd_end
+                            ? __( 'Countdown: set an Ending Date in Settings → Availability. Visitors see nothing here until you do.', 'better-payment' )
+                            : __( 'Countdown: this campaign is no longer taking donations, so visitors see nothing here.', 'better-payment' );
+                        ?>
+                        <p class="bp-campaign-countdown-preview-note" style="margin:0;padding:8px 12px;border:1px dashed #d97706;border-radius:6px;background:#fffbeb;color:#92400e;font-size:13px;line-height:1.4;"><?php echo esc_html( $cd_note ); ?></p>
+                        <?php
+                    }
+                    break;
+                }
+
+                $cd_headline     = isset( $settings['headline'] ) ? (string) $settings['headline'] : __( 'Campaign ends in', 'better-payment' );
+                $cd_show_seconds = (bool) ( $settings['show_seconds'] ?? true );
+                $cd_display      = in_array( $settings['display'] ?? '', [ 'boxes', 'inline' ], true ) ? $settings['display'] : 'boxes';
+                $cd_width        = self::resolve_element_width( $settings );
+                $cd_align        = in_array( $settings['align'] ?? '', [ 'left', 'center', 'right' ], true ) ? $settings['align'] : 'left';
+
+                $cd_wrap_style = 'width:' . $cd_width . '%;';
+                if ( 'center' === $cd_align ) {
+                    $cd_wrap_style .= 'margin:0 auto;';
+                } elseif ( 'right' === $cd_align ) {
+                    $cd_wrap_style .= 'margin-left:auto;';
+                }
+
+                $cd_units = [
+                    'days'    => [ (int) floor( $cd_left / DAY_IN_SECONDS ), __( 'Days', 'better-payment' ) ],
+                    'hours'   => [ (int) floor( ( $cd_left % DAY_IN_SECONDS ) / HOUR_IN_SECONDS ), __( 'Hours', 'better-payment' ) ],
+                    'minutes' => [ (int) floor( ( $cd_left % HOUR_IN_SECONDS ) / MINUTE_IN_SECONDS ), __( 'Minutes', 'better-payment' ) ],
+                    'seconds' => [ (int) ( $cd_left % MINUTE_IN_SECONDS ), __( 'Seconds', 'better-payment' ) ],
+                ];
+                if ( ! $cd_show_seconds ) {
+                    unset( $cd_units['seconds'] );
+                }
+
+                // `$cd_end_utc` is the end as a real (UTC) Unix time, for the script that keeps
+                // the figures moving (CampaignLifecycle::end_instant()). The figures printed here
+                // are complete on their own: without JavaScript, and in the builder (which strips
+                // scripts), they simply stand still.
+                ?>
+                <div class="bp-campaign-countdown bp-campaign-countdown--<?php echo esc_attr( $cd_display ); ?> bp-campaign-countdown--align-<?php echo esc_attr( $cd_align ); ?>"
+                     style="<?php echo esc_attr( $cd_wrap_style ); ?>"
+                     role="timer"
+                     aria-label="<?php echo esc_attr( '' !== $cd_headline ? $cd_headline : __( 'Time left to donate', 'better-payment' ) ); ?>"
+                     data-bp-countdown-end="<?php echo esc_attr( (string) $cd_end_utc ); ?>">
+                    <?php if ( '' !== $cd_headline ) : ?>
+                        <h3 class="bp-countdown-headline"><?php echo esc_html( $cd_headline ); ?></h3>
+                    <?php endif; ?>
+                    <div class="bp-countdown-units">
+                        <?php foreach ( $cd_units as $cd_unit => $cd_pair ) : ?>
+                            <div class="bp-countdown-unit bp-countdown-unit--<?php echo esc_attr( $cd_unit ); ?>">
+                                <strong class="bp-countdown-value" data-bp-countdown-unit="<?php echo esc_attr( $cd_unit ); ?>"><?php echo esc_html( 'days' === $cd_unit ? (string) $cd_pair[0] : sprintf( '%02d', $cd_pair[0] ) ); ?></strong>
+                                <span class="bp-countdown-label"><?php echo esc_html( $cd_pair[1] ); ?></span>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                    <?php // Shown by the script when the count reaches zero while the page is open. ?>
+                    <p class="bp-countdown-ended" hidden><?php esc_html_e( 'This campaign has ended.', 'better-payment' ); ?></p>
+                </div>
+                <?php
                 break;
 
             default:
@@ -1560,6 +1781,33 @@ class RendererService {
      * Returns the global Better Payment currency code from plugin settings.
      */
     /**
+     * Progress towards the goal this meta holds, from the figures these stats carry.
+     *
+     * `$stats['progress']` is cached with the stats, so it lags a goal change by the cache's
+     * lifetime. The figure reached does not depend on the goal, so progress is measured here
+     * whenever the stats carry it. Stats that hold only a percentage (a caller's own figures)
+     * keep it.
+     *
+     * @param array $meta  Campaign meta.
+     * @param array $stats Campaign stats.
+     * @return float 0–100, one decimal.
+     */
+    private static function progress_from( array $meta, array $stats ): float {
+        $reached_key = 'total_raised';
+        if ( CampaignGoal::DONORS === CampaignGoal::type( $meta ) ) {
+            $reached_key = 'donor_count';
+        } elseif ( CampaignGoal::DONATIONS === CampaignGoal::type( $meta ) ) {
+            $reached_key = 'donation_count';
+        }
+
+        if ( array_key_exists( $reached_key, $stats ) ) {
+            return CampaignGoal::progress( $meta, $stats );
+        }
+
+        return CampaignGoal::has_goal( $meta ) ? (float) ( $stats['progress'] ?? 0 ) : 0.0;
+    }
+
+    /**
      * The currency a campaign's figures are in: the one its stats were summed in.
      *
      * The total, the progress and the "+ other currencies" list all come from the
@@ -1802,10 +2050,9 @@ class RendererService {
         $preview_end_date        = $meta_input['bpc_end_date'] ?? '';
         $stats['days_remaining'] = CampaignStats::days_remaining( is_string( $preview_end_date ) ? $preview_end_date : '' );
 
-        $preview_goal = (float) ( $meta_input['bpc_goal_amount'] ?? 0 );
-        if ( $preview_goal > 0 ) {
-            $stats['progress'] = min( 100.0, round( ( $stats['total_raised'] / $preview_goal ) * 100, 1 ) );
-        }
+        // The goal as the builder holds it now: money, donors or donations (CampaignGoal).
+        // No goal is no progress: clearing the goal in the builder empties the bar at once.
+        $stats['progress'] = CampaignGoal::has_goal( $meta_input ) ? CampaignGoal::progress( $meta_input, $stats ) : 0.0;
 
         if ( ! empty( $stats_override ) ) {
             $stats = array_merge( $stats, $stats_override );

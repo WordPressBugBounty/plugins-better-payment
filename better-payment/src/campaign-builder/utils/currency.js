@@ -64,21 +64,22 @@ export function getCampaignCurrency() {
 }
 
 /**
- * The symbol for a currency code; `$` when Intl cannot name it.
+ * The symbol for a currency code; the code itself when the plugin has none.
+ *
+ * Read from `betterPaymentCampaignData.currencySymbols`, the plugin's one symbol
+ * table (PHP `Traits\Helper::get_currency_symbol()`), so the builder prints what
+ * the campaign page prints. It asked the browser's `Intl` before, which answered
+ * "A$" where the page said "$" and "AED" where the page had a symbol.
  *
  * @param {string} currency ISO code.
  * @return {string} Symbol.
  */
 export function currencySymbol( currency ) {
-	try {
-		return (
-			new Intl.NumberFormat( 'en-US', { style: 'currency', currency } )
-				.formatToParts( 0 )
-				.find( ( p ) => p.type === 'currency' )?.value || '$'
-		);
-	} catch {
-		return '$';
-	}
+	const code = String( currency ?? '' )
+		.trim()
+		.toUpperCase();
+	const symbol = data().currencySymbols?.[ code ];
+	return typeof symbol === 'string' && symbol !== '' ? symbol : code;
 }
 
 /**
@@ -88,6 +89,41 @@ export function currencySymbol( currency ) {
  */
 export function getCampaignCurrencySymbol() {
 	return currencySymbol( getCampaignCurrency() );
+}
+
+/**
+ * A symbol as it stands before an amount in a line of text: followed by a space
+ * when it is a currency code and not a sign ("CHF 500", but "$500").
+ *
+ * The same rule as PHP's `Campaign\Support\Money::prefix()`, which the campaign
+ * page uses: a code is three capital letters and nothing else. A field that
+ * shows the symbol in a box of its own (the goal, an amount) uses the symbol.
+ *
+ * @param {string} symbol Currency symbol.
+ * @return {string} The symbol, with a space after a code.
+ */
+export function symbolPrefix( symbol ) {
+	const text = String( symbol ?? '' );
+	return /^[A-Z]{3}$/.test( text ) ? `${ text } ` : text;
+}
+
+/**
+ * A currency's symbol as it stands before an amount.
+ *
+ * @param {string} currency ISO code.
+ * @return {string} Prefix.
+ */
+export function currencyPrefix( currency ) {
+	return symbolPrefix( currencySymbol( currency ) );
+}
+
+/**
+ * The open campaign's currency symbol as it stands before an amount.
+ *
+ * @return {string} Prefix.
+ */
+export function getCampaignCurrencyPrefix() {
+	return currencyPrefix( getCampaignCurrency() );
 }
 
 /**
@@ -103,6 +139,30 @@ export function currencyOptions() {
 			value: code,
 			label: `${ code } — ${ list[ code ] }`,
 		} ) );
+}
+
+/**
+ * The same choices for the Settings tab's searchable select: the code as a
+ * badge and the name as the label. The symbol is not listed (a column of it
+ * was half empty while Intl supplied it, and eight currencies share "$"), but the
+ * search still finds a currency by it: code, name or symbol (the plugin's own,
+ * `currencySymbol()`).
+ *
+ * @return {Array<{value: string, badge: string, label: string, search: string}>} Options.
+ */
+export function currencyChoices() {
+	const list = data().currencies ?? {};
+	return Object.keys( list )
+		.sort()
+		.map( ( code ) => {
+			const symbol = currencySymbol( code );
+			return {
+				value: code,
+				badge: code,
+				label: String( list[ code ] ),
+				search: `${ code } ${ list[ code ] } ${ symbol }`,
+			};
+		} );
 }
 
 /**

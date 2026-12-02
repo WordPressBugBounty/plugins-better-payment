@@ -76,6 +76,53 @@ class StripeService {
     }
 
     /**
+     * Currencies this service refuses to charge: Stripe's three-decimal currencies.
+     *
+     * Stripe takes one of these in thousandths (10.000 KWD is `amount=10000`), and
+     * Handler::stripe_minor_amount() knows whole-unit and two-decimal currencies only: it
+     * would send 1000, one tenth of the order. Reading the charge back divides by the same
+     * 100, so the amount would match the order and the order would be marked paid.
+     *
+     * Better Payment offers none of them. They can only arrive from WooCommerce, whose
+     * gateway charges in the store's currency. They are refused, not supported: see
+     * can_charge().
+     */
+    const THREE_DECIMAL_CURRENCIES = array( 'BHD', 'JOD', 'KWD', 'OMR', 'TND' );
+
+    /**
+     * Whether an amount in this currency can be sent to Stripe without changing its size.
+     *
+     * @since 2.5.2
+     *
+     * @param mixed $currency ISO code, any case.
+     * @return bool
+     */
+    public static function can_charge( $currency ) {
+        $currency = is_scalar( $currency ) ? strtoupper( trim( (string) $currency ) ) : '';
+
+        return ! in_array( $currency, self::THREE_DECIMAL_CURRENCIES, true );
+    }
+
+    /**
+     * The error a request in a refused currency is answered with, before anything is sent.
+     *
+     * @since 2.5.2
+     *
+     * @param mixed $currency ISO code.
+     * @return \WP_Error
+     */
+    public static function unsupported_currency_error( $currency ) {
+        return new \WP_Error(
+            'stripe_unsupported_currency',
+            sprintf(
+                /* translators: %s: currency code, e.g. KWD */
+                __( 'Better Payment cannot charge in %s.', 'better-payment' ),
+                is_scalar( $currency ) ? strtoupper( sanitize_text_field( (string) $currency ) ) : ''
+            )
+        );
+    }
+
+    /**
      * Create a Stripe Checkout Session.
      *
      * Same request mechanics as the existing surfaces (Basic auth header,
@@ -90,6 +137,13 @@ class StripeService {
     public static function create_checkout_session( $session_args, $secret_key ) {
         if ( empty( $secret_key ) || ! is_array( $session_args ) ) {
             return new \WP_Error( 'stripe_error', __( 'Stripe is not configured.', 'better-payment' ) );
+        }
+
+        // The last line: no caller can send an amount Stripe would read at another size.
+        foreach ( isset( $session_args['line_items'] ) && is_array( $session_args['line_items'] ) ? $session_args['line_items'] : array() as $line_item ) {
+            if ( is_array( $line_item ) && isset( $line_item['currency'] ) && ! self::can_charge( $line_item['currency'] ) ) {
+                return self::unsupported_currency_error( $line_item['currency'] );
+            }
         }
 
         $response = wp_safe_remote_post(
@@ -197,6 +251,11 @@ class StripeService {
     public static function create_payment_intent( $intent_args, $secret_key ) {
         if ( empty( $secret_key ) || ! is_array( $intent_args ) ) {
             return new \WP_Error( 'stripe_error', __( 'Stripe is not configured.', 'better-payment' ) );
+        }
+
+        // See create_checkout_session(): a renewal in a refused currency is not sent.
+        if ( isset( $intent_args['currency'] ) && ! self::can_charge( $intent_args['currency'] ) ) {
+            return self::unsupported_currency_error( $intent_args['currency'] );
         }
 
         $response = wp_safe_remote_post(

@@ -383,19 +383,6 @@ export const apiUtils = {
 	},
 
 	/**
-	 * Format currency values
-	 * @param {number} amount - Amount to format
-	 * @param {string} currency - Currency code
-	 * @returns {string} Formatted currency
-	 */
-	formatCurrency: ( amount, currency = 'USD' ) => {
-		return new Intl.NumberFormat( 'en-US', {
-			style: 'currency',
-			currency: currency,
-		} ).format( amount );
-	},
-
-	/**
 	 * Format date values
 	 * @param {string} date - Date string
 	 * @returns {string} Formatted date

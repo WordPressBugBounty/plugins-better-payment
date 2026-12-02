@@ -93,6 +93,8 @@ class Setup_Wizard
                 'settings' => DB::get_settings(),
                 'is_tracking' => get_option('better_payment_settings_opt_in') === 'yes' ? 1 : 0,
                 'currencies' => $this->get_currency_list(),
+                // Code => name, the labels of the Currency menu (the same menu as Settings → General).
+                'currencyNames' => $this->get_currency_names_list(),
                 // The same live gate as every other Pro check (a defined Pro constant is not an
                 // active, licensed Pro). Arrives as '1' / '' like pro_enabled.
                 'is_pro' => \Better_Payment\Lite\Classes\ProCompatibility::pro_enabled(),
@@ -201,7 +203,12 @@ class Setup_Wizard
 		}
 
         try{
-            Settings::save_default_settings(1);
+            // No reset to the defaults first. The wizard runs on a site that already
+            // has settings too (set up again, plugin installed again), and a reset
+            // removed every key that is in no default list: the Stripe webhook
+            // secrets, the Razorpay keys, an add-on's settings. Settings::save_settings()
+            // starts from the stored values with the defaults under them, so a new
+            // site still gets every default.
             // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON payload; its exact bytes must reach json_decode(). Settings::save_settings() sanitizes the decoded values.
             $form_data = isset($_POST['form_data']) ? wp_unslash($_POST['form_data']) : '';
             Settings::save_settings(json_decode($form_data, true));

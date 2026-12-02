@@ -35,6 +35,27 @@ export const PAYPAL_REFUND_CREDENTIALS_QUICK_SETUP_FILTER =
 export const SETTINGS_TABS_FILTER = 'better_payment_settings_tabs';
 
 /**
+ * A block an add-on draws at the end of the Stripe settings, for a setting that belongs to
+ * Stripe and that only the add-on reads. Callback: `( node, { active, registerSave } )`,
+ * starting from `null`, so a free install draws nothing there.
+ *
+ * `active` is true while the Stripe section is open (every section stays mounted, so an add-on
+ * loads its data only once it is). The block owns its data, like an add-on tab: it calls
+ * `registerSave( fn )`, and the page header's Save Changes runs `fn` after Lite's own save while
+ * the Stripe section is open. `fn` may return a promise and shows its own notices.
+ */
+export const STRIPE_SETTINGS_SECTION_FILTER =
+	'better_payment_settings_stripe_section';
+
+/**
+ * The section slots this Lite applies, handed to `better_payment_settings_tabs` as its second
+ * argument (`{ slots }`). A filter cannot be asked whether anyone applies it, so an add-on that
+ * moved its settings from a tab of its own into a section reads this to know which Lite it is
+ * beside: with the name listed it fills the slot, without it (an older Lite) it keeps its tab.
+ */
+export const SETTINGS_SLOTS = [ 'stripe_section' ];
+
+/**
  * The add-on tabs worth rendering: well-formed entries only, first one per id, never one that
  * would take over a built-in tab.
  *

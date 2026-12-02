@@ -4,44 +4,16 @@
  * Payment gateway and feature toggles configuration
  */
 
-import { useState, useRef, useEffect } from '@wordpress/element';
+import SelectMenu from '../../../components/settings/SelectMenu';
+import { currencyMenuOptions } from '../../../utils/selectMenu';
 
 export default function SettingsContent( {
 	data,
 	currencies,
+	currencyNames,
 	onDataChange,
 	onNext,
 } ) {
-	const [ isCurrencyDropdownOpen, setIsCurrencyDropdownOpen ] =
-		useState( false );
-	const currencyDropdownRef = useRef( null );
-
-	// Handle click outside to close dropdown
-	useEffect( () => {
-		const handleClickOutside = ( event ) => {
-			if (
-				currencyDropdownRef.current &&
-				! currencyDropdownRef.current.contains( event.target )
-			) {
-				setIsCurrencyDropdownOpen( false );
-			}
-		};
-
-		if ( isCurrencyDropdownOpen ) {
-			document.addEventListener( 'mousedown', handleClickOutside );
-			return () =>
-				document.removeEventListener( 'mousedown', handleClickOutside );
-		}
-	}, [ isCurrencyDropdownOpen ] );
-
-	const handleCurrencySelect = ( currency ) => {
-		onDataChange( {
-			...data,
-			better_payment_settings_general_general_currency: currency,
-		} );
-		setIsCurrencyDropdownOpen( false );
-	};
-
 	return (
 		<div className="bp-wizard__content bp-wizard__content--settings">
 			<div className="bp-settings">
@@ -282,83 +254,40 @@ export default function SettingsContent( {
 
 					<div className="bp-setting-card bp-setting-card--full">
 						<div className="bp-setting-card__info">
-							<h3 className="bp-setting-card__title">Currency</h3>
+							<h3
+								id="bp-wizard-currency-label"
+								className="bp-setting-card__title"
+							>
+								Currency
+							</h3>
 							<p className="bp-setting-card__description">
 								Select the default currency for each
 								transaction. You can also overwrite this setting
 								from each form control.
 							</p>
 						</div>
-						<div
-							ref={ currencyDropdownRef }
-							className="bp-currency-dropdown"
-							onClick={ () =>
-								setIsCurrencyDropdownOpen(
-									! isCurrencyDropdownOpen
-								)
-							}
-						>
-							<button
-								className="bp-currency-dropdown__trigger"
-								type="button"
-							>
-								<span className="bp-currency-dropdown__value">
-									{ data?.better_payment_settings_general_general_currency ||
-										'USD' }
-								</span>
-								<span className="bp-currency-dropdown__icon">
-									<svg
-										width="12"
-										height="8"
-										viewBox="0 0 12 8"
-										fill="none"
-										xmlns="http://www.w3.org/2000/svg"
-										className={
-											isCurrencyDropdownOpen
-												? 'bp-currency-dropdown-icon-open'
-												: ''
-										}
-									>
-										<path
-											d="M1 1.5L6 6.5L11 1.5"
-											stroke="#6B7280"
-											strokeWidth="1.5"
-											strokeLinecap="round"
-											strokeLinejoin="round"
-										/>
-									</svg>
-								</span>
-							</button>
-
-							{ isCurrencyDropdownOpen && (
-								<ul className="bp-currency-dropdown__list">
-									{ Object.keys( currencies ).map(
-										( currency ) => (
-											<li
-												key={ currency }
-												className={ `bp-currency-dropdown__item ${
-													( data?.better_payment_settings_general_general_currency ||
-														'USD' ) === currency
-														? 'bp-currency-dropdown__item--active'
-														: ''
-												}` }
-												onClick={ () =>
-													handleCurrencySelect(
-														currency
-													)
-												}
-												role="option"
-												aria-selected={
-													( data?.better_payment_settings_general_general_currency ||
-														'USD' ) === currency
-												}
-											>
-												{ currency }
-											</li>
-										)
-									) }
-								</ul>
-							) }
+						{ /* The Settings page's own select menu, so the two
+						     Currency fields look and behave alike. */ }
+						<div className="bp-setting-card__menu">
+							<SelectMenu
+								id="bp-wizard-currency"
+								labelledBy="bp-wizard-currency-label"
+								options={ currencyMenuOptions(
+									currencies,
+									currencyNames
+								) }
+								value={
+									data?.better_payment_settings_general_general_currency ||
+									'USD'
+								}
+								onChange={ ( currency ) =>
+									onDataChange( {
+										...data,
+										better_payment_settings_general_general_currency:
+											currency,
+									} )
+								}
+							/>
 						</div>
 					</div>
 				</div>

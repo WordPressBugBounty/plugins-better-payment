@@ -130,7 +130,7 @@ import { buildPrintDocument } from './_print-document';
 		const $copyButton = $( '.bp-transaction_data-copy_btn' );
 
 		if ( $transactionIDElement.length ) {
-			const transactionID = $.trim( $transactionIDElement.text() );
+			const transactionID = $transactionIDElement.text().trim();
 			navigator.clipboard.writeText( transactionID );
 			$copyButton.css( 'stroke', '#6B59EE' );
 

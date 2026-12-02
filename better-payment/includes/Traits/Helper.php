@@ -464,15 +464,25 @@ trait Helper
     /**
      * Get currency symbol by code
      *
+     * THE one place a currency's symbol comes from, in both plugins: payment forms, receipts,
+     * e-mails, analytics, campaign pages (Campaign\Support\Money::symbol()), and, through
+     * get_currency_symbols_list(), every script that prints one (the frontend forms, the
+     * Campaign Builder, the Payment Form block's editor). Never keep a second table: four of
+     * them once printed "$", "A$" and "AUD" for the same Australian dollar.
+     *
+     * Only the currencies get_currency_data() lists have a symbol. A code outside that list
+     * (a transaction imported in another currency) is printed as its code: Better Payment
+     * supports no currency it does not offer.
+     *
      * @since 0.0.2
      * @param string $currency_code The currency code (e.g., 'USD', 'EUR')
      * @return string The currency symbol or the code if symbol not found
      */
     public function get_currency_symbol($currency_code) {
-        $currency_data = $this->get_currency_data();
+        $symbols = $this->get_currency_symbols_list();
 
-        if (isset($currency_data[$currency_code])) {
-            return $currency_data[$currency_code]['symbol'];
+        if (isset($symbols[$currency_code])) {
+            return $symbols[$currency_code];
         }
 
         return $currency_code; // Fallback to currency code

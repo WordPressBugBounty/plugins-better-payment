@@ -102,6 +102,30 @@ const PRO_CONTENT = {
 			),
 		],
 	},
+	// The Donate Amount element's "Cards" style (TierStyleLock.js).
+	impact_cards: {
+		label: __( 'Impact Cards', 'better-payment' ),
+		tagline: __( 'Show donors what each gift does.', 'better-payment' ),
+		description: __(
+			'Turn the list of amounts into cards: each one with its amount, a picture and what that gift pays for, all visible at once.',
+			'better-payment'
+		),
+		benefits: [
+			__( 'A picture for every amount', 'better-payment' ),
+			__(
+				'Every description visible before the donor picks',
+				'better-payment'
+			),
+			__(
+				'The picked card stands out in your campaign colour',
+				'better-payment'
+			),
+			__(
+				'Works with the popup payment form and every template',
+				'better-payment'
+			),
+		],
+	},
 	// The locked Tablet / Mobile buttons above the Style and Advanced controls
 	// (ResponsiveLock.js).
 	responsive_styles: {
@@ -128,6 +152,24 @@ const PRO_CONTENT = {
 				'Desktop styles stay the fallback for smaller screens',
 				'better-payment'
 			),
+		],
+	},
+	// The Progress Bar's locked "Thermometer" style (ProgressStyleLock.js).
+	progress_thermometer: {
+		label: __( 'Donation Thermometer', 'better-payment' ),
+		tagline: __(
+			'Show progress the way every fundraiser recognises.',
+			'better-payment'
+		),
+		description: __(
+			'Turn the Progress Bar into a fundraising thermometer that fills as donations come in, straight from your live campaign totals.',
+			'better-payment'
+		),
+		benefits: [
+			__( 'Vertical or horizontal thermometer', 'better-payment' ),
+			__( 'Milestone marks at 25, 50 and 75%', 'better-payment' ),
+			__( 'Goal reached and campaign ended states', 'better-payment' ),
+			__( 'Follows your template colours and fonts', 'better-payment' ),
 		],
 	},
 	// The locked Effects row on the Advanced tab (EffectsLock.js).

@@ -46,7 +46,7 @@
 
 import { useState, useMemo } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { getCampaignCurrencySymbol } from '../utils/currency';
+import { getCampaignCurrencySymbol, symbolPrefix } from '../utils/currency';
 import { getCampaignCategories } from '../utils/campaignCategories';
 import ChoiceGroup from './ChoiceGroup';
 import SelectField from './SelectField';
@@ -318,9 +318,9 @@ export function buildBrief( a, currencySymbol ) {
 	}
 	if ( a.amount ) {
 		parts.push(
-			`Fundraising goal: ${ currencySymbol }${ formatAmount(
-				a.amount
-			) }.`
+			`Fundraising goal: ${ symbolPrefix(
+				currencySymbol
+			) }${ formatAmount( a.amount ) }.`
 		);
 	}
 	if ( a.audience ) {
@@ -382,7 +382,9 @@ export default function PromptWizard( {
 		() =>
 			AMOUNT_PRESETS.map( ( preset ) => ( {
 				value: String( preset ),
-				label: `${ currencySymbol }${ preset.toLocaleString() }`,
+				label: `${ symbolPrefix(
+					currencySymbol
+				) }${ preset.toLocaleString() }`,
 			} ) ),
 		[ currencySymbol ]
 	);

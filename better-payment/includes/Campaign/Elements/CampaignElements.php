@@ -480,6 +480,16 @@ class CampaignElements {
                     'type'         => 'text',
                     'defaultValue' => 'Campaign Progress',
                 ],
+                // Lock stub for Pro's thermometer style. A free install draws it as
+                // "Bar" chosen plus a locked "Thermometer" (ProgressStyleLock.js); the
+                // `_` prefix keeps it out of saved settings and the AI's keys. Pro
+                // replaces it with its real controls on `better_payment/campaign_elements`
+                // and renders the style on `better_payment/campaign/render_progress_bar`.
+                [
+                    'key'   => '_progress_style',
+                    'label' => __( 'Style', 'better-payment' ),
+                    'type'  => 'progress_style',
+                ],
                 [
                     'key'   => '_campaign_info',
                     'label' => __( 'Campaign Information', 'better-payment' ),
@@ -591,6 +601,58 @@ class CampaignElements {
                     'type'  => 'align',
                 ],
                 ...StyleControls::campaign_summary(),
+                ...StyleControls::box(),
+            ],
+        ] );
+
+        ElementRegistry::register( 'countdown', [
+            'label'           => __( 'Countdown', 'better-payment' ),
+            'icon'            => 'clock',
+            'defaultSettings' => [
+                'headline'     => 'Campaign ends in',
+                'show_seconds' => true,
+                'display'      => 'boxes',
+                'width'        => 100,
+                'align'        => 'left',
+            ],
+            'settingsSchema'  => [
+                [
+                    'key'          => 'headline',
+                    'label'        => __( 'Headline', 'better-payment' ),
+                    'type'         => 'text',
+                    'placeholder'  => '',
+                    'defaultValue' => 'Campaign ends in',
+                    'info'         => __( 'Optional heading shown above the countdown.', 'better-payment' ),
+                ],
+                [
+                    'key'   => 'countdown_note',
+                    'label' => __( 'Note: the countdown runs to the campaign\'s Ending Date (Settings → Availability), through the end of that day. Without an end date, or once the campaign stops taking donations, visitors see nothing here.', 'better-payment' ),
+                    'type'  => 'note',
+                ],
+                [
+                    'key'          => 'display',
+                    'label'        => __( 'Display', 'better-payment' ),
+                    'type'         => 'select',
+                    'defaultValue' => 'boxes',
+                    'options'      => [
+                        [ 'value' => 'boxes', 'label' => __( 'Boxes', 'better-payment' ) ],
+                        [ 'value' => 'inline', 'label' => __( 'Inline', 'better-payment' ) ],
+                    ],
+                ],
+                [
+                    'key'          => 'show_seconds',
+                    'label'        => __( 'Show Seconds', 'better-payment' ),
+                    'type'         => 'toggle',
+                    'defaultValue' => true,
+                ],
+                self::width_control( __( 'Controls the width of the countdown relative to its container.', 'better-payment' ) ),
+                [
+                    'key'          => 'align',
+                    'label'        => __( 'Align', 'better-payment' ),
+                    'type'         => 'align',
+                    'defaultValue' => 'left',
+                ],
+                ...StyleControls::countdown(),
                 ...StyleControls::box(),
             ],
         ] );
@@ -709,9 +771,12 @@ class CampaignElements {
             'label'           => __( 'Donate Amount', 'better-payment' ),
             'icon'            => 'money-alt',
             'defaultSettings' => [
-                'headline' => 'Donate Amount',
-                'width'    => 100,
-                'align'    => 'left',
+                'headline'          => 'Donate Amount',
+                // On for a new element. An element saved before this key existed has none,
+                // and the renderer reads a missing key as off (see RendererService).
+                'show_descriptions' => true,
+                'width'             => 100,
+                'align'             => 'left',
             ],
             'settingsSchema'  => [
                 [
@@ -741,6 +806,21 @@ class CampaignElements {
                     'type'         => 'switch',
                     'metaKey'      => 'bpc_allow_custom_amount',
                     'defaultValue' => true,
+                ],
+                [
+                    'key'   => 'show_descriptions',
+                    'label' => __( 'Show Amount Descriptions', 'better-payment' ),
+                    'type'  => 'toggle',
+                    'info'  => __( 'Shows the description of the picked amount under the amounts: what that gift pays for.', 'better-payment' ),
+                ],
+                // How the amounts are drawn. Free: the list of chips, with the "Cards"
+                // style shown locked (TierStyleLock.js). Pro replaces this stub with its own
+                // control and draws the cards through `better_payment/campaign/render_donate_amount`.
+                // The '_' keeps it out of the AI's element-settings keys.
+                [
+                    'key'   => '_tier_style',
+                    'label' => __( 'Amount Style', 'better-payment' ),
+                    'type'  => 'tier_style',
                 ],
                 self::width_control( __( 'Controls the width of the donation amounts relative to its container.', 'better-payment' ) ),
                 [

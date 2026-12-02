@@ -67,7 +67,7 @@ msgstr ""
 msgid "Payment verification timed out. Please contact support if your payment was charged."
 msgstr ""
 
-#: ../includes/Admin/ReactAdmin.php:135, ../includes/Admin/ReactAdmin.php:136, ../includes/Blocks/BlockActions.php:361, ../includes/Blocks/BlockActions.php:611, ../includes/Blocks/BlockManager.php:2098, ../includes/Classes/Actions.php:139, ../includes/Classes/Actions.php:317, ../includes/Classes/Actions.php:323, ../includes/Traits/ElementorHelper.php:218, ../includes/WooCommerce/Blocks.php:106, ../includes/WooCommerce/Gateway.php:80, ../includes/Admin/Elementor/Better_Payment_Widget.php:710, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:34, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:46, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:107, ../includes/Admin/Elementor/Form_Actions/Paypal_Integration.php:252
+#: ../includes/Admin/ReactAdmin.php:135, ../includes/Admin/ReactAdmin.php:136, ../includes/Blocks/BlockActions.php:361, ../includes/Blocks/BlockActions.php:611, ../includes/Blocks/BlockManager.php:2101, ../includes/Classes/Actions.php:139, ../includes/Classes/Actions.php:317, ../includes/Classes/Actions.php:323, ../includes/Traits/ElementorHelper.php:218, ../includes/WooCommerce/Blocks.php:106, ../includes/WooCommerce/Gateway.php:80, ../includes/Admin/Elementor/Better_Payment_Widget.php:710, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:34, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:46, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:107, ../includes/Admin/Elementor/Form_Actions/Paypal_Integration.php:252
 msgid "Better Payment"
 msgstr ""
 
@@ -75,7 +75,7 @@ msgstr ""
 msgid "Dashboard"
 msgstr ""
 
-#: ../includes/Admin/ReactAdmin.php:151, ../includes/Campaign/CPT.php:26, ../includes/Campaign/CPT.php:28, ../includes/Campaign/CPT.php:139, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1429
+#: ../includes/Admin/ReactAdmin.php:151, ../includes/Campaign/CPT.php:27, ../includes/Campaign/CPT.php:29, ../includes/Campaign/CPT.php:140, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1429
 msgid "Campaigns"
 msgstr ""
 
@@ -91,45 +91,45 @@ msgstr ""
 msgid "Analytics"
 msgstr ""
 
-#: ../includes/Admin/ReactAdmin.php:436
+#: ../includes/Admin/ReactAdmin.php:438
 msgid "Thank you for using <a href=\"https://betterpayment.co/\" target=\"_blank\">Better Payment</a>"
 msgstr ""
 
 #. translators: %s: Better Payment (free) version number, wrapped in a badge.
-#: ../includes/Admin/ReactAdmin.php:454
+#: ../includes/Admin/ReactAdmin.php:456
 msgid "Free Version %s"
 msgstr ""
 
 #. translators: %s: Better Payment Pro version number, wrapped in a badge.
-#: ../includes/Admin/ReactAdmin.php:457
+#: ../includes/Admin/ReactAdmin.php:459
 msgid "Pro Version %s"
 msgstr ""
 
-#: ../includes/Admin/ReactAdmin.php:461
+#: ../includes/Admin/ReactAdmin.php:463
 msgid "Free Version"
 msgstr ""
 
-#: ../includes/Admin/Setup_Wizard.php:116, ../includes/Admin/Setup_Wizard.php:117
+#: ../includes/Admin/Setup_Wizard.php:118, ../includes/Admin/Setup_Wizard.php:119
 msgid "Better Payment "
 msgstr ""
 
-#: ../includes/Admin/Setup_Wizard.php:143, ../includes/Blocks/BlockActions.php:447
+#: ../includes/Admin/Setup_Wizard.php:145, ../includes/Blocks/BlockActions.php:447
 msgid "Nonce verification failed."
 msgstr ""
 
-#: ../includes/Admin/Setup_Wizard.php:148
+#: ../includes/Admin/Setup_Wizard.php:150
 msgid "Insufficient permissions."
 msgstr ""
 
-#: ../includes/Admin/Setup_Wizard.php:164
+#: ../includes/Admin/Setup_Wizard.php:166
 msgid "Usage tracking is enabled only when you choose to share data."
 msgstr ""
 
-#: ../includes/Admin/Setup_Wizard.php:181
+#: ../includes/Admin/Setup_Wizard.php:183
 msgid "Invalid tracking parameter."
 msgstr ""
 
-#: ../includes/Admin/Setup_Wizard.php:179
+#: ../includes/Admin/Setup_Wizard.php:181
 msgid "Tracking data saved successfully."
 msgstr ""
 
@@ -217,7 +217,7 @@ msgstr ""
 msgid "An image prompt is required."
 msgstr ""
 
-#: ../includes/API/AIAPI.php:344, ../includes/MCP/Tools/Campaigns.php:303
+#: ../includes/API/AIAPI.php:344, ../includes/MCP/Tools/Campaigns.php:314
 msgid "Campaign not found."
 msgstr ""
 
@@ -233,11 +233,11 @@ msgstr ""
 msgid "The AI Assistant is disabled. Enable it under Settings → AI Assistant."
 msgstr ""
 
-#: ../includes/API/CampaignAPI.php:169, ../includes/Campaign/CPT.php:33
+#: ../includes/API/CampaignAPI.php:170, ../includes/Campaign/CPT.php:34
 msgid "New Campaign"
 msgstr ""
 
-#: ../includes/API/CampaignAPI.php:410
+#: ../includes/API/CampaignAPI.php:411
 msgid "Campaign not found"
 msgstr ""
 
@@ -261,11 +261,11 @@ msgstr ""
 msgid "Too many payment attempts"
 msgstr ""
 
-#: ../includes/Blocks/BlockActions.php:515, ../includes/Blocks/BlockActions.php:740, ../includes/Classes/Actions.php:237, ../includes/Classes/Actions.php:489
+#: ../includes/Blocks/BlockActions.php:515, ../includes/Blocks/BlockActions.php:771, ../includes/Classes/Actions.php:237, ../includes/Classes/Actions.php:497
 msgid "Setting Data is missing"
 msgstr ""
 
-#: ../includes/Blocks/BlockActions.php:523, ../includes/Blocks/BlockActions.php:748
+#: ../includes/Blocks/BlockActions.php:523, ../includes/Blocks/BlockActions.php:779
 msgid "This payment method is not available."
 msgstr ""
 
@@ -273,7 +273,7 @@ msgstr ""
 msgid "The Stripe secret key is missing."
 msgstr ""
 
-#: ../includes/Blocks/BlockActions.php:752, ../includes/Classes/Actions.php:497
+#: ../includes/Blocks/BlockActions.php:783, ../includes/Classes/Actions.php:505
 msgid "The Paystack secret key is missing."
 msgstr ""
 
@@ -329,7 +329,7 @@ msgstr ""
 msgid "Split Subscriptions"
 msgstr ""
 
-#: ../includes/Blocks/BlockManager.php:402, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1169, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3398, ../includes/Admin/Elementor/User_Dashboard.php:1427, ../includes/Admin/Elementor/User_Dashboard.php:1621, ../includes/Admin/Elementor/User_Dashboard.php:1740, ../includes/Admin/Elementor/User_Dashboard.php:1743, ../includes/Campaign/Styles/StyleControls.php:641
+#: ../includes/Blocks/BlockManager.php:402, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1169, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3398, ../includes/Admin/Elementor/User_Dashboard.php:1427, ../includes/Admin/Elementor/User_Dashboard.php:1621, ../includes/Admin/Elementor/User_Dashboard.php:1740, ../includes/Admin/Elementor/User_Dashboard.php:1743, ../includes/Campaign/Styles/StyleControls.php:683
 msgid "Name"
 msgstr ""
 
@@ -484,39 +484,61 @@ msgstr ""
 msgid "Please select a campaign."
 msgstr ""
 
-#: ../includes/Campaign/CampaignLifecycle.php:157
+#. translators: %s: a number of donors.
+#: ../includes/Campaign/CampaignGoal.php:234
+msgid "%s donor"
+msgid_plural "%s donors"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: a number of donations.
+#: ../includes/Campaign/CampaignGoal.php:238
+msgid "%s donation"
+msgid_plural "%s donations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../includes/Campaign/CampaignGoal.php:249
+msgid "Of Goal"
+msgstr ""
+
+#: ../includes/Campaign/CampaignGoal.php:250
+msgid "Funded"
+msgstr ""
+
+#: ../includes/Campaign/CampaignLifecycle.php:190
 msgid "This campaign has reached its goal and is no longer taking donations. Thank you!"
 msgstr ""
 
-#: ../includes/Campaign/CampaignLifecycle.php:159
+#: ../includes/Campaign/CampaignLifecycle.php:192
 msgid "This campaign has ended and is no longer taking donations."
 msgstr ""
 
-#: ../includes/Campaign/CampaignLifecycle.php:161
+#: ../includes/Campaign/CampaignLifecycle.php:194
 msgid "This campaign is closed and is no longer taking donations."
 msgstr ""
 
-#: ../includes/Campaign/CampaignLifecycle.php:174
+#: ../includes/Campaign/CampaignLifecycle.php:207
 msgid "Ended (end date passed)"
 msgstr ""
 
-#: ../includes/Campaign/CampaignLifecycle.php:176
+#: ../includes/Campaign/CampaignLifecycle.php:209
 msgid "Ended (goal reached)"
 msgstr ""
 
-#: ../includes/Campaign/CampaignLifecycle.php:178
+#: ../includes/Campaign/CampaignLifecycle.php:211
 msgid "Closed"
 msgstr ""
 
-#: ../includes/Campaign/CampaignLifecycle.php:180
+#: ../includes/Campaign/CampaignLifecycle.php:213
 msgid "Accepting donations"
 msgstr ""
 
-#: ../includes/Campaign/CampaignLifecycle.php:194
+#: ../includes/Campaign/CampaignLifecycle.php:227
 msgid "This campaign has reached its goal and is no longer taking donations."
 msgstr ""
 
-#: ../includes/Campaign/CampaignLifecycle.php:195
+#: ../includes/Campaign/CampaignLifecycle.php:228
 msgid "This campaign is no longer taking donations."
 msgstr ""
 
@@ -528,43 +550,48 @@ msgstr ""
 msgid "Builder"
 msgstr ""
 
-#: ../includes/Campaign/CampaignListColumns.php:67
+#. translators: %s: a count goal, e.g. "500 donors".
+#: ../includes/Campaign/CampaignListColumns.php:61
+msgid "goal: %s"
+msgstr ""
+
+#: ../includes/Campaign/CampaignListColumns.php:72
 msgid "Open Builder"
 msgstr ""
 
-#: ../includes/Campaign/CPT.php:29
+#: ../includes/Campaign/CPT.php:30
 msgid "Campaign"
 msgstr ""
 
-#: ../includes/Campaign/CPT.php:30
+#: ../includes/Campaign/CPT.php:31
 msgid "Add New"
 msgstr ""
 
-#: ../includes/Campaign/CPT.php:31
+#: ../includes/Campaign/CPT.php:32
 msgid "Add New Campaign"
 msgstr ""
 
-#: ../includes/Campaign/CPT.php:32
+#: ../includes/Campaign/CPT.php:33
 msgid "Edit Campaign"
 msgstr ""
 
-#: ../includes/Campaign/CPT.php:34
+#: ../includes/Campaign/CPT.php:35
 msgid "View Campaign"
 msgstr ""
 
-#: ../includes/Campaign/CPT.php:35
+#: ../includes/Campaign/CPT.php:36
 msgid "Search Campaigns"
 msgstr ""
 
-#: ../includes/Campaign/CPT.php:36
+#: ../includes/Campaign/CPT.php:37
 msgid "No campaigns found"
 msgstr ""
 
-#: ../includes/Campaign/CPT.php:37
+#: ../includes/Campaign/CPT.php:38
 msgid "No campaigns found in trash"
 msgstr ""
 
-#: ../includes/Campaign/CPT.php:100, ../includes/Campaign/CPT.php:101
+#: ../includes/Campaign/CPT.php:101, ../includes/Campaign/CPT.php:102
 msgid "Campaign Builder"
 msgstr ""
 
@@ -594,11 +621,11 @@ msgstr ""
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: ../includes/Classes/Actions.php:222, ../includes/Classes/Actions.php:473
+#: ../includes/Classes/Actions.php:222, ../includes/Classes/Actions.php:481
 msgid "Page ID is missing"
 msgstr ""
 
-#: ../includes/Classes/Actions.php:229, ../includes/Classes/Actions.php:477
+#: ../includes/Classes/Actions.php:229, ../includes/Classes/Actions.php:485
 msgid "Widget ID is missing"
 msgstr ""
 
@@ -707,7 +734,7 @@ msgstr ""
 msgid "Order number: %s"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1660, ../includes/Classes/StripeService.php:115, ../includes/Classes/StripeService.php:127, ../includes/Classes/StripeService.php:273, ../includes/Classes/StripeService.php:285
+#: ../includes/Classes/Handler.php:1660, ../includes/Classes/StripeService.php:169, ../includes/Classes/StripeService.php:181, ../includes/Classes/StripeService.php:332, ../includes/Classes/StripeService.php:344
 msgid "There was a problem connecting to the Stripe API endpoint."
 msgstr ""
 
@@ -751,19 +778,20 @@ msgstr ""
 msgid "New better payment transaction! "
 msgstr ""
 
-#: ../includes/Classes/Import.php:103, ../includes/Classes/Import.php:247, ../includes/Classes/Import.php:255
+#: ../includes/Classes/Import.php:174, ../includes/Classes/Import.php:311, ../includes/Classes/Import.php:319
 msgid "Invalid File!"
 msgstr ""
 
-#: ../includes/Classes/Import.php:172
+#: ../includes/Classes/Import.php:241
 msgid "No valid records found in the CSV file!"
 msgstr ""
 
-#: ../includes/Classes/Import.php:181
+#: ../includes/Classes/Import.php:247
 msgid "Failed to insert records into database!"
 msgstr ""
 
-#: ../includes/Classes/Import.php:179
+#. translators: %d: number of imported transaction rows.
+#: ../includes/Classes/Import.php:251
 msgid "%d rows inserted successfully!"
 msgstr ""
 
@@ -815,6 +843,10 @@ msgstr ""
 msgid "This payment form cannot take payments right now. Please try again later."
 msgstr ""
 
+#: ../includes/Classes/PaymentEntitlement.php:253
+msgid "This payment method cannot take a recurring payment. Please choose another one."
+msgstr ""
+
 #: ../includes/Classes/PaymentError.php:57
 msgid "This payment method is not available right now."
 msgstr ""
@@ -839,31 +871,31 @@ msgstr ""
 msgid "Too many payment attempts. Please wait a few minutes and try again."
 msgstr ""
 
-#: ../includes/Classes/PaymentRequestGuard.php:284
+#: ../includes/Classes/PaymentRequestGuard.php:373
 msgid "Payment not accepted"
 msgstr ""
 
-#: ../includes/Classes/PaymentRequestGuard.php:1155
+#: ../includes/Classes/PaymentRequestGuard.php:1244
 msgid "The payment amount is not allowed for this form."
 msgstr ""
 
-#: ../includes/Classes/PaymentRequestGuard.php:1162
+#: ../includes/Classes/PaymentRequestGuard.php:1251
 msgid "The quantity must be a whole number of at least 1."
 msgstr ""
 
-#: ../includes/Classes/PaymentRequestGuard.php:1169
+#: ../includes/Classes/PaymentRequestGuard.php:1258
 msgid "The selected payment plan is not available for this form."
 msgstr ""
 
-#: ../includes/Classes/PaymentRequestGuard.php:1176
+#: ../includes/Classes/PaymentRequestGuard.php:1265
 msgid "This coupon code is not valid."
 msgstr ""
 
-#: ../includes/Classes/PaymentRequestGuard.php:1183
+#: ../includes/Classes/PaymentRequestGuard.php:1272
 msgid "This payment form is not available."
 msgstr ""
 
-#: ../includes/Classes/PaymentRequestGuard.php:1190
+#: ../includes/Classes/PaymentRequestGuard.php:1279
 msgid "The price for this payment could not be verified. Please try again later."
 msgstr ""
 
@@ -944,31 +976,36 @@ msgstr ""
 msgid "I have rotated my keys, dismiss"
 msgstr ""
 
-#: ../includes/Classes/StripeService.php:92, ../includes/Classes/StripeService.php:159, ../includes/Classes/StripeService.php:199, ../includes/Classes/StripeService.php:236
+#. translators: %s: currency code, e.g. KWD
+#: ../includes/Classes/StripeService.php:119
+msgid "Better Payment cannot charge in %s."
+msgstr ""
+
+#: ../includes/Classes/StripeService.php:139, ../includes/Classes/StripeService.php:213, ../includes/Classes/StripeService.php:253, ../includes/Classes/StripeService.php:295
 msgid "Stripe is not configured."
 msgstr ""
 
-#: ../includes/Classes/StripeService.php:121, ../includes/Classes/StripeService.php:133, ../includes/Classes/StripeService.php:279, ../includes/Classes/StripeService.php:296
+#: ../includes/Classes/StripeService.php:175, ../includes/Classes/StripeService.php:187, ../includes/Classes/StripeService.php:338, ../includes/Classes/StripeService.php:355
 msgid "Unexpected response from the Stripe API endpoint."
 msgstr ""
 
 #. translators: %s: campaign id.
-#: ../includes/Classes/TransactionCampaign.php:145
+#: ../includes/Classes/TransactionCampaign.php:159
 msgid "Deleted campaign #%s"
 msgstr ""
 
 #. translators: %s: campaign id.
-#: ../includes/Classes/TransactionCampaign.php:158
+#: ../includes/Classes/TransactionCampaign.php:173
 msgid "Untitled campaign #%s"
 msgstr ""
 
 #. translators: %s: stored campaign id.
-#: ../includes/Classes/TransactionCampaign.php:181
+#: ../includes/Classes/TransactionCampaign.php:197
 msgid "Fundraising campaign %s (page deleted)"
 msgstr ""
 
 #. translators: %s: title of the page the Fundraising Campaign widget is on.
-#: ../includes/Classes/TransactionCampaign.php:195
+#: ../includes/Classes/TransactionCampaign.php:212
 msgid "Fundraising campaign on “%s”"
 msgstr ""
 
@@ -1029,31 +1066,31 @@ msgid "SureCart"
 msgstr ""
 
 #. translators: %s: Payment Settings admin page URL.
-#: ../includes/Traits/Helper.php:885
+#: ../includes/Traits/Helper.php:895
 msgid "Add your Stripe, PayPal, or Paystack API keys in <a href=\"%s\">Payment Settings</a>"
 msgstr ""
 
-#: ../includes/Traits/Helper.php:895
+#: ../includes/Traits/Helper.php:905
 msgid "Open your page in"
 msgstr ""
 
-#: ../includes/Traits/Helper.php:895
+#: ../includes/Traits/Helper.php:905
 msgid "Elementor"
 msgstr ""
 
-#: ../includes/Traits/Helper.php:895
+#: ../includes/Traits/Helper.php:905
 msgid " or "
 msgstr ""
 
-#: ../includes/Traits/Helper.php:895
+#: ../includes/Traits/Helper.php:905
 msgid "Gutenberg"
 msgstr ""
 
-#: ../includes/Traits/Helper.php:895
+#: ../includes/Traits/Helper.php:905
 msgid " and insert the Better Payment widget/block."
 msgstr ""
 
-#: ../includes/Traits/Helper.php:903
+#: ../includes/Traits/Helper.php:913
 msgid "Customize the settings to fit your needs, then save and publish"
 msgstr ""
 
@@ -1125,7 +1162,7 @@ msgstr ""
 msgid "The payment method title customers see at checkout."
 msgstr ""
 
-#: ../includes/WooCommerce/Gateway.php:84, ../includes/Admin/views/template-email-notification.php:327, ../includes/Campaign/Styles/StyleControls.php:643
+#: ../includes/WooCommerce/Gateway.php:84, ../includes/Admin/views/template-email-notification.php:327, ../includes/Campaign/Styles/StyleControls.php:406, ../includes/Campaign/Styles/StyleControls.php:685
 msgid "Description"
 msgstr ""
 
@@ -1145,45 +1182,54 @@ msgstr ""
 msgid "Stripe keys are not configured yet — the gateway will stay hidden at checkout until they are."
 msgstr ""
 
-#: ../includes/WooCommerce/Gateway.php:122
+#. translators: %s: the store's currency code, e.g. KWD
+#: ../includes/WooCommerce/Gateway.php:126
+msgid "This gateway cannot charge in %s, the store's currency, so it stays hidden at checkout."
+msgstr ""
+
+#: ../includes/WooCommerce/Gateway.php:133
 msgid "Open Better Payment Stripe Settings"
 msgstr ""
 
-#: ../includes/WooCommerce/Gateway.php:152
+#: ../includes/WooCommerce/Gateway.php:175
 msgid "Unable to process the order. Please try again."
 msgstr ""
 
-#: ../includes/WooCommerce/Gateway.php:159
+#: ../includes/WooCommerce/Gateway.php:182
+msgid "This payment method cannot be used for this order's currency. Please choose another payment method."
+msgstr ""
+
+#: ../includes/WooCommerce/Gateway.php:190
 msgid "This payment method is not configured. Please choose another payment method."
 msgstr ""
 
-#: ../includes/WooCommerce/Gateway.php:178
+#: ../includes/WooCommerce/Gateway.php:209
 msgid "Better Payment: free trial checkout — nothing to charge. Renewal payments will be invoiced for manual payment."
 msgstr ""
 
-#: ../includes/WooCommerce/Gateway.php:225, ../includes/WooCommerce/Gateway.php:272, ../includes/WooCommerce/Gateway.php:310
+#: ../includes/WooCommerce/Gateway.php:256, ../includes/WooCommerce/Gateway.php:303, ../includes/WooCommerce/Gateway.php:341
 msgid "The payment could not be started. Please try again or choose another payment method."
 msgstr ""
 
 #. translators: %s: error message
-#: ../includes/WooCommerce/Gateway.php:276
+#: ../includes/WooCommerce/Gateway.php:307
 msgid "Better Payment: could not create the Stripe Checkout Session — %s"
 msgstr ""
 
 #. translators: 1: Better Payment order id, 2: Stripe Checkout Session id
-#: ../includes/WooCommerce/Gateway.php:329
+#: ../includes/WooCommerce/Gateway.php:360
 msgid "Better Payment: redirecting to Stripe Checkout. Payment ID: %1$s, Session: %2$s."
 msgstr ""
 
-#: ../includes/WooCommerce/Gateway.php:373
+#: ../includes/WooCommerce/Gateway.php:404
 msgid "The payment session could not be found. Please try placing the order again."
 msgstr ""
 
-#: ../includes/WooCommerce/Gateway.php:391
+#: ../includes/WooCommerce/Gateway.php:422
 msgid "Redirecting to secure Stripe Checkout…"
 msgstr ""
 
-#: ../includes/WooCommerce/Gateway.php:392
+#: ../includes/WooCommerce/Gateway.php:423
 msgid "Click here if you are not redirected automatically."
 msgstr ""
 
@@ -2169,15 +2215,15 @@ msgstr ""
 msgid "Form Sidebar Style"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2231, ../includes/Admin/Elementor/Better_Payment_Widget.php:2339, ../includes/Admin/Elementor/Better_Payment_Widget.php:2408, ../includes/Admin/Elementor/Better_Payment_Widget.php:2478, ../includes/Admin/Elementor/Better_Payment_Widget.php:2547, ../includes/Admin/Elementor/Better_Payment_Widget.php:2629, ../includes/Admin/Elementor/Better_Payment_Widget.php:2680, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1526, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1757, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1876, ../includes/Admin/Elementor/User_Dashboard.php:315, ../includes/Admin/Elementor/User_Dashboard.php:453, ../includes/Admin/Elementor/User_Dashboard.php:701, ../includes/Admin/Elementor/User_Dashboard.php:864, ../includes/Admin/Elementor/User_Dashboard.php:985, ../includes/Admin/Elementor/User_Dashboard.php:1138, ../includes/Campaign/Styles/StyleControls.php:438
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2231, ../includes/Admin/Elementor/Better_Payment_Widget.php:2339, ../includes/Admin/Elementor/Better_Payment_Widget.php:2408, ../includes/Admin/Elementor/Better_Payment_Widget.php:2478, ../includes/Admin/Elementor/Better_Payment_Widget.php:2547, ../includes/Admin/Elementor/Better_Payment_Widget.php:2629, ../includes/Admin/Elementor/Better_Payment_Widget.php:2680, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1526, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1757, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1876, ../includes/Admin/Elementor/User_Dashboard.php:315, ../includes/Admin/Elementor/User_Dashboard.php:453, ../includes/Admin/Elementor/User_Dashboard.php:701, ../includes/Admin/Elementor/User_Dashboard.php:864, ../includes/Admin/Elementor/User_Dashboard.php:985, ../includes/Admin/Elementor/User_Dashboard.php:1138, ../includes/Campaign/Styles/StyleControls.php:480
 msgid "Margin"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2244, ../includes/Admin/Elementor/Better_Payment_Widget.php:2354, ../includes/Admin/Elementor/Better_Payment_Widget.php:2423, ../includes/Admin/Elementor/Better_Payment_Widget.php:2493, ../includes/Admin/Elementor/Better_Payment_Widget.php:2562, ../includes/Admin/Elementor/Better_Payment_Widget.php:2644, ../includes/Admin/Elementor/Better_Payment_Widget.php:2692, ../includes/Admin/Elementor/Better_Payment_Widget.php:2805, ../includes/Admin/Elementor/Better_Payment_Widget.php:3362, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1512, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1647, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1697, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1741, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1861, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2123, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2603, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2766, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2970, ../includes/Admin/Elementor/User_Dashboard.php:327, ../includes/Admin/Elementor/User_Dashboard.php:465, ../includes/Admin/Elementor/User_Dashboard.php:713, ../includes/Admin/Elementor/User_Dashboard.php:876, ../includes/Admin/Elementor/User_Dashboard.php:997, ../includes/Admin/Elementor/User_Dashboard.php:1150, ../includes/Campaign/Styles/StyleControls.php:312, ../includes/Campaign/Styles/StyleControls.php:377, ../includes/Campaign/Styles/StyleControls.php:439, ../includes/Campaign/Styles/StyleControls.php:612
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2244, ../includes/Admin/Elementor/Better_Payment_Widget.php:2354, ../includes/Admin/Elementor/Better_Payment_Widget.php:2423, ../includes/Admin/Elementor/Better_Payment_Widget.php:2493, ../includes/Admin/Elementor/Better_Payment_Widget.php:2562, ../includes/Admin/Elementor/Better_Payment_Widget.php:2644, ../includes/Admin/Elementor/Better_Payment_Widget.php:2692, ../includes/Admin/Elementor/Better_Payment_Widget.php:2805, ../includes/Admin/Elementor/Better_Payment_Widget.php:3362, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1512, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1647, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1697, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1741, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1861, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2123, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2603, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2766, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2970, ../includes/Admin/Elementor/User_Dashboard.php:327, ../includes/Admin/Elementor/User_Dashboard.php:465, ../includes/Admin/Elementor/User_Dashboard.php:713, ../includes/Admin/Elementor/User_Dashboard.php:876, ../includes/Admin/Elementor/User_Dashboard.php:997, ../includes/Admin/Elementor/User_Dashboard.php:1150, ../includes/Campaign/Styles/StyleControls.php:312, ../includes/Campaign/Styles/StyleControls.php:377, ../includes/Campaign/Styles/StyleControls.php:431, ../includes/Campaign/Styles/StyleControls.php:481, ../includes/Campaign/Styles/StyleControls.php:654
 msgid "Padding"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2256, ../includes/Admin/Elementor/Better_Payment_Widget.php:2704, ../includes/Admin/Elementor/Better_Payment_Widget.php:2895, ../includes/Admin/Elementor/Better_Payment_Widget.php:3246, ../includes/Admin/Elementor/Better_Payment_Widget.php:3350, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1552, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1787, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1902, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2005, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2152, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2331, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2431, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2633, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2882, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2999, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3629, ../includes/Admin/Elementor/User_Dashboard.php:340, ../includes/Admin/Elementor/User_Dashboard.php:489, ../includes/Admin/Elementor/User_Dashboard.php:726, ../includes/Admin/Elementor/User_Dashboard.php:889, ../includes/Admin/Elementor/User_Dashboard.php:1010, ../includes/Admin/Elementor/User_Dashboard.php:1163, ../includes/Campaign/Styles/StyleControls.php:311, ../includes/Campaign/Styles/StyleControls.php:376, ../includes/Campaign/Styles/StyleControls.php:392, ../includes/Campaign/Styles/StyleControls.php:453, ../includes/Campaign/Styles/StyleControls.php:549, ../includes/Campaign/Styles/StyleControls.php:589, ../includes/Campaign/Styles/StyleControls.php:611, ../includes/Campaign/Styles/StyleControls.php:636, ../includes/Campaign/Styles/StyleControls.php:677, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:266, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:471
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2256, ../includes/Admin/Elementor/Better_Payment_Widget.php:2704, ../includes/Admin/Elementor/Better_Payment_Widget.php:2895, ../includes/Admin/Elementor/Better_Payment_Widget.php:3246, ../includes/Admin/Elementor/Better_Payment_Widget.php:3350, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1552, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1787, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1902, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2005, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2152, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2331, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2431, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2633, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2882, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2999, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3629, ../includes/Admin/Elementor/User_Dashboard.php:340, ../includes/Admin/Elementor/User_Dashboard.php:489, ../includes/Admin/Elementor/User_Dashboard.php:726, ../includes/Admin/Elementor/User_Dashboard.php:889, ../includes/Admin/Elementor/User_Dashboard.php:1010, ../includes/Admin/Elementor/User_Dashboard.php:1163, ../includes/Campaign/Styles/StyleControls.php:311, ../includes/Campaign/Styles/StyleControls.php:376, ../includes/Campaign/Styles/StyleControls.php:393, ../includes/Campaign/Styles/StyleControls.php:430, ../includes/Campaign/Styles/StyleControls.php:495, ../includes/Campaign/Styles/StyleControls.php:591, ../includes/Campaign/Styles/StyleControls.php:631, ../includes/Campaign/Styles/StyleControls.php:653, ../includes/Campaign/Styles/StyleControls.php:678, ../includes/Campaign/Styles/StyleControls.php:719, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:266, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:471
 msgid "Border Radius"
 msgstr ""
 
@@ -2213,7 +2259,7 @@ msgstr ""
 msgid "Form Fields Style"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2757, ../includes/Admin/Elementor/Better_Payment_Widget.php:3185, ../includes/Admin/Elementor/Better_Payment_Widget.php:3218, ../includes/Admin/Elementor/Better_Payment_Widget.php:3328, ../includes/Admin/Elementor/Better_Payment_Widget.php:3433, ../includes/Admin/Elementor/User_Dashboard.php:563, ../includes/Admin/Elementor/User_Dashboard.php:580, ../includes/Admin/Elementor/User_Dashboard.php:618, ../includes/Admin/Elementor/User_Dashboard.php:635, ../includes/Campaign/Elements/CampaignElements.php:230, ../includes/Campaign/Styles/StyleControls.php:299, ../includes/Campaign/Styles/StyleControls.php:306, ../includes/Campaign/Styles/StyleControls.php:320, ../includes/Campaign/Styles/StyleControls.php:342, ../includes/Campaign/Styles/StyleControls.php:355, ../includes/Campaign/Styles/StyleControls.php:361, ../includes/Campaign/Styles/StyleControls.php:370, ../includes/Campaign/Styles/StyleControls.php:388, ../includes/Campaign/Styles/StyleControls.php:497, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:190, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:395, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:437
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2757, ../includes/Admin/Elementor/Better_Payment_Widget.php:3185, ../includes/Admin/Elementor/Better_Payment_Widget.php:3218, ../includes/Admin/Elementor/Better_Payment_Widget.php:3328, ../includes/Admin/Elementor/Better_Payment_Widget.php:3433, ../includes/Admin/Elementor/User_Dashboard.php:563, ../includes/Admin/Elementor/User_Dashboard.php:580, ../includes/Admin/Elementor/User_Dashboard.php:618, ../includes/Admin/Elementor/User_Dashboard.php:635, ../includes/Campaign/Elements/CampaignElements.php:230, ../includes/Campaign/Styles/StyleControls.php:299, ../includes/Campaign/Styles/StyleControls.php:306, ../includes/Campaign/Styles/StyleControls.php:320, ../includes/Campaign/Styles/StyleControls.php:342, ../includes/Campaign/Styles/StyleControls.php:355, ../includes/Campaign/Styles/StyleControls.php:361, ../includes/Campaign/Styles/StyleControls.php:370, ../includes/Campaign/Styles/StyleControls.php:389, ../includes/Campaign/Styles/StyleControls.php:539, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:190, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:395, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:437
 msgid "Text Color"
 msgstr ""
 
@@ -2221,7 +2267,7 @@ msgstr ""
 msgid "Placeholder Color"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2782, ../includes/Admin/Elementor/Better_Payment_Widget.php:3141, ../includes/Campaign/Styles/StyleControls.php:436, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:342
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:2782, ../includes/Admin/Elementor/Better_Payment_Widget.php:3141, ../includes/Campaign/Styles/StyleControls.php:478, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:342
 msgid "Spacing"
 msgstr ""
 
@@ -2253,7 +2299,7 @@ msgstr ""
 msgid "Input Icon"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3020, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3528, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3592, ../includes/Admin/Elementor/User_Dashboard.php:530, ../includes/Admin/Elementor/User_Dashboard.php:659, ../includes/Campaign/Styles/StyleControls.php:635
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3020, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3528, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3592, ../includes/Admin/Elementor/User_Dashboard.php:530, ../includes/Admin/Elementor/User_Dashboard.php:659, ../includes/Campaign/Styles/StyleControls.php:677
 msgid "Size"
 msgstr ""
 
@@ -2261,7 +2307,7 @@ msgstr ""
 msgid "Width"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3067, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1826, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1939, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2309, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2409, ../includes/Campaign/Styles/StyleControls.php:550, ../includes/Campaign/Styles/StyleControls.php:588
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3067, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1826, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1939, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2309, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2409, ../includes/Campaign/Styles/StyleControls.php:592, ../includes/Campaign/Styles/StyleControls.php:630
 msgid "Height"
 msgstr ""
 
@@ -2281,7 +2327,7 @@ msgstr ""
 msgid "Margin Top"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3446, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2827, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3063, ../includes/Campaign/Styles/StyleControls.php:180, ../includes/Campaign/Styles/StyleControls.php:307, ../includes/Campaign/Styles/StyleControls.php:362, ../includes/Campaign/Styles/StyleControls.php:371, ../includes/Campaign/Styles/StyleControls.php:459, ../includes/Campaign/Styles/StyleControls.php:545, ../includes/Campaign/Styles/StyleControls.php:667, ../includes/Campaign/Styles/StyleControls.php:672, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:236
+#: ../includes/Admin/Elementor/Better_Payment_Widget.php:3446, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2827, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3063, ../includes/Campaign/Styles/StyleControls.php:180, ../includes/Campaign/Styles/StyleControls.php:307, ../includes/Campaign/Styles/StyleControls.php:362, ../includes/Campaign/Styles/StyleControls.php:371, ../includes/Campaign/Styles/StyleControls.php:501, ../includes/Campaign/Styles/StyleControls.php:587, ../includes/Campaign/Styles/StyleControls.php:709, ../includes/Campaign/Styles/StyleControls.php:714, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:236
 msgid "Border Color"
 msgstr ""
 
@@ -2406,7 +2452,7 @@ msgstr ""
 msgid "Button Text"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:771, ../includes/Campaign/Elements/CampaignElements.php:614, ../includes/Campaign/Services/RendererService.php:272, ../includes/Campaign/Services/RendererService.php:677, ../includes/Admin/views/partials/campaign-vars.php:73
+#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:771, ../includes/Campaign/Elements/CampaignElements.php:676, ../includes/Campaign/Services/RendererService.php:273, ../includes/Campaign/Services/RendererService.php:744, ../includes/Admin/views/partials/campaign-vars.php:73
 msgid "Donate Now"
 msgstr ""
 
@@ -2463,11 +2509,11 @@ msgstr ""
 msgid "Designation"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1207, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3482, ../includes/Campaign/Elements/CampaignElements.php:846
+#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1207, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3482, ../includes/Campaign/Elements/CampaignElements.php:926
 msgid "Social Links"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1219, ../includes/Campaign/Elements/CampaignElements.php:794
+#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1219, ../includes/Campaign/Elements/CampaignElements.php:874
 msgid "Facebook"
 msgstr ""
 
@@ -2483,7 +2529,7 @@ msgstr ""
 msgid "X/Twitter Icon"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1281, ../includes/Campaign/Elements/CampaignElements.php:800
+#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:1281, ../includes/Campaign/Elements/CampaignElements.php:880
 msgid "LinkedIn"
 msgstr ""
 
@@ -2516,7 +2562,7 @@ msgstr ""
 msgid "Short Description"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2109, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2295, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2395, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2588, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2751, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2957, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3050, ../includes/Campaign/Styles/StyleControls.php:281, ../includes/Campaign/Styles/StyleControls.php:305, ../includes/Campaign/Styles/StyleControls.php:354, ../includes/Campaign/Styles/StyleControls.php:360, ../includes/Campaign/Styles/StyleControls.php:369, ../includes/Campaign/Styles/StyleControls.php:387, ../includes/Campaign/Styles/StyleControls.php:450, ../includes/Campaign/Styles/StyleControls.php:458, ../includes/Campaign/Styles/StyleControls.php:608, ../includes/Campaign/Styles/StyleControls.php:666, ../includes/Campaign/Styles/StyleControls.php:671
+#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2109, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2295, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2395, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2588, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2751, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2957, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3050, ../includes/Campaign/Styles/StyleControls.php:281, ../includes/Campaign/Styles/StyleControls.php:305, ../includes/Campaign/Styles/StyleControls.php:354, ../includes/Campaign/Styles/StyleControls.php:360, ../includes/Campaign/Styles/StyleControls.php:369, ../includes/Campaign/Styles/StyleControls.php:388, ../includes/Campaign/Styles/StyleControls.php:427, ../includes/Campaign/Styles/StyleControls.php:492, ../includes/Campaign/Styles/StyleControls.php:500, ../includes/Campaign/Styles/StyleControls.php:650, ../includes/Campaign/Styles/StyleControls.php:708, ../includes/Campaign/Styles/StyleControls.php:713
 msgid "Background"
 msgstr ""
 
@@ -2528,7 +2574,7 @@ msgstr ""
 msgid "Percentage"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2271, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2371, ../includes/Campaign/Styles/StyleControls.php:584
+#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2271, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2371, ../includes/Campaign/Styles/StyleControls.php:626
 msgid "Bar"
 msgstr ""
 
@@ -2536,7 +2582,7 @@ msgstr ""
 msgid "Donations"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2487, ../includes/Campaign/Services/RendererService.php:639
+#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2487, ../includes/Campaign/Services/RendererService.php:706
 msgid "Raised"
 msgstr ""
 
@@ -2560,7 +2606,7 @@ msgstr ""
 msgid "Button"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2942, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3035, ../includes/Campaign/Styles/StyleControls.php:665, ../includes/Campaign/Styles/StyleControls.php:670
+#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2942, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3035, ../includes/Campaign/Styles/StyleControls.php:707, ../includes/Campaign/Styles/StyleControls.php:712
 msgid "Icon Color"
 msgstr ""
 
@@ -2580,7 +2626,7 @@ msgstr ""
 msgid "Active Tab Color"
 msgstr ""
 
-#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3579, ../includes/Campaign/Styles/StyleControls.php:536, ../includes/Admin/Elementor/Controls/Select2.php:30
+#: ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:3579, ../includes/Campaign/Styles/StyleControls.php:578, ../includes/Admin/Elementor/Controls/Select2.php:30
 msgid "Image"
 msgstr ""
 
@@ -2596,7 +2642,7 @@ msgstr ""
 msgid "Sidebar"
 msgstr ""
 
-#: ../includes/Admin/Elementor/User_Dashboard.php:134, ../includes/Admin/Elementor/User_Dashboard.php:521, ../includes/Campaign/Styles/StyleControls.php:632
+#: ../includes/Admin/Elementor/User_Dashboard.php:134, ../includes/Admin/Elementor/User_Dashboard.php:521, ../includes/Campaign/Styles/StyleControls.php:674
 msgid "Avatar"
 msgstr ""
 
@@ -2759,22 +2805,26 @@ msgid "A compact live stats block (raised, donors, percent, days left) — the n
 msgstr ""
 
 #: ../includes/AI/Schema/ElementContentGuide.php:69
-msgid "The primary call to action. `button_label` is an imperative of 2–4 words, specific to the cause where it can be (\"Fund Amara's Surgery\", \"Give Shelter Tonight\") rather than a bare \"Submit\". An amount inside the button text is fine here — unlike a `*_label` key, this one is echoed on its own."
+msgid "A live timer to the campaign's end date — the figures come from the campaign, never from you. Add it only when the campaign has an end date: without one it shows nothing to visitors. `headline` is 2–5 words of urgency in words, not numbers or dates (\"Campaign ends in\", \"Time left to give\"); never write a date, a day count or a deadline into it."
 msgstr ""
 
 #: ../includes/AI/Schema/ElementContentGuide.php:71
-msgid "Who is behind the campaign, for trust. `role_title` is the role or relationship (\"Amara's sister\", \"Shelter Director\"), never a personal name — the name comes from the linked WordPress user. `description` is 1–2 sentences of credibility in the organiser's own first-person voice."
+msgid "The primary call to action. `button_label` is an imperative of 2–4 words, specific to the cause where it can be (\"Fund Amara's Surgery\", \"Give Shelter Tonight\") rather than a bare \"Submit\". An amount inside the button text is fine here — unlike a `*_label` key, this one is echoed on its own."
 msgstr ""
 
 #: ../includes/AI/Schema/ElementContentGuide.php:73
-msgid "The giving tiers. `headline` invites a choice in a few words (\"Choose your impact\"). The tiers themselves go in the separate `set_donation_amounts` operation, where each amount's description states what that specific sum concretely does (\"Feeds one family for a week\") — an impact, never a restatement of the number."
+msgid "Who is behind the campaign, for trust. `role_title` is the role or relationship (\"Amara's sister\", \"Shelter Director\"), never a personal name — the name comes from the linked WordPress user. `description` is 1–2 sentences of credibility in the organiser's own first-person voice."
 msgstr ""
 
 #: ../includes/AI/Schema/ElementContentGuide.php:75
-msgid "Share buttons for this page. `headline` is a short ask (\"Share Amara's story\"). The network toggles only decide which buttons appear — the links are generated from the campaign URL, so there is nothing for you to write into them."
+msgid "The giving tiers. `headline` invites a choice in a few words (\"Choose your impact\"). The tiers themselves go in the separate `set_donation_amounts` operation, where each amount's description is shown to donors under the picked amount. Write a description ONLY from a cost or impact the brief itself states (\"Feeds one family for a week\" when the brief says so); when the brief gives no such fact, leave the description empty. Never invent what a sum buys: an invented claim is a public promise the organiser never made. Never restate the number."
 msgstr ""
 
 #: ../includes/AI/Schema/ElementContentGuide.php:77
+msgid "Share buttons for this page. `headline` is a short ask (\"Share Amara's story\"). The network toggles only decide which buttons appear — the links are generated from the campaign URL, so there is nothing for you to write into them."
+msgstr ""
+
+#: ../includes/AI/Schema/ElementContentGuide.php:79
 msgid "Links to the organiser's OWN existing profiles. Set a network's URL ONLY if the brief gives you that exact address; otherwise leave every URL unset and let the element stay empty. Never construct a plausible handle — an invented profile link points a fundraising page at an account nobody involved controls."
 msgstr ""
 
@@ -2944,7 +2994,7 @@ msgstr ""
 msgid "AI generated image"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:55, ../includes/Campaign/Elements/CampaignElements.php:86, ../includes/Campaign/Elements/CampaignElements.php:100, ../includes/Campaign/Elements/CampaignElements.php:120, ../includes/Campaign/Elements/CampaignElements.php:135, ../includes/Campaign/Styles/StyleControls.php:37, ../includes/Campaign/Styles/StyleControls.php:229, ../includes/Campaign/Styles/StyleControls.php:237, ../includes/Campaign/Styles/StyleControls.php:556
+#: ../includes/Campaign/Elements/CampaignElements.php:55, ../includes/Campaign/Elements/CampaignElements.php:86, ../includes/Campaign/Elements/CampaignElements.php:100, ../includes/Campaign/Elements/CampaignElements.php:120, ../includes/Campaign/Elements/CampaignElements.php:135, ../includes/Campaign/Styles/StyleControls.php:37, ../includes/Campaign/Styles/StyleControls.php:229, ../includes/Campaign/Styles/StyleControls.php:237, ../includes/Campaign/Styles/StyleControls.php:598
 msgid "Default"
 msgstr ""
 
@@ -3064,7 +3114,7 @@ msgstr ""
 msgid "Title width as a percentage of its container."
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:337, ../includes/Campaign/Elements/CampaignElements.php:404, ../includes/Campaign/Elements/CampaignElements.php:455, ../includes/Campaign/Elements/CampaignElements.php:528, ../includes/Campaign/Elements/CampaignElements.php:590, ../includes/Campaign/Elements/CampaignElements.php:646, ../includes/Campaign/Elements/CampaignElements.php:699, ../includes/Campaign/Elements/CampaignElements.php:748, ../includes/Campaign/Elements/CampaignElements.php:837, ../includes/Campaign/Elements/CampaignElements.php:941
+#: ../includes/Campaign/Elements/CampaignElements.php:337, ../includes/Campaign/Elements/CampaignElements.php:404, ../includes/Campaign/Elements/CampaignElements.php:455, ../includes/Campaign/Elements/CampaignElements.php:538, ../includes/Campaign/Elements/CampaignElements.php:600, ../includes/Campaign/Elements/CampaignElements.php:651, ../includes/Campaign/Elements/CampaignElements.php:708, ../includes/Campaign/Elements/CampaignElements.php:761, ../includes/Campaign/Elements/CampaignElements.php:828, ../includes/Campaign/Elements/CampaignElements.php:917, ../includes/Campaign/Elements/CampaignElements.php:1021
 msgid "Align"
 msgstr ""
 
@@ -3072,7 +3122,7 @@ msgstr ""
 msgid "Campaign Description"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:361, ../includes/Campaign/Elements/CampaignElements.php:363, ../includes/Campaign/Elements/CampaignElements.php:479, ../includes/Campaign/Elements/CampaignElements.php:552, ../includes/Campaign/Elements/CampaignElements.php:719, ../includes/Campaign/Elements/CampaignElements.php:721, ../includes/Campaign/Elements/CampaignElements.php:776, ../includes/Campaign/Elements/CampaignElements.php:778, ../includes/Campaign/Elements/CampaignElements.php:867, ../includes/Campaign/Elements/CampaignElements.php:869, ../includes/Campaign/Styles/StyleControls.php:340, ../includes/Campaign/Styles/StyleControls.php:581, ../includes/Campaign/Styles/StyleControls.php:603, ../includes/Campaign/Styles/StyleControls.php:657
+#: ../includes/Campaign/Elements/CampaignElements.php:361, ../includes/Campaign/Elements/CampaignElements.php:363, ../includes/Campaign/Elements/CampaignElements.php:479, ../includes/Campaign/Elements/CampaignElements.php:562, ../includes/Campaign/Elements/CampaignElements.php:621, ../includes/Campaign/Elements/CampaignElements.php:784, ../includes/Campaign/Elements/CampaignElements.php:786, ../includes/Campaign/Elements/CampaignElements.php:856, ../includes/Campaign/Elements/CampaignElements.php:858, ../includes/Campaign/Elements/CampaignElements.php:947, ../includes/Campaign/Elements/CampaignElements.php:949, ../includes/Campaign/Styles/StyleControls.php:340, ../includes/Campaign/Styles/StyleControls.php:422, ../includes/Campaign/Styles/StyleControls.php:623, ../includes/Campaign/Styles/StyleControls.php:645, ../includes/Campaign/Styles/StyleControls.php:699
 msgid "Headline"
 msgstr ""
 
@@ -3148,223 +3198,271 @@ msgstr ""
 msgid "Image width as a percentage of its container."
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:485
+#: ../includes/Campaign/Elements/CampaignElements.php:490
+msgid "Style"
+msgstr ""
+
+#: ../includes/Campaign/Elements/CampaignElements.php:495
 msgid "Campaign Information"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:490
+#: ../includes/Campaign/Elements/CampaignElements.php:500
 msgid "Show Donated"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:496
+#: ../includes/Campaign/Elements/CampaignElements.php:506
 msgid "Show Goal"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:502
+#: ../includes/Campaign/Elements/CampaignElements.php:512
 msgid "Round Amounts"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:513
+#: ../includes/Campaign/Elements/CampaignElements.php:523
 msgid "Donate Label:"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:516
+#: ../includes/Campaign/Elements/CampaignElements.php:526
 msgid "Shown before the progress percentage — the percentage is added automatically. Do not type a number here."
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:520
+#: ../includes/Campaign/Elements/CampaignElements.php:530
 msgid "Goal Label:"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:523
+#: ../includes/Campaign/Elements/CampaignElements.php:533
 msgid "Shown before the goal amount — the amount and currency are added automatically. Do not type an amount here."
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:525
+#: ../includes/Campaign/Elements/CampaignElements.php:535
 msgid "Controls the width of the progress bar relative to its container."
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:538
+#: ../includes/Campaign/Elements/CampaignElements.php:548
 msgid "Campaign Summary"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:559
+#: ../includes/Campaign/Elements/CampaignElements.php:569
 msgid "Choose what information to show:"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:564
+#: ../includes/Campaign/Elements/CampaignElements.php:574
 msgid "Note: Amount Donated and Number of Donors update as donations come in. Percent Raised is shown only once a campaign goal is set, and Time Remaining only once an end date is set. Save and refresh the builder to see updated values."
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:569
+#: ../includes/Campaign/Elements/CampaignElements.php:579
 msgid "Amount Donated"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:574
+#: ../includes/Campaign/Elements/CampaignElements.php:584
 msgid "Number of Donors"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:579
+#: ../includes/Campaign/Elements/CampaignElements.php:589
 msgid "Percent Raised"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:584
+#: ../includes/Campaign/Elements/CampaignElements.php:594
 msgid "Time Remaining"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:599
-msgid "Donate Button"
-msgstr ""
-
-#: ../includes/Campaign/Elements/CampaignElements.php:612
-msgid "Button Label"
+#: ../includes/Campaign/Elements/CampaignElements.php:609
+msgid "Countdown"
 msgstr ""
 
 #: ../includes/Campaign/Elements/CampaignElements.php:625
+msgid "Optional heading shown above the countdown."
+msgstr ""
+
+#: ../includes/Campaign/Elements/CampaignElements.php:629
+msgid "Note: the countdown runs to the campaign's Ending Date (Settings → Availability), through the end of that day. Without an end date, or once the campaign stops taking donations, visitors see nothing here."
+msgstr ""
+
+#: ../includes/Campaign/Elements/CampaignElements.php:634
+msgid "Display"
+msgstr ""
+
+#: ../includes/Campaign/Elements/CampaignElements.php:638
+msgid "Boxes"
+msgstr ""
+
+#: ../includes/Campaign/Elements/CampaignElements.php:639
+msgid "Inline"
+msgstr ""
+
+#: ../includes/Campaign/Elements/CampaignElements.php:644
+msgid "Show Seconds"
+msgstr ""
+
+#: ../includes/Campaign/Elements/CampaignElements.php:648
+msgid "Controls the width of the countdown relative to its container."
+msgstr ""
+
+#: ../includes/Campaign/Elements/CampaignElements.php:661
+msgid "Donate Button"
+msgstr ""
+
+#: ../includes/Campaign/Elements/CampaignElements.php:674
+msgid "Button Label"
+msgstr ""
+
+#: ../includes/Campaign/Elements/CampaignElements.php:687
 msgid "How donors pay"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:631
+#: ../includes/Campaign/Elements/CampaignElements.php:693
 msgid "Payment Form Page URL"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:635
+#: ../includes/Campaign/Elements/CampaignElements.php:697
 msgid "Link to the page that holds your Payment Form widget or block."
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:639, ../includes/Campaign/Elements/CampaignElements.php:830, ../includes/Campaign/Elements/CampaignElements.php:934
+#: ../includes/Campaign/Elements/CampaignElements.php:701, ../includes/Campaign/Elements/CampaignElements.php:910, ../includes/Campaign/Elements/CampaignElements.php:1014
 msgid "Open Links In New Tab"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:666, ../includes/Campaign/Services/RendererService.php:831
+#: ../includes/Campaign/Elements/CampaignElements.php:728, ../includes/Campaign/Services/RendererService.php:901
 msgid "Organizer"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:678
+#: ../includes/Campaign/Elements/CampaignElements.php:740
 msgid "Role or Title"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:682
+#: ../includes/Campaign/Elements/CampaignElements.php:744
 msgid "Shown beneath the creator's name (e.g. Organizer, Founder)."
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:686
+#: ../includes/Campaign/Elements/CampaignElements.php:748
 msgid "Campaign Creator"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:692
+#: ../includes/Campaign/Elements/CampaignElements.php:754
 msgid "Organizer Description"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:694
+#: ../includes/Campaign/Elements/CampaignElements.php:756
 msgid "Brief bio or message shown beneath the creator's name."
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:696
+#: ../includes/Campaign/Elements/CampaignElements.php:758
 msgid "Width of the organizer block as a percentage."
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:709, ../includes/Campaign/Services/RendererService.php:874
+#: ../includes/Campaign/Elements/CampaignElements.php:771, ../includes/Campaign/Services/RendererService.php:944
 msgid "Donate Amount"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:723
+#: ../includes/Campaign/Elements/CampaignElements.php:788
 msgid "Optional heading shown above the donation amounts."
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:727
+#: ../includes/Campaign/Elements/CampaignElements.php:792
 msgid "Minimum Donation Amount"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:730
+#: ../includes/Campaign/Elements/CampaignElements.php:795
 msgid "Leave empty to allow no restrictions on how small the donation can be."
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:734
+#: ../includes/Campaign/Elements/CampaignElements.php:799
 msgid "Suggested Donation Amounts"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:740
+#: ../includes/Campaign/Elements/CampaignElements.php:805
 msgid "Allow Custom Amount"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:745
+#: ../includes/Campaign/Elements/CampaignElements.php:812
+msgid "Show Amount Descriptions"
+msgstr ""
+
+#: ../includes/Campaign/Elements/CampaignElements.php:814
+msgid "Shows the description of the picked amount under the amounts: what that gift pays for."
+msgstr ""
+
+#: ../includes/Campaign/Elements/CampaignElements.php:822
+msgid "Amount Style"
+msgstr ""
+
+#: ../includes/Campaign/Elements/CampaignElements.php:825
 msgid "Controls the width of the donation amounts relative to its container."
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:758
+#: ../includes/Campaign/Elements/CampaignElements.php:838
 msgid "Social Sharing"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:783
+#: ../includes/Campaign/Elements/CampaignElements.php:863
 msgid "Choose your social network(s):"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:788
+#: ../includes/Campaign/Elements/CampaignElements.php:868
 msgid "Twitter / X"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:806
+#: ../includes/Campaign/Elements/CampaignElements.php:886
 msgid "Pinterest"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:812
+#: ../includes/Campaign/Elements/CampaignElements.php:892
 msgid "Mastodon"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:818
+#: ../includes/Campaign/Elements/CampaignElements.php:898
 msgid "Threads"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:824
+#: ../includes/Campaign/Elements/CampaignElements.php:904
 msgid "Bluesky"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:834
+#: ../includes/Campaign/Elements/CampaignElements.php:914
 msgid "Width of the sharing buttons as a percentage of its container."
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:874
+#: ../includes/Campaign/Elements/CampaignElements.php:954
 msgid "Twitter / X URL"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:880
+#: ../includes/Campaign/Elements/CampaignElements.php:960
 msgid "Facebook URL"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:886
+#: ../includes/Campaign/Elements/CampaignElements.php:966
 msgid "LinkedIn URL"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:892
+#: ../includes/Campaign/Elements/CampaignElements.php:972
 msgid "Instagram URL"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:898
+#: ../includes/Campaign/Elements/CampaignElements.php:978
 msgid "TikTok URL"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:904
+#: ../includes/Campaign/Elements/CampaignElements.php:984
 msgid "Pinterest URL"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:910
+#: ../includes/Campaign/Elements/CampaignElements.php:990
 msgid "YouTube URL"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:916
+#: ../includes/Campaign/Elements/CampaignElements.php:996
 msgid "Threads URL"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:922
+#: ../includes/Campaign/Elements/CampaignElements.php:1002
 msgid "Bluesky URL"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:928
+#: ../includes/Campaign/Elements/CampaignElements.php:1008
 msgid "Mastodon URL"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:938
+#: ../includes/Campaign/Elements/CampaignElements.php:1018
 msgid "Width of the social links as a percentage of its container."
 msgstr ""
 
@@ -3517,66 +3615,102 @@ msgstr ""
 msgid "Autoplay, loop, mute and start-time controls"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:518
+#: ../includes/Campaign/Services/RendererService.php:527
 msgid "Donated:"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:519
+#: ../includes/Campaign/Services/RendererService.php:528
 msgid "Goal:"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:575
+#: ../includes/Campaign/Services/RendererService.php:641
 msgid "Fundraising progress"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:645
-msgid "Donors"
-msgstr ""
+#: ../includes/Campaign/Services/RendererService.php:712
+msgid "Donor"
+msgid_plural "Donors"
+msgstr[0] ""
+msgstr[1] ""
 
-#: ../includes/Campaign/Services/RendererService.php:652
-msgid "Funded"
-msgstr ""
-
-#: ../includes/Campaign/Services/RendererService.php:658
-msgid "Days Left"
-msgstr ""
+#: ../includes/Campaign/Services/RendererService.php:725
+msgid "Day Left"
+msgid_plural "Days Left"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: 1: why the campaign takes no donations, e.g. "Ended (end date passed)"; 2: the message visitors see.
-#: ../includes/Campaign/Services/RendererService.php:708
+#: ../includes/Campaign/Services/RendererService.php:778
 msgid "%1$s — visitors see “%2$s” instead of this button."
 msgstr ""
 
 #. translators: %s: formatted minimum amount with currency symbol
-#: ../includes/Campaign/Services/RendererService.php:802
+#: ../includes/Campaign/Services/RendererService.php:872
 msgid "The minimum donation for this campaign is %s."
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:813
+#: ../includes/Campaign/Services/RendererService.php:883
 msgid "Payment page not configured"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:950
+#: ../includes/Campaign/Services/RendererService.php:1092
 msgid "Enter custom amount"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:959
+#: ../includes/Campaign/Services/RendererService.php:1101
 msgid "Share Now"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:1006
+#: ../includes/Campaign/Services/RendererService.php:1148
 msgid "Follow Now"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:2080
+#: ../includes/Campaign/Services/RendererService.php:1208
+msgid "Countdown: set an Ending Date in Settings → Availability. Visitors see nothing here until you do."
+msgstr ""
+
+#: ../includes/Campaign/Services/RendererService.php:1209
+msgid "Countdown: this campaign is no longer taking donations, so visitors see nothing here."
+msgstr ""
+
+#: ../includes/Campaign/Services/RendererService.php:1217
+msgid "Campaign ends in"
+msgstr ""
+
+#: ../includes/Campaign/Services/RendererService.php:1231
+msgid "Days"
+msgstr ""
+
+#: ../includes/Campaign/Services/RendererService.php:1232
+msgid "Hours"
+msgstr ""
+
+#: ../includes/Campaign/Services/RendererService.php:1233
+msgid "Minutes"
+msgstr ""
+
+#: ../includes/Campaign/Services/RendererService.php:1234
+msgid "Seconds"
+msgstr ""
+
+#: ../includes/Campaign/Services/RendererService.php:1248
+msgid "Time left to donate"
+msgstr ""
+
+#: ../includes/Campaign/Services/RendererService.php:1262
+msgid "This campaign has ended."
+msgstr ""
+
+#: ../includes/Campaign/Services/RendererService.php:2327
 msgid "Pro Element"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:2086
+#: ../includes/Campaign/Services/RendererService.php:2333
 msgid "PRO"
 msgstr ""
 
 #. translators: %s: element name, e.g. "Donors Wall".
-#: ../includes/Campaign/Services/RendererService.php:2093
+#: ../includes/Campaign/Services/RendererService.php:2340
 msgid "%s is a Better Payment Pro element. Activate Pro to display it on your campaign."
 msgstr ""
 
@@ -3600,7 +3734,7 @@ msgstr ""
 msgid "Border Type"
 msgstr ""
 
-#: ../includes/Campaign/Styles/StyleControls.php:173, ../includes/Campaign/Styles/StyleControls.php:678, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:250
+#: ../includes/Campaign/Styles/StyleControls.php:173, ../includes/Campaign/Styles/StyleControls.php:720, ../includes/Admin/Elementor/Form_Actions/Payment_Amount_Integration.php:250
 msgid "Border Width"
 msgstr ""
 
@@ -3612,7 +3746,7 @@ msgstr ""
 msgid "Leave empty to use the campaign primary color."
 msgstr ""
 
-#: ../includes/Campaign/Styles/StyleControls.php:302, ../includes/Campaign/Styles/StyleControls.php:308, ../includes/Campaign/Styles/StyleControls.php:454, ../includes/Campaign/Styles/StyleControls.php:460, ../includes/Campaign/Styles/StyleControls.php:542, ../includes/Campaign/Styles/StyleControls.php:546, ../includes/Campaign/Styles/StyleControls.php:613
+#: ../includes/Campaign/Styles/StyleControls.php:302, ../includes/Campaign/Styles/StyleControls.php:308, ../includes/Campaign/Styles/StyleControls.php:496, ../includes/Campaign/Styles/StyleControls.php:502, ../includes/Campaign/Styles/StyleControls.php:584, ../includes/Campaign/Styles/StyleControls.php:588, ../includes/Campaign/Styles/StyleControls.php:655
 msgid "Box Shadow"
 msgstr ""
 
@@ -3628,95 +3762,103 @@ msgstr ""
 msgid "Amount Buttons"
 msgstr ""
 
-#: ../includes/Campaign/Styles/StyleControls.php:378, ../includes/Campaign/Styles/StyleControls.php:614, ../includes/Campaign/Styles/StyleControls.php:679
+#: ../includes/Campaign/Styles/StyleControls.php:378, ../includes/Campaign/Styles/StyleControls.php:432, ../includes/Campaign/Styles/StyleControls.php:656, ../includes/Campaign/Styles/StyleControls.php:721
 msgid "Gap"
 msgstr ""
 
-#: ../includes/Campaign/Styles/StyleControls.php:384
+#: ../includes/Campaign/Styles/StyleControls.php:385
 msgid "Custom Amount Field"
 msgstr ""
 
-#: ../includes/Campaign/Styles/StyleControls.php:445
-msgid "Background & Border"
+#: ../includes/Campaign/Styles/StyleControls.php:425
+msgid "Units"
 msgstr ""
 
-#: ../includes/Campaign/Styles/StyleControls.php:468
-msgid "Attributes"
+#: ../includes/Campaign/Styles/StyleControls.php:436
+msgid "Numbers"
 msgstr ""
 
-#: ../includes/Campaign/Styles/StyleControls.php:472
-msgid "CSS Classes"
-msgstr ""
-
-#: ../includes/Campaign/Styles/StyleControls.php:476
-msgid "Added to this element. Separate classes with spaces."
-msgstr ""
-
-#: ../includes/Campaign/Styles/StyleControls.php:514
-msgid "Links & Paragraphs"
-msgstr ""
-
-#: ../includes/Campaign/Styles/StyleControls.php:518, ../includes/Campaign/Styles/StyleControls.php:519
-msgid "Link Color"
-msgstr ""
-
-#: ../includes/Campaign/Styles/StyleControls.php:521
-msgid "Paragraph Spacing"
-msgstr ""
-
-#: ../includes/Campaign/Styles/StyleControls.php:553
-msgid "Image Fit"
-msgstr ""
-
-#: ../includes/Campaign/Styles/StyleControls.php:557
-msgid "Cover"
-msgstr ""
-
-#: ../includes/Campaign/Styles/StyleControls.php:558
-msgid "Contain"
-msgstr ""
-
-#: ../includes/Campaign/Styles/StyleControls.php:559
-msgid "Fill"
-msgstr ""
-
-#: ../includes/Campaign/Styles/StyleControls.php:563
-msgid "Applies once a height is set."
-msgstr ""
-
-#: ../includes/Campaign/Styles/StyleControls.php:586
-msgid "Track Color"
-msgstr ""
-
-#: ../includes/Campaign/Styles/StyleControls.php:587
-msgid "Fill Color"
-msgstr ""
-
-#: ../includes/Campaign/Styles/StyleControls.php:592, ../includes/Campaign/Styles/StyleControls.php:619
+#: ../includes/Campaign/Styles/StyleControls.php:437, ../includes/Campaign/Styles/StyleControls.php:634, ../includes/Campaign/Styles/StyleControls.php:661
 msgid "Labels"
 msgstr ""
 
-#: ../includes/Campaign/Styles/StyleControls.php:606
+#: ../includes/Campaign/Styles/StyleControls.php:487
+msgid "Background & Border"
+msgstr ""
+
+#: ../includes/Campaign/Styles/StyleControls.php:510
+msgid "Attributes"
+msgstr ""
+
+#: ../includes/Campaign/Styles/StyleControls.php:514
+msgid "CSS Classes"
+msgstr ""
+
+#: ../includes/Campaign/Styles/StyleControls.php:518
+msgid "Added to this element. Separate classes with spaces."
+msgstr ""
+
+#: ../includes/Campaign/Styles/StyleControls.php:556
+msgid "Links & Paragraphs"
+msgstr ""
+
+#: ../includes/Campaign/Styles/StyleControls.php:560, ../includes/Campaign/Styles/StyleControls.php:561
+msgid "Link Color"
+msgstr ""
+
+#: ../includes/Campaign/Styles/StyleControls.php:563
+msgid "Paragraph Spacing"
+msgstr ""
+
+#: ../includes/Campaign/Styles/StyleControls.php:595
+msgid "Image Fit"
+msgstr ""
+
+#: ../includes/Campaign/Styles/StyleControls.php:599
+msgid "Cover"
+msgstr ""
+
+#: ../includes/Campaign/Styles/StyleControls.php:600
+msgid "Contain"
+msgstr ""
+
+#: ../includes/Campaign/Styles/StyleControls.php:601
+msgid "Fill"
+msgstr ""
+
+#: ../includes/Campaign/Styles/StyleControls.php:605
+msgid "Applies once a height is set."
+msgstr ""
+
+#: ../includes/Campaign/Styles/StyleControls.php:628
+msgid "Track Color"
+msgstr ""
+
+#: ../includes/Campaign/Styles/StyleControls.php:629
+msgid "Fill Color"
+msgstr ""
+
+#: ../includes/Campaign/Styles/StyleControls.php:648
 msgid "Tiles"
 msgstr ""
 
-#: ../includes/Campaign/Styles/StyleControls.php:618
+#: ../includes/Campaign/Styles/StyleControls.php:660
 msgid "Values"
 msgstr ""
 
-#: ../includes/Campaign/Styles/StyleControls.php:642
+#: ../includes/Campaign/Styles/StyleControls.php:684
 msgid "Role"
 msgstr ""
 
-#: ../includes/Campaign/Styles/StyleControls.php:660
+#: ../includes/Campaign/Styles/StyleControls.php:702
 msgid "Icons"
 msgstr ""
 
-#: ../includes/Campaign/Styles/StyleControls.php:675
+#: ../includes/Campaign/Styles/StyleControls.php:717
 msgid "Button Size"
 msgstr ""
 
-#: ../includes/Campaign/Styles/StyleControls.php:676
+#: ../includes/Campaign/Styles/StyleControls.php:718
 msgid "Icon Size"
 msgstr ""
 
@@ -4286,175 +4428,179 @@ msgstr ""
 msgid "Invalid value for argument: %s"
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:91
+#: ../includes/MCP/Tools/Campaigns.php:92
 msgid "List campaigns"
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:92
+#: ../includes/MCP/Tools/Campaigns.php:93
 msgid "List Better Payment fundraising campaigns with their status, permalink and template."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:118
+#: ../includes/MCP/Tools/Campaigns.php:119
 msgid "Get a campaign"
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:119
+#: ../includes/MCP/Tools/Campaigns.php:120
 msgid "Fetch one fundraising campaign: its title, status, currency, settings and full element layout. currency.code is what the campaign's goal, totals and donations are in; currency.source is \"campaign\" when it has its own currency (a later change to the site currency does not touch it) or \"site\" when it follows the site currency; currency.locked is true once it has an approved donation, after which its currency can never change. Element ids in the returned layout must be echoed back unchanged when editing, otherwise each element is treated as newly added."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:129
+#: ../includes/MCP/Tools/Campaigns.php:130
 msgid "Campaign fundraising stats"
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:130
+#: ../includes/MCP/Tools/Campaigns.php:131
 msgid "Amount raised, donor count, goal progress and days remaining for one fundraising campaign."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:140
+#: ../includes/MCP/Tools/Campaigns.php:141
 msgid "List campaign templates"
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:141
+#: ../includes/MCP/Tools/Campaigns.php:142
 msgid "List the prebuilt campaign designs offered in the builder, including which require Better Payment Pro."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:151
+#: ../includes/MCP/Tools/Campaigns.php:152
 msgid "List campaign categories"
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:152
+#: ../includes/MCP/Tools/Campaigns.php:153
 msgid "List the fundraising categories a campaign can belong to."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:162
+#: ../includes/MCP/Tools/Campaigns.php:163
 msgid "Describe campaign elements"
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:163
+#: ../includes/MCP/Tools/Campaigns.php:164
 msgid "Describe every campaign element this site can use: its type key, what it is for, and every setting it accepts with that setting's control type. Call this before campaign_edit so element settings use real keys."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:173
+#: ../includes/MCP/Tools/Campaigns.php:174
 msgid "Render a campaign preview"
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:174
+#: ../includes/MCP/Tools/Campaigns.php:175
 msgid "Render one fundraising campaign to a standalone HTML document, the same preview the campaign builder shows. Useful for checking a layout after editing it. It is not the public page: drafts and password-protected campaigns render too, links and buttons are inert, the popup payment form is not included, an empty element shows as a placeholder, and on a free install a Pro element shows a sample-data mock."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:184
+#: ../includes/MCP/Tools/Campaigns.php:185
 msgid "Create a campaign"
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:185
+#: ../includes/MCP/Tools/Campaigns.php:186
 msgid "Create a new fundraising campaign as a draft. Pass template_key (from campaign_templates) to start from that template's layout and design, exactly as picking it in the builder does; without one the campaign has no layout until campaign_edit sets one. It is not visible to visitors until campaign_publish runs."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:216
+#: ../includes/MCP/Tools/Campaigns.php:227
 msgid "Edit a campaign"
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:217
+#: ../includes/MCP/Tools/Campaigns.php:228
 msgid "Apply campaign edit operations. Supported operations are set_layout (replace the whole element layout), update_meta (change one campaign setting), set_colors and set_donation_amounts. To change the campaign's currency send update_meta with key bpc_currency and a three-letter code: it is refused once the campaign has an approved donation (currency.locked in campaign_get), because its goal and the money already raised are in that currency; the result reports the outcome under currency. Changing the site currency in settings_update never changes a campaign that has its own currency. any other operation (update_block, insert_block, delete_block, move_block, replace_image, generate_image) is not supported here and is reported back under unsupported, never applied. To change one element, send set_layout with the whole layout. To start from a prebuilt design use campaign_apply_template. Fetch the current layout with campaign_get first and echo each element id back unchanged; a re-minted id is treated as a new element. Invalid operations are dropped, not applied."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:240
+#: ../includes/MCP/Tools/Campaigns.php:251
 msgid "Apply a template to a campaign"
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:241
+#: ../includes/MCP/Tools/Campaigns.php:252
 msgid "Replace a campaign's page with a prebuilt template from campaign_templates, exactly as choosing it on the builder's Templates tab does: the template's layout, design and accent colour replace the current ones; the title, goal, end date, donation amounts and every other setting are kept. Use this, not campaign_edit, when the user names a template for an existing campaign."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:261
+#: ../includes/MCP/Tools/Campaigns.php:272
 msgid "Publish or unpublish a campaign"
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:262
+#: ../includes/MCP/Tools/Campaigns.php:273
 msgid "Publish a fundraising campaign so visitors can donate, or return it to draft."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:295
+#: ../includes/MCP/Tools/Campaigns.php:306
 msgid "A campaign id is required."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:495
+#: ../includes/MCP/Tools/Campaigns.php:506
 msgid "A campaign title is required."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:514
+#: ../includes/MCP/Tools/Campaigns.php:528
+msgid "A donors or donations goal takes goal_count, not goal_amount. Pass goal_count with the number of donors or donations to aim for."
+msgstr ""
+
+#: ../includes/MCP/Tools/Campaigns.php:541
 msgid "The campaign end date must be in the future."
 msgstr ""
 
 #. translators: %s: campaign title.
-#: ../includes/MCP/Tools/Campaigns.php:548
+#: ../includes/MCP/Tools/Campaigns.php:575
 msgid "A draft campaign titled \"%s\" would be created."
 msgstr ""
 
 #. translators: 1: template key, 2: campaign id.
-#: ../includes/MCP/Tools/Campaigns.php:654
+#: ../includes/MCP/Tools/Campaigns.php:681
 msgid "Template \"%1$s\" would replace the page of campaign %2$d."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:690
+#: ../includes/MCP/Tools/Campaigns.php:717
 msgid "Unknown template. Call campaign_templates for the available keys."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:696
+#: ../includes/MCP/Tools/Campaigns.php:723
 msgid "This template needs Better Payment Pro. Pick a template with has_layout true."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:822
+#: ../includes/MCP/Tools/Campaigns.php:868
 msgid "No operations supplied."
 msgstr ""
 
 #. translators: 1: operation names, 2: supported operation names.
-#: ../includes/MCP/Tools/Campaigns.php:893
+#: ../includes/MCP/Tools/Campaigns.php:939
 msgid "Not supported by campaign_edit: %1$s. Use %2$s; to change one element send set_layout with the whole layout, and to use a prebuilt design call campaign_apply_template."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:900
+#: ../includes/MCP/Tools/Campaigns.php:946
 msgid "No valid operations. Call campaign_element_schema for the accepted element types and setting keys."
 msgstr ""
 
 #. translators: %d: number of operations.
-#: ../includes/MCP/Tools/Campaigns.php:916
+#: ../includes/MCP/Tools/Campaigns.php:964
 msgid "%d operation would be applied."
 msgid_plural "%d operations would be applied."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: requested currency code.
-#: ../includes/MCP/Tools/Campaigns.php:1032
+#: ../includes/MCP/Tools/Campaigns.php:1080
 msgid "\"%s\" is not a currency Better Payment offers. Use a three-letter code from the site currency list (for example USD, EUR, ZAR)."
 msgstr ""
 
 #. translators: %s: currency code.
-#: ../includes/MCP/Tools/Campaigns.php:1042
+#: ../includes/MCP/Tools/Campaigns.php:1090
 msgid "The campaign already takes donations in %s."
 msgstr ""
 
 #. translators: 1: campaign currency, 2: requested currency.
-#: ../includes/MCP/Tools/Campaigns.php:1052
+#: ../includes/MCP/Tools/Campaigns.php:1100
 msgid "This campaign has already received donations, so its currency stays %1$s: its goal and the money already raised are in %1$s, and switching would split them. To raise money in %2$s, create a new campaign while the site currency is %2$s (or set its currency before the first donation)."
 msgstr ""
 
 #. translators: 1: old currency, 2: new currency.
-#: ../includes/MCP/Tools/Campaigns.php:1064
+#: ../includes/MCP/Tools/Campaigns.php:1112
 msgid "The campaign's currency changes from %1$s to %2$s. Its goal and donation amounts keep their numbers; they now read as %2$s."
 msgstr ""
 
-#: ../includes/MCP/Tools/Campaigns.php:1095
+#: ../includes/MCP/Tools/Campaigns.php:1143
 msgid "A donation arrived before the change was saved, so the campaign keeps its currency."
 msgstr ""
 
 #. translators: %s: new site currency.
-#: ../includes/MCP/Tools/Campaigns.php:1214
+#: ../includes/MCP/Tools/Campaigns.php:1262
 msgid "The site currency is the currency NEW campaigns start in; it does not convert or re-label existing campaigns. Every campaign created since per-campaign currencies has its own currency and keeps it: those are listed under keep_own_currency and still take donations in that currency. One with can_change true has no donation yet and can be switched with campaign_edit (update_meta bpc_currency = %1$s); one with can_change false has received donations and its currency can never change. Campaigns under follow_site_currency were created earlier, have no currency of their own and now use %1$s."
 msgstr ""
 
 #. translators: 1: campaign id, 2: target status.
-#: ../includes/MCP/Tools/Campaigns.php:1245
+#: ../includes/MCP/Tools/Campaigns.php:1293
 msgid "Campaign %1$d would be set to \"%2$s\"."
 msgstr ""
 

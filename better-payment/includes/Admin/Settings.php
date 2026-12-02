@@ -27,46 +27,77 @@ if (!defined('ABSPATH')) {
 class Settings extends Controller
 {
 	/**
-	 * This function is responsible for
-	 * save all settings data, including checking the disable field to prevent
-	 * users manipulation.
+	 * Store what the Quick Setup wizard posts, over what the site already holds.
 	 *
-	 * @param array $values
+	 * The base is the stored option with the defaults under it (DB::get_settings()),
+	 * so a key that is in no default list (a webhook secret, an add-on's key) stays.
+	 * It used to be the other way round: the defaults were laid over the stored
+	 * values, so every setting not posted went back to its default.
+	 *
+	 * A posted value is taken only for a key the site already has, and only when it
+	 * is not empty and differs from the stored one. The wizard posts every setting
+	 * back, changed or not; storing only the changed ones keeps a stored value that
+	 * sanitize_text_field() would alter (line breaks, markup) exactly as it was.
+	 *
+	 * @param mixed $posted_fields List of `[ 'name' => key, 'value' => value ]`; anything else stores nothing.
 	 * @return void
 	 * @since 0.0.1
 	 */
 	public static function save_settings($posted_fields = [])
 	{
 		$saved_settings = DB::get_settings();
-		$default_settings = DB::default_settings();
 
-		$saved_settings = wp_parse_args($default_settings, $saved_settings); // newly added default values to merge
+		if (!is_array($posted_fields)) {
+			return;
+		}
 
-		$data = [];
 		$new_posted_fields = [];
 
-		if (!empty($posted_fields)) {
-			foreach ($posted_fields as $posted_field) {
+		foreach ($posted_fields as $posted_field) {
+			if (is_array($posted_field) && isset($posted_field['name']) && is_string($posted_field['name']) && array_key_exists('value', $posted_field)) {
 				$new_posted_fields[$posted_field['name']] = $posted_field['value'];
 			}
 		}
 
-		if (count($new_posted_fields)) {
-
-			foreach ($saved_settings as $saved_settings_item_key => $saved_settings_item_value) {
-				if (isset($new_posted_fields[$saved_settings_item_key]) && $new_posted_fields[$saved_settings_item_key] != '') {
-					$data[$saved_settings_item_key] = self::sanitize_field($saved_settings_item_key, $new_posted_fields[$saved_settings_item_key]);
-				} else {
-					$data[$saved_settings_item_key] = $saved_settings_item_value;
-				}
-			}
+		if (!count($new_posted_fields)) {
+			return;
 		}
 
-		if (count($data)) {
-			DB::update_settings($data);
+		$data = [];
+
+		foreach ($saved_settings as $key => $stored) {
+			$data[$key] = self::is_changed_value($new_posted_fields, $key, $stored)
+				? self::sanitize_field($key, $new_posted_fields[$key])
+				: $stored;
 		}
 
-		return;
+		DB::update_settings($data);
+	}
+
+	/**
+	 * Whether the request holds a new value for a setting.
+	 *
+	 * @since 2.5.2
+	 *
+	 * @param array  $posted Posted values by key.
+	 * @param string $key    Setting key.
+	 * @param mixed  $stored The value the site holds.
+	 * @return bool False for a key not posted, a value that is not text, an empty
+	 *              value, and a value equal to the stored one.
+	 */
+	private static function is_changed_value($posted, $key, $stored)
+	{
+		if (!isset($posted[$key]) || !is_scalar($posted[$key])) {
+			return false;
+		}
+
+		$value = (string) $posted[$key];
+
+		if ('' === $value) {
+			return false;
+		}
+
+		return !is_scalar($stored) || (string) $stored !== $value;
 	}
 
 	/**

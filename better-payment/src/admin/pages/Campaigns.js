@@ -9,6 +9,11 @@ import { otherCurrencyAmounts } from '../utils/campaignMoney';
 import DeleteConfirm from './DeleteConfirm';
 import FooterCards from '../components/settings/FooterCards';
 import FilterDropdown from '../components/FilterDropdown';
+import SelectMenu from '../components/settings/SelectMenu';
+import {
+	bulkActionOptions,
+	keepBulkAction,
+} from '../utils/campaignBulkActions';
 import Pagination from 'rc-pagination';
 import locale from '../utils/locale/en-US';
 import illustration from '../images/illustration.webp';
@@ -226,6 +231,12 @@ const Campaigns = () => {
 		per_page: PER_PAGE,
 		page: 1,
 	} );
+
+	// An action the open view does not offer is not kept: "Move to Trash"
+	// chosen under All must not stay armed once the Trash view is open.
+	useEffect( () => {
+		setBulkAction( ( action ) => keepBulkAction( action, filters.status ) );
+	}, [ filters.status ] );
 
 	const fetchCampaigns = ( params ) => {
 		setLoading( true );
@@ -609,43 +620,16 @@ const Campaigns = () => {
 
 								{ /* Bulk actions bar */ }
 								<div className="bp-flex align-items_center bp-campaigns_bulk-row">
-									<select
-										className="bp-font_ibm fx-5 bp-campaigns_select"
-										value={ bulkAction }
-										onChange={ ( e ) =>
-											setBulkAction( e.target.value )
-										}
-									>
-										<option value="">
-											{ __(
-												'Bulk actions',
-												'better-payment'
+									<div className="bp-campaigns_bulk-menu">
+										<SelectMenu
+											id="bp-campaigns-bulk-action"
+											options={ bulkActionOptions(
+												filters.status
 											) }
-										</option>
-										{ filters.status === 'trash' ? (
-											<>
-												<option value="restore">
-													{ __(
-														'Restore',
-														'better-payment'
-													) }
-												</option>
-												<option value="delete">
-													{ __(
-														'Delete Permanently',
-														'better-payment'
-													) }
-												</option>
-											</>
-										) : (
-											<option value="trash">
-												{ __(
-													'Move to Trash',
-													'better-payment'
-												) }
-											</option>
-										) }
-									</select>
+											value={ bulkAction }
+											onChange={ setBulkAction }
+										/>
+									</div>
 									<button
 										type="button"
 										className="bp-font_ibm fx-5 bp-campaigns_apply-btn"

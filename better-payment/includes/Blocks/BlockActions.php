@@ -675,6 +675,37 @@ class BlockActions {
             $request_body['payment_intent_data']['metadata']['customer_name'] = $customer_name;
         }
 
+        // A recurring donation to a campaign's own form (the guard resolved it; Lite has no
+        // recurring donation of its own): an add-on turns the session into a subscription
+        // checkout. See PaymentEntitlement::recurring_checkout().
+        if ( ! empty( $guarded['is_recurring'] ) ) {
+            $checkout = PaymentEntitlement::recurring_checkout(
+                array(
+                    'request'     => $request_body,
+                    'form_fields' => $better_form_fields,
+                ),
+                array(
+                    'settings'    => $el_settings,
+                    'guarded'     => $guarded,
+                    'order_id'    => $order_id,
+                    'widget_id'   => $widget_id,
+                    'page_id'     => $page_id,
+                    'header_info' => $header_info,
+                    'item_name'   => $item_name,
+                )
+            );
+
+            // wp_send_json_error() ends the request. Through PaymentError, like the widget
+            // handler: the payer reads the refusal, and a gateway's own text the add-on
+            // attached (`gateway_message`) goes to Recent payment errors for the admin.
+            if ( is_wp_error( $checkout ) ) {
+                wp_send_json_error( esc_html( PaymentError::checkout_refusal( $checkout, 'stripe', 'block', (int) $page_id ) ) );
+            }
+
+            $request_body       = $checkout['request'];
+            $better_form_fields = $checkout['form_fields'];
+        }
+
         $request = wp_remote_post(
             'https://api.stripe.com/v1/checkout/sessions',
             array(

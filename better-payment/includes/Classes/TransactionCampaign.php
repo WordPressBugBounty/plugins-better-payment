@@ -24,6 +24,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * links an admin needs, sanitize_filter() validates it as a filter value, and options()
  * lists every campaign that has at least one transaction, for the filter dropdown.
  *
+ * A campaign deleted for good keeps its transactions, so it keeps its filter option: the
+ * rows can be listed and exported no other way. options() puts those after every campaign
+ * that still exists. A campaign in the Trash still exists (it can be restored) and is
+ * flagged `trashed`, so the screen can say so beside its name.
+ *
  * @since 2.5.0
  */
 class TransactionCampaign {
@@ -66,6 +71,7 @@ class TransactionCampaign {
 	 *     @type string $edit_url Where an admin edits it, '' when it no longer exists.
 	 *     @type string $view_url Its public page, '' when it has none or no longer exists.
 	 *     @type bool   $exists   False for a deleted campaign (or the page a widget lived on).
+	 *     @type bool   $trashed  True while the campaign (or the widget's page) is in the Trash.
 	 * }
 	 */
 	public static function describe( $campaign_id ): ?array {
@@ -91,7 +97,11 @@ class TransactionCampaign {
 	/**
 	 * Every campaign with at least one transaction, for the Transactions filter.
 	 *
-	 * @return array[] describe() results, sorted by title.
+	 * Campaigns that still exist come first, by title (one in the Trash among them). Deleted
+	 * ones follow, by title too, which is by id: their title is "Deleted campaign #{id}".
+	 * Sorted by title alone, the deleted ones sat between "C…" and "E…", among the live ones.
+	 *
+	 * @return array[] describe() results: existing campaigns by title, then deleted ones.
 	 */
 	public static function options(): array {
 		global $wpdb;
@@ -112,6 +122,10 @@ class TransactionCampaign {
 		usort(
 			$options,
 			function ( $a, $b ) {
+				if ( $a['exists'] !== $b['exists'] ) {
+					return $a['exists'] ? -1 : 1;
+				}
+
 				return strnatcasecmp( $a['title'], $b['title'] );
 			}
 		);
@@ -146,6 +160,7 @@ class TransactionCampaign {
 				'edit_url' => '',
 				'view_url' => '',
 				'exists'   => false,
+				'trashed'  => false,
 			);
 		}
 
@@ -159,6 +174,7 @@ class TransactionCampaign {
 			'edit_url' => admin_url( 'admin.php?page=bp-campaign-builder&campaign_id=' . (int) $campaign_id ),
 			'view_url' => 'publish' === $post->post_status ? (string) get_permalink( $post ) : '',
 			'exists'   => true,
+			'trashed'  => 'trash' === $post->post_status,
 		);
 	}
 
@@ -182,6 +198,7 @@ class TransactionCampaign {
 				'edit_url' => '',
 				'view_url' => '',
 				'exists'   => false,
+				'trashed'  => false,
 			);
 		}
 
@@ -198,6 +215,7 @@ class TransactionCampaign {
 			'edit_url' => (string) get_edit_post_link( $page_id, 'raw' ),
 			'view_url' => 'publish' === $page->post_status ? (string) get_permalink( $page ) : '',
 			'exists'   => true,
+			'trashed'  => 'trash' === $page->post_status,
 		);
 	}
 }

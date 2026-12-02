@@ -167,6 +167,7 @@ export default function App( {
 					postStatus: data.post_status || 'draft',
 					viewUrl: data.view_url || '',
 					currencyLocked: !! data.currency_locked,
+					stats: data.stats ?? null,
 				} );
 				if ( opensOnTemplates( data.meta ) ) {
 					setActiveTab( 'templates' );
@@ -323,6 +324,10 @@ export default function App( {
 					// What the server stored: a currency change it refused (a donation
 					// arrived meanwhile) must not stay in the editor.
 					currency: data?.meta?.bpc_currency,
+					// The class list as the server cleaned it, so the field shows
+					// what the page will carry.
+					cssClass: data?.meta?.bpc_css_class,
+					stats: data?.stats ?? null,
 					revision: savedRevision,
 				} );
 				setSavingAs( null );
@@ -655,6 +660,7 @@ export default function App( {
 							meta={ state.meta }
 							dispatch={ dispatch }
 							currencyLocked={ state.currencyLocked }
+							stats={ state.stats }
 						/>
 					</div>
 				) }

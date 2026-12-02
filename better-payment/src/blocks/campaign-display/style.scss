@@ -281,6 +281,125 @@ $white: #fff;
 		}
 	}
 
+	// What the picked amount pays for (RendererService, `show_descriptions`). One
+	// line of reserved height, so picking an amount with a shorter or no
+	// description does not move the Donate button under the pointer.
+	.bp-amount-description {
+		margin: 10px 0 0;
+		min-height: 1.5em;
+		font-size: 14px;
+		line-height: 1.5;
+		color: $muted;
+	}
+
+	// ── Countdown ─────────────────────────────────────────────────────────────
+	// Time left to the campaign's end date. The figures are tabular and each unit
+	// has a fixed minimum width, so a ticking second never changes the element's
+	// size: the builder canvas measures every element once, and a page must not
+	// shift under a reader once a second. Nothing here animates.
+	.bp-countdown-headline {
+		font-size: 22px;
+		font-weight: 600;
+		color: $text;
+		margin: 0 0 10px;
+	}
+
+	.bp-countdown-units {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	// At zero the "ended" line stands alone: "Campaign ends in" above "This campaign
+	// has ended." says two things at once.
+	.bp-campaign-countdown--ended .bp-countdown-headline {
+		display: none;
+	}
+
+	.bp-campaign-countdown--align-center .bp-countdown-units {
+		justify-content: center;
+	}
+
+	.bp-campaign-countdown--align-right .bp-countdown-units {
+		justify-content: flex-end;
+	}
+
+	.bp-campaign-countdown--align-center,
+	.bp-campaign-countdown--align-right {
+		.bp-countdown-headline,
+		.bp-countdown-ended {
+			text-align: center;
+		}
+	}
+
+	.bp-campaign-countdown--align-right {
+		.bp-countdown-headline,
+		.bp-countdown-ended {
+			text-align: right;
+		}
+	}
+
+	.bp-countdown-unit {
+		flex: 0 1 auto;
+		min-width: 64px;
+		text-align: center;
+		padding: 12px 8px;
+		background: $bg;
+		border-radius: 8px;
+		border: 1px solid $border;
+	}
+
+	.bp-countdown-value {
+		display: block;
+		font-size: 24px;
+		font-weight: 700;
+		line-height: 1.1;
+		margin-bottom: 2px;
+		font-variant-numeric: tabular-nums lining-nums;
+	}
+
+	.bp-countdown-label {
+		font-size: 12px;
+		color: $muted;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+	}
+
+	// Inline: "12 Days 04 Hours …" on one line of text, no boxes.
+	.bp-campaign-countdown--inline {
+		.bp-countdown-units {
+			gap: 6px 16px;
+		}
+
+		.bp-countdown-unit {
+			display: flex;
+			align-items: baseline;
+			gap: 5px;
+			min-width: 0;
+			padding: 0;
+			background: none;
+			border: 0;
+			border-radius: 0;
+		}
+
+		.bp-countdown-value {
+			margin: 0;
+			min-width: 2ch;
+		}
+	}
+
+	.bp-countdown-ended {
+		margin: 0;
+		font-size: 14px;
+		color: $muted;
+	}
+
+	// The `hidden` attribute must win over the display rules above.
+	.bp-countdown-units[hidden],
+	.bp-countdown-ended[hidden] {
+		display: none;
+	}
+
 	// ── Donate amount selector (radio-based, matches fundraising-campaign.js) ──
 	.bp-donate_amounts {
 		display: flex;

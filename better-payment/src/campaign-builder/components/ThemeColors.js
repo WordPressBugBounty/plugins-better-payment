@@ -1,11 +1,4 @@
-import {
-	useState,
-	useEffect,
-	useMemo,
-	useRef,
-	useCallback,
-	createPortal,
-} from '@wordpress/element';
+import { useState, useMemo, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import {
 	backgroundFieldState,
@@ -13,6 +6,7 @@ import {
 	themeClassForKey,
 } from '../utils/themeBackground';
 import ColorPicker from './ColorPicker';
+import Popover from './Popover';
 
 // ── Theme Colors ──────────────────────────────────────────────────────────────
 //
@@ -34,80 +28,41 @@ const COLOR_FIELDS = [
 	},
 ];
 
-const PICKER_W = 270;
-const PICKER_H_EST = 320; // estimated picker height after size reduction
-
-export default function ThemeColors( { meta, dispatch } ) {
+/**
+ * The campaign's theme colours, one row each: the colour and its value open the
+ * picker, and an override has a "Theme default" button beside it that clears it
+ * without opening anything.
+ *
+ * The picker hangs in the builder's `Popover`: it stays inside the viewport,
+ * follows the row while the page scrolls, and closes on Escape or a click
+ * outside. It used to be a panel placed once by hand, which did neither.
+ *
+ * @param {Object}   props
+ * @param {Object}   props.meta      Builder meta.
+ * @param {Function} props.dispatch  Store dispatch.
+ * @param {boolean}  props.showTitle Draw the "Theme Colors" heading.
+ * @return {JSX.Element} Rows.
+ */
+export default function ThemeColors( { meta, dispatch, showTitle = true } ) {
 	const [ openKey, setOpenKey ] = useState( null );
-	const [ pickerPos, setPickerPos ] = useState( {
-		top: 0,
-		left: 0,
-		caretLeft: 0,
-		caretAtBottom: true,
-	} );
 	const swatchRefs = useRef( {} );
 	const controlRefs = useRef( {} );
-	const pickerRef = useRef( null );
-
-	const openPickerFor = useCallback(
-		( key ) => {
-			if ( openKey === key ) {
-				setOpenKey( null );
-				return;
-			}
-
-			const el = swatchRefs.current[ key ];
-			if ( el ) {
-				const rect = el.getBoundingClientRect();
-
-				// Horizontal: center picker over swatch, clamp to viewport.
-				let left = rect.left + rect.width / 2 - PICKER_W / 2;
-				left = Math.max(
-					8,
-					Math.min( left, window.innerWidth - PICKER_W - 8 )
-				);
-				const caretLeft = rect.left + rect.width / 2 - left;
-
-				// Vertical: prefer above the swatch, fall back to below.
-				const spaceAbove = rect.top - 10;
-				const caretAtBottom = spaceAbove >= PICKER_H_EST;
-				let top = caretAtBottom
-					? rect.top - PICKER_H_EST - 10
-					: rect.bottom + 10;
-
-				// Clamp so the picker never leaves the viewport.
-				top = Math.max(
-					8,
-					Math.min( top, window.innerHeight - PICKER_H_EST - 8 )
-				);
-
-				setPickerPos( { top, left, caretLeft, caretAtBottom } );
-			}
-			setOpenKey( key );
-		},
-		[ openKey ]
-	);
-
-	// Close picker when clicking outside both the popup and the color control.
-	// The check covers the whole control (swatch + text input), not just the
-	// swatch — otherwise a mousedown on the input reads as "outside" and closes
-	// the popup, which the input's onClick then reopens (so it never toggles
-	// shut). Anchoring on the control wrapper leaves onClick as the sole toggle.
-	useEffect( () => {
-		if ( ! openKey ) return;
-		const handler = ( e ) => {
-			const inPicker = pickerRef.current?.contains( e.target );
-			const inControl = Object.values( controlRefs.current ).some(
-				( el ) => el?.contains( e.target )
-			);
-			if ( ! inPicker && ! inControl ) setOpenKey( null );
-		};
-		document.addEventListener( 'mousedown', handler );
-		return () => document.removeEventListener( 'mousedown', handler );
-	}, [ openKey ] );
+	// What Popover anchors to: the row's whole control, so a click on the swatch
+	// or the value is the toggle and not "a click outside".
+	const anchor = useRef( null );
 
 	const update = ( key, val ) =>
 		dispatch( { type: 'UPDATE_META', payload: { [ key ]: val } } );
+
+	const toggle = ( key ) => {
+		anchor.current = controlRefs.current[ key ] ?? null;
+		setOpenKey( openKey === key ? null : key );
+	};
+	const close = () => {
+		// Back to the swatch: the control itself is not focusable.
+		swatchRefs.current[ openKey ]?.focus();
+		setOpenKey( null );
+	};
 
 	// The theme's own page colour, probed out of the campaign CSS that is loaded
 	// on this page — Lite's for the free themes, Pro's for its four. Recomputed
@@ -124,9 +79,12 @@ export default function ThemeColors( { meta, dispatch } ) {
 
 	return (
 		<div className="bp-theme-colors">
-			<p className="bp-theme-colors__title">
-				{ __( 'Theme Colors', 'better-payment' ) }
-			</p>
+			{ /* The Settings tab's card already carries the heading. */ }
+			{ showTitle && (
+				<p className="bp-theme-colors__title">
+					{ __( 'Theme Colors', 'better-payment' ) }
+				</p>
+			) }
 
 			{ COLOR_FIELDS.map( ( { key, label } ) => {
 				const field = backgroundFieldState( {
@@ -163,6 +121,8 @@ export default function ThemeColors( { meta, dispatch } ) {
 										: undefined
 								}
 								aria-label={ label }
+								aria-haspopup="dialog"
+								aria-expanded={ openKey === key }
 								title={
 									field.isThemeDefault
 										? __(
@@ -171,7 +131,7 @@ export default function ThemeColors( { meta, dispatch } ) {
 										  )
 										: undefined
 								}
-								onClick={ () => openPickerFor( key ) }
+								onClick={ () => toggle( key ) }
 							/>
 							<input
 								type="text"
@@ -179,52 +139,57 @@ export default function ThemeColors( { meta, dispatch } ) {
 									field.isThemeDefault ? ' is-inherited' : ''
 								}` }
 								value={ display }
+								aria-label={ label }
 								readOnly
-								onClick={ () => openPickerFor( key ) }
+								onClick={ () => toggle( key ) }
 							/>
 						</div>
+						{ field.isThemeDefault ? (
+							field.hasColor && (
+								<span className="bp-theme-color-row__note">
+									{ __(
+										'From the template',
+										'better-payment'
+									) }
+								</span>
+							)
+						) : (
+							<button
+								type="button"
+								className="bp-theme-color-row__reset"
+								onClick={ () => {
+									update( key, '' );
+									setOpenKey( null );
+								} }
+							>
+								{ __( 'Theme default', 'better-payment' ) }
+							</button>
+						) }
 					</div>
 				);
 			} ) }
 
-			{ openKey &&
-				activeField &&
-				createPortal(
-					<div
-						ref={ pickerRef }
-						className="bp-color-picker-popup"
-						style={ {
-							position: 'fixed',
-							top: pickerPos.top,
-							left: pickerPos.left,
-							width: PICKER_W,
-							zIndex: 999999,
-						} }
-					>
-						<ColorPicker
-							value={ meta[ openKey ] || themeBackground }
-							defaultValue={ themeBackground || '#ffffff' }
-							onChange={ ( hex ) => update( openKey, hex ) }
-							// Clears the override instead of writing the
-							// theme's colour in as one: the theme owns the
-							// background again, gradient wash included, and a
-							// later template change follows the new theme.
-							onReset={ () => update( openKey, '' ) }
-							resetLabel={ __(
-								'Theme default',
-								'better-payment'
-							) }
-							onClose={ () => setOpenKey( null ) }
-						/>
-						<div
-							className={ `bp-color-picker-popup__caret${
-								pickerPos.caretAtBottom ? '' : ' is-top'
-							}` }
-							style={ { left: pickerPos.caretLeft } }
-						/>
-					</div>,
-					document.body
-				) }
+			{ openKey && activeField && (
+				<Popover
+					anchorRef={ anchor }
+					label={ activeField.label }
+					width={ 270 }
+					onClose={ close }
+				>
+					<ColorPicker
+						value={ meta[ openKey ] || themeBackground }
+						defaultValue={ themeBackground || '#ffffff' }
+						onChange={ ( hex ) => update( openKey, hex ) }
+						// Clears the override instead of writing the
+						// theme's colour in as one: the theme owns the
+						// background again, gradient wash included, and a
+						// later template change follows the new theme.
+						onReset={ () => update( openKey, '' ) }
+						resetLabel={ __( 'Theme default', 'better-payment' ) }
+						onClose={ close }
+					/>
+				</Popover>
+			) }
 		</div>
 	);
 }
