@@ -2,6 +2,7 @@ import {
 	useReducer,
 	useEffect,
 	useCallback,
+	useMemo,
 	useState,
 	useRef,
 } from '@wordpress/element';
@@ -9,6 +10,7 @@ import apiFetch from '@wordpress/api-fetch';
 import { __ } from '@wordpress/i18n';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { notify } from './utils/notify';
 import {
 	DndContext,
 	DragOverlay,
@@ -30,7 +32,8 @@ import TemplatesTab, {
 import CampaignNameModal from './components/CampaignNameModal';
 import TitleRequiredModal from './components/TitleRequiredModal';
 import DonateUrlWarningModal from './components/DonateUrlWarningModal';
-import { needsDonateUrl } from './utils/builderHooks';
+import { builderTabs, needsDonateUrl } from './utils/builderHooks';
+import { builderUi } from './components/SettingsKit';
 import UnsavedChangesModal from './components/UnsavedChangesModal';
 import SettingsTab from './components/SettingsTab';
 import UpgradeModal from './components/UpgradeModal';
@@ -218,6 +221,26 @@ export default function App( {
 	// cannot retrigger a child's effects.
 	const requestUpgrade = useCallback(
 		( type ) => setProModal( { open: true, type } ),
+		[]
+	);
+
+	// Tabs an add-on adds beside Templates / Editor / Settings (none on a free
+	// install). Read once: the add-on's script runs before this bundle.
+	const extraTabs = useMemo( () => builderTabs(), [] );
+	const activeExtraTab = extraTabs.find( ( tab ) => tab.key === activeTab );
+	// Free install only: Pro's Updates tab, shown locked. Pro active and not
+	// answering (an older Pro) shows nothing, like every other lock.
+	const lockedTabs = useMemo(
+		() =>
+			isProEnabled()
+				? []
+				: [
+						{
+							key: 'updates',
+							label: __( 'Updates', 'better-payment' ),
+							upgrade: 'campaign_updates',
+						},
+				  ],
 		[]
 	);
 
@@ -549,7 +572,9 @@ export default function App( {
 			onDragEnd={ handleDragEnd }
 		>
 			<div
-				className={ `bp-campaign-builder bp-campaign-builder--${ activeTab }` }
+				className={ `bp-campaign-builder bp-campaign-builder--${
+					activeExtraTab ? 'settings' : activeTab
+				}` }
 			>
 				<Toolbar
 					meta={ state.meta }
@@ -572,6 +597,9 @@ export default function App( {
 					campaignId={ currentCampaignId }
 					postStatus={ state.postStatus }
 					viewUrl={ state.viewUrl }
+					extraTabs={ extraTabs }
+					lockedTabs={ lockedTabs }
+					onLockedTab={ requestUpgrade }
 				/>
 
 				{ state.saveError && (
@@ -662,6 +690,27 @@ export default function App( {
 							currencyLocked={ state.currencyLocked }
 							stats={ state.stats }
 						/>
+					</div>
+				) }
+
+				{ activeExtraTab && (
+					<div
+						className="bp-cb-addon-view"
+						data-tab={ activeExtraTab.key }
+					>
+						{ activeExtraTab.render( {
+							campaignId: currentCampaignId,
+							meta: state.meta,
+							layout: state.layout,
+							postStatus: state.postStatus,
+							isDirty: state.isDirty,
+							// The blocks the Settings tab is made of, so an
+							// add-on's tab looks and behaves like it.
+							ui: builderUi,
+							// The builder's own toast, so the tab's notices
+							// show where the builder's do.
+							notify,
+						} ) }
 					</div>
 				) }
 

@@ -332,6 +332,38 @@ body.bp-fullscreen {
 	}
 }
 
+// A Pro tab on a free install (Toolbar.js → lockedTabs): the label with a crown.
+// It is not disabled: the click opens the upgrade modal.
+.bp-cb-tab-btn--locked {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+
+	.bp-cb-pro-crown {
+		display: inline-flex;
+		width: 12px;
+		height: 12px;
+		color: #ec6a2b;
+		pointer-events: none;
+
+		svg {
+			width: 12px;
+			height: 12px;
+			display: block;
+		}
+	}
+}
+
+// An add-on's tab (utils/builderHooks.js → builderTabs): the same full-width,
+// scrolling surface as the Settings tab. The add-on styles what is inside.
+.bp-cb-addon-view {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 24px;
+	background: $bg;
+}
+
 // Settings tab full-width view
 .bp-cb-settings-view {
 	flex: 1;
@@ -3509,6 +3541,10 @@ $settings-nav-width: 184px;
 
 @media (max-width: 782px) {
 	.bp-cb-settings-view {
+		padding: 16px 12px;
+	}
+
+	.bp-cb-addon-view {
 		padding: 16px 12px;
 	}
 

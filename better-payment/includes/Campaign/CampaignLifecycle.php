@@ -196,6 +196,53 @@ class CampaignLifecycle {
     }
 
     /**
+     * The heading over the closed message, or '' for none.
+     *
+     * Only a campaign that reached its goal gets one: that is good news, and it is said
+     * first. A campaign that ended or was closed says so in its one line already. An
+     * owner who wrote a message of their own gets no heading over it: the words are theirs.
+     *
+     * @param array  $meta  Normalised meta from MetaBox::get_all().
+     * @param string $state A state constant.
+     * @return string
+     */
+    public static function closed_title( array $meta, string $state ): string {
+        $custom = is_string( $meta['bpc_closed_message'] ?? null ) ? trim( $meta['bpc_closed_message'] ) : '';
+
+        if ( '' !== $custom || self::ENDED_GOAL !== $state ) {
+            return '';
+        }
+
+        // Not "Goal reached": an add-on's progress style may say that beside it already.
+        return __( 'Fully funded', 'better-payment' );
+    }
+
+    /**
+     * The icon of the closed notice for a state: a 24px line drawing in the text's colour.
+     * A check in a badge for a goal that was reached, a clock for an end date that passed,
+     * a closed sign for a campaign closed by hand.
+     *
+     * Fixed markup of the plugin's own; nothing in it comes from a setting or a request.
+     *
+     * @param string $state A state constant.
+     * @return string An `<svg>` element.
+     */
+    public static function closed_icon( string $state ): string {
+        switch ( $state ) {
+            case self::ENDED_GOAL:
+                $paths = '<path d="M12 2.5l2.3 1.7 2.9-.1 1 2.7 2.3 1.7-.8 2.8.8 2.8-2.3 1.7-1 2.7-2.9-.1L12 20.1l-2.3-1.7-2.9.1-1-2.7-2.3-1.7.8-2.8-.8-2.8 2.3-1.7 1-2.7 2.9.1L12 2.5z"/><path d="M8.5 11.6l2.4 2.4 4.6-4.9"/>';
+                break;
+            case self::ENDED_DATE:
+                $paths = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>';
+                break;
+            default:
+                $paths = '<circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/>';
+        }
+
+        return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths . '</svg>';
+    }
+
+    /**
      * Short admin-facing label for a state.
      *
      * @param string $state A state constant.

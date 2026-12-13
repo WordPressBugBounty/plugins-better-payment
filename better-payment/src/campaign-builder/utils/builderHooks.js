@@ -18,7 +18,11 @@ export const HOOKS = {
 	styleToolbar: 'better_payment.campaign_builder.style_toolbar',
 	styleValueKey: 'better_payment.campaign_builder.style_value_key',
 	canvasWidth: 'better_payment.campaign_builder.canvas_width',
+	tabs: 'better_payment.campaign_builder.tabs',
 };
+
+/** The builder's own top-level tabs. An add-on cannot take one of these keys. */
+export const CORE_TABS = [ 'templates', 'editor', 'settings' ];
 
 /**
  * Meta a NEW campaign starts with. Only new campaigns: a loaded campaign's own meta
@@ -102,4 +106,37 @@ export function canvasWidth( device ) {
 	return typeof width === 'string' && /^\d{2,4}px$/.test( width )
 		? width
 		: null;
+}
+
+/**
+ * Top-level tabs an add-on adds beside Templates / Editor / Settings.
+ *
+ * Each tab is `{ key, label, render }`: `render( props )` returns the tab's
+ * screen and gets `{ campaignId, meta, layout, postStatus, isDirty, ui }` (`ui` is the Settings tab's own
+ * building blocks, components/SettingsKit.js → builderUi). With no add-on the
+ * list is empty and the builder has its own three tabs only. A tab is dropped
+ * when its key is not a short lowercase slug, is one of the builder's own, or
+ * repeats an earlier one, or when it has no label or no render function.
+ *
+ * @return {Array<{key: string, label: string, render: Function}>} Valid tabs, in order.
+ */
+export function builderTabs() {
+	const tabs = applyFilters( HOOKS.tabs, [] );
+	const seen = new Set( CORE_TABS );
+
+	return ( Array.isArray( tabs ) ? tabs : [] ).filter( ( tab ) => {
+		const valid =
+			typeof tab?.key === 'string' &&
+			/^[a-z][a-z0-9_-]{0,31}$/.test( tab.key ) &&
+			! seen.has( tab.key ) &&
+			typeof tab?.label === 'string' &&
+			tab.label.trim() !== '' &&
+			typeof tab?.render === 'function';
+
+		if ( valid ) {
+			seen.add( tab.key );
+		}
+
+		return valid;
+	} );
 }

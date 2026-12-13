@@ -869,6 +869,82 @@ class Store {
 	}
 
 	/**
+	 * Revoke what a client asked to revoke, as RFC 7009 describes it.
+	 *
+	 * An access token and the refresh token it was issued with are one connection
+	 * (one family), so a client that signs out must not leave the other half working:
+	 *
+	 *  - a refresh token ends the whole connection, which also ends its access tokens
+	 *    (the RFC's SHOULD);
+	 *  - the connection's newest access token ends the whole connection too, which is
+	 *    what "sign out" means (the RFC's MAY);
+	 *  - an older access token, one the client has since refreshed past, ends only
+	 *    itself, so a client that tidies up an old token does not disconnect itself;
+	 *  - a rotated tombstone is removed as before, and an unknown token does nothing.
+	 *
+	 * @param string $token Plaintext token, of either type.
+	 * @return void
+	 */
+	public static function revoke_token( $token ) {
+		self::locked(
+			static function () use ( $token ) {
+				self::revoke_token_locked( $token );
+			},
+			null
+		);
+	}
+
+	/**
+	 * The unlocked half of revoke_token().
+	 *
+	 * @see revoke_token()
+	 */
+	private static function revoke_token_locked( $token ) {
+		$tokens      = self::read( self::TOKENS_OPTION );
+		$fingerprint = self::fingerprint( $token );
+
+		if ( ! isset( $tokens[ $fingerprint ] ) ) {
+			return;
+		}
+
+		$grant  = $tokens[ $fingerprint ];
+		$family = isset( $grant['family'] ) ? (string) $grant['family'] : '';
+		$type   = isset( $grant['type'] ) ? (string) $grant['type'] : '';
+
+		if ( '' !== $family && ( 'refresh' === $type || ( 'access' === $type && self::is_newest_access_token( $tokens, $grant ) ) ) ) {
+			self::revoke_family_locked( $family );
+
+			return;
+		}
+
+		unset( $tokens[ $fingerprint ] );
+		self::write( self::TOKENS_OPTION, $tokens );
+	}
+
+	/**
+	 * Whether no access token of the same connection outlasts this one, which makes it
+	 * the connection's current access token.
+	 *
+	 * @param array $tokens Stored tokens.
+	 * @param array $grant  The access token's record.
+	 * @return bool
+	 */
+	private static function is_newest_access_token( array $tokens, array $grant ) {
+		foreach ( $tokens as $other ) {
+			if (
+				isset( $other['type'], $other['family'], $other['expires'] )
+				&& 'access' === $other['type']
+				&& (string) $other['family'] === (string) $grant['family']
+				&& (int) $other['expires'] > ( isset( $grant['expires'] ) ? (int) $grant['expires'] : 0 )
+			) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
 	 * Hold the token store at its cap, spending the least valuable records first.
 	 *
 	 * A rotated token stays behind as a tombstone for thirty days, so one client

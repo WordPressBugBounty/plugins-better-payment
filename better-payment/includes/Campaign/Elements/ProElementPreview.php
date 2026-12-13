@@ -57,7 +57,7 @@ class ProElementPreview {
      * @return array<int, string>
      */
     public static function supported_types(): array {
-        return [ 'donors_wall', 'faq', 'video' ];
+        return [ 'donors_wall', 'faq', 'video', 'campaign_comments', 'campaign_updates' ];
     }
 
     /**
@@ -95,6 +95,14 @@ class ProElementPreview {
             case 'faq':
                 $body  = self::faq( $settings );
                 $label = __( 'FAQ', 'better-payment' );
+                break;
+            case 'campaign_comments':
+                $body  = self::campaign_comments( $settings );
+                $label = __( 'Comments', 'better-payment' );
+                break;
+            case 'campaign_updates':
+                $body  = self::campaign_updates( $settings );
+                $label = __( 'Updates', 'better-payment' );
                 break;
             default:
                 $body      = self::video( $settings );
@@ -523,5 +531,192 @@ class ProElementPreview {
         }
 
         return '#6a4bff';
+    }
+
+    /**
+     * The Comments mock: three invented comments and one organizer reply.
+     *
+     * A picture of the element only. It reads no comment, no transaction and no
+     * request, and it has no form: every word below is sample copy that says
+     * nothing about the campaign, and the names are the same obviously fictional
+     * ones the Donors Wall mock uses.
+     *
+     * @since 2.5.3
+     *
+     * @param array $settings Element settings as saved in the layout.
+     * @return string
+     */
+    private static function campaign_comments( array $settings ): string {
+        $headline    = isset( $settings['headline'] ) ? (string) $settings['headline'] : __( 'Words of support', 'better-payment' );
+        $accent      = self::safe_color( isset( $settings['accent_color'] ) ? $settings['accent_color'] : '' );
+        $show_avatar = ! isset( $settings['show_avatar'] ) || $settings['show_avatar'];
+        $show_date   = ! isset( $settings['show_date'] ) || $settings['show_date'];
+        $show_amount = ! isset( $settings['show_amount'] ) || $settings['show_amount'];
+
+        $comments = [
+            [
+                'name'   => __( 'Jordan A.', 'better-payment' ),
+                'when'   => __( '2 hours ago', 'better-payment' ),
+                'amount' => '$250',
+                'donor'  => true,
+                'text'   => __( 'Sample comment from a donor, shown with their donation.', 'better-payment' ),
+                'reply'  => __( 'Sample reply from the organizer.', 'better-payment' ),
+            ],
+            [
+                'name'   => __( 'Priya S.', 'better-payment' ),
+                'when'   => __( '5 hours ago', 'better-payment' ),
+                'amount' => '',
+                'donor'  => false,
+                'text'   => __( 'Sample comment from a visitor, sent through the comment form.', 'better-payment' ),
+                'reply'  => '',
+            ],
+            [
+                'name'   => __( 'Anonymous', 'better-payment' ),
+                'when'   => __( 'Yesterday', 'better-payment' ),
+                'amount' => '$50',
+                'donor'  => true,
+                'text'   => __( 'Sample comment from a donor who chose not to be named.', 'better-payment' ),
+                'reply'  => '',
+            ],
+        ];
+
+        $badge = 'display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:600;';
+
+        ob_start();
+        ?>
+        <div>
+            <?php if ( '' !== $headline ) : ?>
+                <h4 style="margin:0 0 12px;font-size:16px;font-weight:600;color:#1a1a2e;">
+                    <?php echo esc_html( $headline ); ?>
+                </h4>
+            <?php endif; ?>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+                <?php foreach ( $comments as $comment ) : ?>
+                    <div style="display:flex;gap:10px;padding:10px 12px;border:1px solid #f0f0f1;border-radius:6px;">
+                        <?php if ( $show_avatar ) : ?>
+                            <span style="flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:<?php echo esc_attr( $accent ); ?>;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;">
+                                <?php echo esc_html( mb_substr( $comment['name'], 0, 1 ) ); ?>
+                            </span>
+                        <?php endif; ?>
+                        <span style="flex:1 1 auto;min-width:0;">
+                            <span style="display:block;font-size:13px;font-weight:600;color:#1a1a2e;">
+                                <?php echo esc_html( $comment['name'] ); ?>
+                                <?php if ( $comment['donor'] ) : ?>
+                                    <span style="<?php echo esc_attr( $badge . 'background:#f0f0f1;color:' . $accent . ';' ); ?>">
+                                        <?php esc_html_e( 'Donor', 'better-payment' ); ?>
+                                    </span>
+                                <?php endif; ?>
+                            </span>
+                            <?php if ( $show_date || ( $show_amount && '' !== $comment['amount'] ) ) : ?>
+                                <span style="display:block;font-size:11px;color:#787c82;">
+                                    <?php
+                                    $facts = [];
+                                    if ( $show_amount && '' !== $comment['amount'] ) {
+                                        $facts[] = $comment['amount'];
+                                    }
+                                    if ( $show_date ) {
+                                        $facts[] = $comment['when'];
+                                    }
+                                    echo esc_html( implode( ' · ', $facts ) );
+                                    ?>
+                                </span>
+                            <?php endif; ?>
+                            <span style="display:block;margin-top:4px;font-size:13px;line-height:1.5;color:#3c434a;">
+                                <?php echo esc_html( $comment['text'] ); ?>
+                            </span>
+                            <?php if ( '' !== $comment['reply'] ) : ?>
+                                <span style="display:block;margin-top:8px;padding:8px 10px;border-left:3px solid <?php echo esc_attr( $accent ); ?>;background:#f6f7f7;border-radius:0 6px 6px 0;font-size:12px;line-height:1.5;color:#3c434a;">
+                                    <span style="<?php echo esc_attr( $badge . 'margin-left:0;margin-right:6px;background:' . $accent . ';color:#fff;' ); ?>">
+                                        <?php esc_html_e( 'Organizer', 'better-payment' ); ?>
+                                    </span>
+                                    <?php echo esc_html( $comment['reply'] ); ?>
+                                </span>
+                            <?php endif; ?>
+                        </span>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+        <?php
+        return (string) ob_get_clean();
+    }
+
+    /**
+     * The Updates mock: three invented progress updates on a timeline.
+     *
+     * A picture of the element only. It reads no post and no request. Every word is
+     * sample copy that describes the element and says nothing about the campaign:
+     * no figure, no date and no claim a visitor could take for the organizer's.
+     *
+     * @since 2.5.3
+     *
+     * @param array $settings Element settings as saved in the layout.
+     * @return string
+     */
+    private static function campaign_updates( array $settings ): string {
+        $headline  = isset( $settings['headline'] ) ? (string) $settings['headline'] : __( 'Updates', 'better-payment' );
+        $accent    = self::safe_color( isset( $settings['accent_color'] ) ? $settings['accent_color'] : '' );
+        $show_date = ! isset( $settings['show_date'] ) || $settings['show_date'];
+        $show_type = ! isset( $settings['show_type'] ) || $settings['show_type'];
+
+        $updates = [
+            [
+                'title' => __( 'Sample update: a milestone', 'better-payment' ),
+                'when'  => __( '2 days ago', 'better-payment' ),
+                'type'  => __( 'Milestone', 'better-payment' ),
+                'text'  => __( 'Sample text. An update tells donors what the campaign has reached.', 'better-payment' ),
+            ],
+            [
+                'title' => __( 'Sample update: progress', 'better-payment' ),
+                'when'  => __( 'Last week', 'better-payment' ),
+                'type'  => '',
+                'text'  => __( 'Sample text. Write what happened since the last update, with a picture if you like.', 'better-payment' ),
+            ],
+            [
+                'title' => __( 'Sample update: a thank you', 'better-payment' ),
+                'when'  => __( '2 weeks ago', 'better-payment' ),
+                'type'  => __( 'Thank you', 'better-payment' ),
+                'text'  => __( 'Sample text. Thank the people who gave.', 'better-payment' ),
+            ],
+        ];
+
+        $badge = 'display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:10px;font-weight:600;background:#f0f0f1;color:' . $accent . ';';
+
+        ob_start();
+        ?>
+        <div>
+            <?php if ( '' !== $headline ) : ?>
+                <h4 style="margin:0 0 12px;font-size:16px;font-weight:600;color:#1a1a2e;">
+                    <?php echo esc_html( $headline ); ?>
+                </h4>
+            <?php endif; ?>
+
+            <div style="display:flex;flex-direction:column;gap:14px;border-left:2px solid #f0f0f1;margin-left:6px;padding-left:16px;">
+                <?php foreach ( $updates as $update ) : ?>
+                    <div style="position:relative;">
+                        <span style="<?php echo esc_attr( 'position:absolute;left:-23px;top:4px;width:10px;height:10px;border-radius:50%;background:' . $accent . ';' ); ?>"></span>
+                        <?php if ( $show_date ) : ?>
+                            <span style="display:block;font-size:11px;color:#787c82;">
+                                <?php echo esc_html( $update['when'] ); ?>
+                            </span>
+                        <?php endif; ?>
+                        <span style="display:block;font-size:14px;font-weight:600;color:#1a1a2e;">
+                            <?php echo esc_html( $update['title'] ); ?>
+                            <?php if ( $show_type && '' !== $update['type'] ) : ?>
+                                <span style="<?php echo esc_attr( $badge ); ?>">
+                                    <?php echo esc_html( $update['type'] ); ?>
+                                </span>
+                            <?php endif; ?>
+                        </span>
+                        <span style="display:block;margin-top:4px;font-size:13px;line-height:1.5;color:#3c434a;">
+                            <?php echo esc_html( $update['text'] ); ?>
+                        </span>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+        <?php
+        return (string) ob_get_clean();
     }
 }

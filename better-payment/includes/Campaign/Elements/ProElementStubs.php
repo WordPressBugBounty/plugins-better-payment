@@ -67,6 +67,24 @@ class ProElementStubs {
                     __( 'Autoplay, loop, mute and start-time controls', 'better-payment' ),
                 ]
             ),
+            'campaign_comments' => self::stub(
+                __( 'Comments', 'better-payment' ),
+                'admin-comments',
+                [
+                    __( 'Shows the messages donors leave with their donation', 'better-payment' ),
+                    __( 'An optional comment form for every visitor, with approval', 'better-payment' ),
+                    __( 'Reply as the organizer and let visitors like a comment', 'better-payment' ),
+                ]
+            ),
+            'campaign_updates'  => self::stub(
+                __( 'Updates', 'better-payment' ),
+                'megaphone',
+                [
+                    __( 'Shows the progress updates you write for the campaign', 'better-payment' ),
+                    __( 'Timeline, list or cards, with a picture and a type badge', 'better-payment' ),
+                    __( 'Drafts, scheduled updates and one pinned to the top', 'better-payment' ),
+                ]
+            ),
         ];
     }
 

@@ -67,10 +67,17 @@ export default function Collapse( { open, className = '', children } ) {
 
 		let frame = 0;
 		if ( phase === 'entering' ) {
-			// Painted collapsed first, then told to open: that is the transition.
-			frame = window.requestAnimationFrame( () =>
-				node.current?.classList.add( 'is-open' )
-			);
+			// Laid out collapsed first, then told to open: that is the transition.
+			// A click's effects run before the browser has drawn anything, so the
+			// frame alone does not promise a collapsed start: reading the height
+			// makes the browser work it out, and the content then grows from there.
+			frame = window.requestAnimationFrame( () => {
+				const el = node.current;
+				if ( el ) {
+					void el.offsetHeight;
+					el.classList.add( 'is-open' );
+				}
+			} );
 		}
 		const el = node.current;
 		const onEnd = ( event ) => {

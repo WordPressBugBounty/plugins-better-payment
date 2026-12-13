@@ -764,10 +764,22 @@ class RendererService {
                         $closed_style = 'width:' . $width . '%;' . ( 'center' === $align ? 'margin:0 auto;' : ( 'right' === $align ? 'margin-left:auto;' : '' ) );
                         ?>
                         <div class="bp-campaign-donate-wrap bp-campaign-donate-wrap--closed" style="<?php echo esc_attr( $closed_style ); ?>">
-                            <p class="bp-campaign-closed-notice" role="status" data-state="<?php echo esc_attr( $lifecycle ); ?>"><?php
-                                // The message is a textarea: its line breaks are the owner's.
-                                echo nl2br( esc_html( $closed_message ) );
-                            ?></p>
+                            <?php $closed_title = CampaignLifecycle::closed_title( $meta, $lifecycle ); ?>
+                            <div class="bp-campaign-closed-notice bp-campaign-closed-notice--<?php echo esc_attr( $lifecycle ); ?>" role="status" data-state="<?php echo esc_attr( $lifecycle ); ?>">
+                                <span class="bp-campaign-closed-notice__icon" aria-hidden="true"><?php
+                                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG markup of the plugin's own (CampaignLifecycle::closed_icon()); no setting or request value is in it.
+                                    echo CampaignLifecycle::closed_icon( $lifecycle );
+                                ?></span>
+                                <div class="bp-campaign-closed-notice__body">
+                                    <?php if ( '' !== $closed_title ) : ?>
+                                        <strong class="bp-campaign-closed-notice__title"><?php echo esc_html( $closed_title ); ?></strong>
+                                    <?php endif; ?>
+                                    <p class="bp-campaign-closed-notice__text"><?php
+                                        // The message is a textarea: its line breaks are the owner's.
+                                        echo nl2br( esc_html( $closed_message ) );
+                                    ?></p>
+                                </div>
+                            </div>
                         </div>
                         <?php
                         break;

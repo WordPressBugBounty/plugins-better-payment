@@ -398,6 +398,8 @@ class Endpoints {
 	 * Always answers 200, whatever was presented: telling a caller that a token it
 	 * handed over was unknown is a probe it does not need answered.
 	 *
+	 * Revoking a token revokes its connection, not one record: see Store::revoke_token().
+	 *
 	 * @param \WP_REST_Request $request Incoming request.
 	 * @return \WP_REST_Response
 	 */
@@ -406,7 +408,7 @@ class Endpoints {
 		$token  = isset( $params['token'] ) ? (string) $params['token'] : '';
 
 		if ( '' !== $token ) {
-			Store::revoke_access_token( $token );
+			Store::revoke_token( $token );
 		}
 
 		return self::json( array( 'revoked' => true ) );
@@ -434,12 +436,27 @@ class Endpoints {
 	/**
 	 * The URL this request arrived at, rebuilt for a form action or a login return.
 	 *
+	 * Built on home_url(), so the host is always this site's. Two things are kept right:
+	 *
+	 * - The query keeps its percent-encoding. sanitize_text_field() removes every `%XX`, which
+	 *   turned the `redirect_uri` of an authorization request into `httpsclaude.aiapi…`, so after
+	 *   a logged-out admin signed in the address no longer matched the one the client registered
+	 *   and the screen said "Redirect address not recognised". esc_url_raw() keeps it.
+	 * - REQUEST_URI already carries a subdirectory install's path (`/sub/…`) and home_url() adds
+	 *   it again, so that path is removed before. The same rule as Handler::current_request_url().
+	 *
 	 * @return string
 	 */
 	private static function current_url() {
-		$path = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 
-		return home_url( $path );
+		$home_path = rtrim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' );
+
+		if ( '' !== $home_path && ( $uri === $home_path || 0 === strpos( $uri, $home_path . '/' ) || 0 === strpos( $uri, $home_path . '?' ) ) ) {
+			$uri = (string) substr( $uri, strlen( $home_path ) );
+		}
+
+		return home_url( '' === $uri ? '/' : $uri );
 	}
 
 	/**

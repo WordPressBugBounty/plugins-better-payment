@@ -1025,6 +1025,12 @@ class Handler extends Controller{
             return 'duplicate';
         }
 
+        // The same signal Stripe and Paystack send once a payment is confirmed. It fires only
+        // for the delivery that won the claim above, so listeners (the campaign stats cache,
+        // add-ons) run once per payment. PayPal confirmations did not fire it before 2.5.3,
+        // which left a campaign's cached totals stale after a PayPal donation.
+        do_action( 'better_payment/payment_confirmed', (int) $results->id );
+
         $is_elementor_form = ! empty( $results->referer ) && $results->referer === 'elementor-form' ? 1 : 0;
 
         // Rebuild the e-mail settings persisted at payment-create time. IPN runs

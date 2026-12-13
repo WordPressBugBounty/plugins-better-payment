@@ -118,7 +118,7 @@ final class StyleHandler {
 
             //Page/Post Generated Style Enqueue
             if ( file_exists( $this->style_dir . $this->prefix . '-' . $post->ID . '.min.css' ) ) {
-                wp_enqueue_style( 'eb-block-style-' . $post->ID, $this->style_url . $this->prefix . '-' . $post->ID . '.min.css', $deps, substr( md5( microtime( true ) ), 0, 10 ) );
+                wp_enqueue_style( 'eb-block-style-' . $post->ID, $this->style_url . $this->prefix . '-' . $post->ID . '.min.css', $deps, $this->style_version( $this->style_dir . $this->prefix . '-' . $post->ID . '.min.css' ) );
             }
 
             // Reusable block Style Enqueues
@@ -129,7 +129,7 @@ final class StyleHandler {
             if ( ! empty( $reusableIds ) ) {
                 foreach ( $reusableIds as $reusableId ) {
                     if ( file_exists( $this->style_dir . 'reusable-blocks/eb-reusable-' . $reusableId . '.min.css' ) ) {
-                        wp_enqueue_style( 'eb-reusable-block-style-' . $reusableId, $this->style_url . 'reusable-blocks/eb-reusable-' . $reusableId . '.min.css', $deps, substr( md5( microtime( true ) ), 0, 10 ) );
+                        wp_enqueue_style( 'eb-reusable-block-style-' . $reusableId, $this->style_url . 'reusable-blocks/eb-reusable-' . $reusableId . '.min.css', $deps, $this->style_version( $this->style_dir . 'reusable-blocks/eb-reusable-' . $reusableId . '.min.css' ) );
                     }
                 }
             }
@@ -151,7 +151,7 @@ final class StyleHandler {
             if ( is_array( $gp_elements ) && ! empty( $gp_elements ) ) {
                 foreach ( $gp_elements as $element ) {
                     if ( file_exists( $this->style_dir . $this->get_eb_filename( $element->ID ) ) ) {
-                        wp_enqueue_style( 'eb-block-style-' . $element->ID, $this->style_url . $this->get_eb_filename( $element->ID ), $deps, substr( md5( microtime( true ) ), 0, 10 ) );
+                        wp_enqueue_style( 'eb-block-style-' . $element->ID, $this->style_url . $this->get_eb_filename( $element->ID ), $deps, $this->style_version( $this->style_dir . $this->get_eb_filename( $element->ID ) ) );
                     }
                 }
             }
@@ -168,7 +168,7 @@ final class StyleHandler {
                             'eb-block-style-' . $element->ID,
                             $this->style_url . $this->get_eb_filename( $element->ID ),
                             $deps,
-                            substr( md5( microtime( true ) ), 0, 10 )
+                            $this->style_version( $this->style_dir . $this->get_eb_filename( $element->ID ) )
                         );
                     }
                 }
@@ -183,7 +183,7 @@ final class StyleHandler {
                         'eb-block-style-' . $template,
                         $this->style_url . $this->get_eb_filename( $template ),
                         $deps,
-                        substr( md5( microtime( true ) ), 0, 10 )
+                        $this->style_version( $this->style_dir . $this->get_eb_filename( $template ) )
                     );
                 }
             }
@@ -200,7 +200,7 @@ final class StyleHandler {
                             'frontend' . $element,
                             $this->frontend_style_url . $this->get_frontend_filename( $element ),
                             $deps,
-                            substr( md5( microtime( true ) ), 0, 10 )
+                            $this->style_version( $this->frontend_style_dir . $this->get_frontend_filename( $element ) )
                         );
                     }
                 }
@@ -212,7 +212,7 @@ final class StyleHandler {
         if ( in_array( 'astra-addon/astra-addon.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) && defined( 'ASTRA_ADVANCED_HOOKS_POST_TYPE' ) ) {
             foreach ( $this->astra_hook_ids as $element_id ) {
                 if ( file_exists( $this->style_dir . $this->get_eb_filename( $element_id ) ) ) {
-                    wp_enqueue_style( 'eb-block-style-' . $element_id, $this->style_url . $this->get_eb_filename( $element_id ), $deps, substr( md5( microtime( true ) ), 0, 10 ) );
+                    wp_enqueue_style( 'eb-block-style-' . $element_id, $this->style_url . $this->get_eb_filename( $element_id ), $deps, $this->style_version( $this->style_dir . $this->get_eb_filename( $element_id ) ) );
                 }
             }
         }
@@ -225,7 +225,7 @@ final class StyleHandler {
             $templates = array_unique( $this->fse_template_ids );
             foreach ( $templates as $template ) {
                 if ( is_integer( $template ) && file_exists( $this->fse_style_dir . $this->get_fse_filename( $template ) ) ) {
-                    wp_enqueue_style( 'eb-fse-style-' . $template, $this->fse_style_url . $this->get_fse_filename( $template ), array(  ), substr( md5( microtime( true ) ), 0, 10 ) );
+                    wp_enqueue_style( 'eb-fse-style-' . $template, $this->fse_style_url . $this->get_fse_filename( $template ), array(  ), $this->style_version( $this->fse_style_dir . $this->get_fse_filename( $template ) ) );
                 }
             }
         }
@@ -827,9 +827,26 @@ final class StyleHandler {
             }
 
             if ( file_exists( $this->style_dir . $this->prefix . '-widget.min.css' ) ) {
-                wp_enqueue_style( 'eb-widget-style', $this->style_url . $this->prefix . '-widget.min.css', $deps, substr( md5( microtime( true ) ), 0, 10 ), 'all' );
+                wp_enqueue_style( 'eb-widget-style', $this->style_url . $this->prefix . '-widget.min.css', $deps, $this->style_version( $this->style_dir . $this->prefix . '-widget.min.css' ), 'all' );
             }
         }
+    }
+
+    /**
+     * The `ver` query argument of a generated stylesheet.
+     *
+     * The file's modification time: it stays the same while the file does, so browsers, CDNs and
+     * proxies can reuse their copy, and it changes when the file is written again. It used to be
+     * a hash of the request time, which made the address different on every page view and so
+     * uncacheable. Falls back to the plugin version when the time cannot be read.
+     *
+     * @param string $file Absolute path of the stylesheet.
+     * @return string
+     */
+    private function style_version( $file ) {
+        $modified = file_exists( $file ) ? filemtime( $file ) : false;
+
+        return false !== $modified ? (string) $modified : (string) BETTER_PAYMENT_VERSION;
     }
 
     public function get_fse_filename( $post_id ) {

@@ -1,5 +1,7 @@
 import { __ } from '@wordpress/i18n';
 
+import ProCrownIcon from './ProCrownIcon';
+
 /**
  * Label for the primary action button.
  *
@@ -43,6 +45,9 @@ export default function Toolbar( {
 	campaignId,
 	postStatus,
 	viewUrl,
+	extraTabs = [],
+	lockedTabs = [],
+	onLockedTab,
 } ) {
 	return (
 		<div className="bp-cb-topnav">
@@ -134,6 +139,42 @@ export default function Toolbar( {
 				>
 					{ __( 'Settings', 'better-payment' ) }
 				</button>
+				{ /* Tabs an add-on adds (utils/builderHooks.js → builderTabs). */ }
+				{ extraTabs.map( ( tab ) => (
+					<button
+						key={ tab.key }
+						className={ `bp-cb-tab-btn${
+							activeTab === tab.key ? ' is-active' : ''
+						}${ ! templateChosen ? ' is-disabled' : '' }` }
+						data-tab={ tab.key }
+						onClick={ () =>
+							templateChosen && onTabChange( tab.key )
+						}
+						disabled={ ! templateChosen }
+						title={
+							! templateChosen
+								? __(
+										'Choose a template first',
+										'better-payment'
+								  )
+								: ''
+						}
+					>
+						{ tab.label }
+					</button>
+				) ) }
+				{ /* Free install only: a Pro tab, shown locked. It opens the upgrade modal. */ }
+				{ lockedTabs.map( ( tab ) => (
+					<button
+						key={ tab.key }
+						className="bp-cb-tab-btn bp-cb-tab-btn--locked"
+						data-tab={ tab.key }
+						onClick={ () => onLockedTab?.( tab.upgrade ) }
+					>
+						{ tab.label }
+						<ProCrownIcon />
+					</button>
+				) ) }
 			</div>
 
 			{ /* Right: Actions */ }

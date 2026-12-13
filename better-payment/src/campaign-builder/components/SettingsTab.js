@@ -15,6 +15,13 @@ import ThemeColors from './ThemeColors';
 import SegmentedControl from './SegmentedControl';
 import SearchSelect from './SearchSelect';
 import Collapse from './Collapse';
+import {
+	Page,
+	Section,
+	SectionNav,
+	StatusStrip,
+	SwitchRow,
+} from './SettingsKit';
 import { placeDropdown } from '../utils/dropSide';
 import DatePopover, { getStartOfWeek } from '../ai/DatePopover';
 import {
@@ -39,7 +46,6 @@ import {
 	stepGoal,
 } from '../utils/campaignGoal';
 import {
-	currentSection,
 	endDateFact,
 	goalFact,
 	settingsSections,
@@ -59,161 +65,6 @@ import {
  *   Appearance   — the campaign background.
  *   Advanced     — the campaign's own CSS classes.
  */
-
-// The line a section's top must reach to count as the one being read.
-const READING_LINE = 96;
-// Space kept above a card the nav scrolled to.
-const CARD_GAP = 16;
-
-/**
- * One card of the Settings tab.
- *
- * @param {Object}      props
- * @param {string}      props.id          Anchor id; the nav scrolls to it.
- * @param {string}      props.title       Heading.
- * @param {string}      props.description One line under the heading.
- * @param {string}      props.className   Extra class.
- * @param {JSX.Element} props.children    Fields.
- * @return {JSX.Element} Card.
- */
-function Section( { id, title, description, className = '', children } ) {
-	return (
-		<section
-			id={ id }
-			className={ `bp-settings-section ${ className }`.trim() }
-			aria-labelledby={ `${ id }-title` }
-		>
-			<div className="bp-settings-section__header">
-				<h3 id={ `${ id }-title` }>{ title }</h3>
-				{ description && (
-					<p className="bp-settings-section__description">
-						{ description }
-					</p>
-				) }
-			</div>
-			<div className="bp-settings-section__body">{ children }</div>
-		</section>
-	);
-}
-
-/**
- * The section nav: a button per card. It marks the card being read as the
- * view scrolls, and scrolls to a card on click.
- *
- * @param {Object} props
- * @param {Object} props.rootRef Ref of the tab's root element.
- * @return {JSX.Element} Nav.
- */
-function SectionNav( { rootRef } ) {
-	const sections = settingsSections();
-	const [ active, setActive ] = useState( sections[ 0 ].id );
-	// The card a click chose. It stays marked while the view glides there: at
-	// the end of the page a short card never reaches the reading line, and the
-	// scroll would mark the last card instead of the one that was clicked.
-	const pinned = useRef( '' );
-
-	useEffect( () => {
-		const root = rootRef.current;
-		const view = root?.closest( '.bp-cb-settings-view' );
-		if ( ! root || ! view ) {
-			return undefined;
-		}
-
-		let frame = 0;
-		const measure = () => {
-			frame = 0;
-			if ( pinned.current ) {
-				return;
-			}
-			const viewTop = view.getBoundingClientRect().top;
-			const tops = settingsSections()
-				.map( ( { id } ) => {
-					const el = root.querySelector( `#${ id }` );
-					return el
-						? { id, top: el.getBoundingClientRect().top - viewTop }
-						: null;
-				} )
-				.filter( Boolean );
-			const atEnd =
-				view.scrollTop > 0 &&
-				view.scrollTop + view.clientHeight >= view.scrollHeight - 2;
-			setActive( currentSection( tops, READING_LINE, atEnd ) );
-		};
-		const onScroll = () => {
-			if ( ! frame ) {
-				frame = window.requestAnimationFrame( measure );
-			}
-		};
-
-		// The reader's own scrolling takes over again.
-		const unpin = () => {
-			pinned.current = '';
-		};
-		const userScrolls = [ 'wheel', 'touchmove', 'keydown', 'pointerdown' ];
-
-		view.addEventListener( 'scroll', onScroll, { passive: true } );
-		userScrolls.forEach( ( type ) =>
-			view.addEventListener( type, unpin, { passive: true } )
-		);
-		window.addEventListener( 'resize', onScroll );
-		measure();
-
-		return () => {
-			view.removeEventListener( 'scroll', onScroll );
-			userScrolls.forEach( ( type ) =>
-				view.removeEventListener( type, unpin )
-			);
-			window.removeEventListener( 'resize', onScroll );
-			if ( frame ) {
-				window.cancelAnimationFrame( frame );
-			}
-		};
-	}, [ rootRef ] );
-
-	const goTo = ( id ) => {
-		const el = rootRef.current?.querySelector( `#${ id }` );
-		const view = rootRef.current?.closest( '.bp-cb-settings-view' );
-		if ( ! el || ! view ) {
-			return;
-		}
-		const calm = window.matchMedia?.(
-			'(prefers-reduced-motion: reduce)'
-		)?.matches;
-		// The view only. `scrollIntoView()` also scrolls the window, which
-		// carried the top bar (and Save) off the screen.
-		view.scrollTo( {
-			top:
-				view.scrollTop +
-				el.getBoundingClientRect().top -
-				view.getBoundingClientRect().top -
-				CARD_GAP,
-			behavior: calm ? 'auto' : 'smooth',
-		} );
-		pinned.current = id;
-		setActive( id );
-	};
-
-	return (
-		<nav
-			className="bp-settings-nav"
-			aria-label={ __( 'Settings sections', 'better-payment' ) }
-		>
-			{ sections.map( ( { id, label } ) => (
-				<button
-					key={ id }
-					type="button"
-					className={ `bp-settings-nav__item${
-						active === id ? ' is-active' : ''
-					}` }
-					aria-current={ active === id ? 'true' : undefined }
-					onClick={ () => goTo( id ) }
-				>
-					{ label }
-				</button>
-			) ) }
-		</nav>
-	);
-}
 
 /**
  * The Ending Date field: no day before today (site time) can be picked or typed.
@@ -510,42 +361,6 @@ function GoalNumberField( {
 }
 
 /**
- * An on/off setting as one row: its name and what it does now on the left, the
- * switch on the right. The whole row is the label, so all of it toggles.
- *
- * @param {Object}   props
- * @param {string}   props.id       Id of the checkbox.
- * @param {string}   props.title    The setting's name.
- * @param {string}   props.hint     What it does in the state it is in.
- * @param {boolean}  props.checked  On.
- * @param {Function} props.onChange Called with the new state.
- * @return {JSX.Element} Row.
- */
-function SwitchRow( { id, title, hint, checked, onChange } ) {
-	return (
-		<label
-			className="bp-settings-switch bp-settings-switch-row"
-			htmlFor={ id }
-		>
-			<span className="bp-settings-switch-row__text">
-				<span className="bp-settings-switch-row__title">{ title }</span>
-				<span className="bp-settings-hint">{ hint }</span>
-			</span>
-			<span className="bp-cb-switch-wrap">
-				<input
-					id={ id }
-					type="checkbox"
-					role="switch"
-					checked={ checked }
-					onChange={ ( e ) => onChange( e.target.checked ) }
-				/>
-				<span className="bp-cb-switch-track" />
-			</span>
-		</label>
-	);
-}
-
-/**
  * "Message when not taking donations": a textarea as tall as its text. Empty,
  * it shows the default visitors get for the reason the campaign closes.
  *
@@ -601,339 +416,322 @@ export default function SettingsTab( {
 	const rootRef = useRef( null );
 
 	return (
-		<div className="bp-settings-tab" ref={ rootRef }>
-			<div
-				className={ `bp-settings-status bp-settings-status--${
-					closure ? 'closed' : 'open'
-				}` }
-				role="status"
-			>
-				<div className="bp-settings-status__line">
-					<span className="bp-settings-status__state">
-						<span
-							className="bp-settings-status__dot"
-							aria-hidden="true"
-						/>
-						{ statusLabel( closure ) }
-					</span>
-					<span className="bp-settings-status__fact">
-						{ goalFact( meta, currency ) }
-					</span>
-					<span className="bp-settings-status__fact">
-						{ endDateFact( meta, today ) }
-					</span>
-				</div>
-				<Collapse open={ !! closure } className="bp-cb-collapse--tight">
-					<p className="bp-settings-lifecycle-notice">
-						{ closureNotice( closure ) }
-					</p>
-				</Collapse>
-			</div>
-
-			<div className="bp-settings-layout">
-				<SectionNav rootRef={ rootRef } />
-
-				<div className="bp-settings-sections">
-					<Section
-						id="bp-settings-goal"
-						title={ __( 'Goal', 'better-payment' ) }
-						description={ __(
-							'What the campaign is raising, and in which currency.',
-							'better-payment'
-						) }
+		<Page
+			rootRef={ rootRef }
+			status={
+				<StatusStrip
+					tone={ closure ? 'closed' : 'open' }
+					state={ statusLabel( closure ) }
+					facts={ [
+						goalFact( meta, currency ),
+						endDateFact( meta, today ),
+					] }
+				>
+					<Collapse
+						open={ !! closure }
+						className="bp-cb-collapse--tight"
 					>
-						<div className="bp-settings-row bp-settings-row--pair">
-							<div className="bp-settings-col">
-								<label htmlFor="bp-settings-currency">
-									{ __( 'Currency', 'better-payment' ) }
-								</label>
-								<SearchSelect
-									id="bp-settings-currency"
-									options={ currencyChoices() }
-									value={ currency }
-									disabled={ currencyLocked }
-									searchLabel={ __(
-										'Search currencies',
+						<p className="bp-settings-lifecycle-notice">
+							{ closureNotice( closure ) }
+						</p>
+					</Collapse>
+				</StatusStrip>
+			}
+			nav={
+				<SectionNav
+					rootRef={ rootRef }
+					sections={ settingsSections() }
+					label={ __( 'Settings sections', 'better-payment' ) }
+				/>
+			}
+		>
+			<Section
+				id="bp-settings-goal"
+				title={ __( 'Goal', 'better-payment' ) }
+				description={ __(
+					'What the campaign is raising, and in which currency.',
+					'better-payment'
+				) }
+			>
+				<div className="bp-settings-row bp-settings-row--pair">
+					<div className="bp-settings-col">
+						<label htmlFor="bp-settings-currency">
+							{ __( 'Currency', 'better-payment' ) }
+						</label>
+						<SearchSelect
+							id="bp-settings-currency"
+							options={ currencyChoices() }
+							value={ currency }
+							disabled={ currencyLocked }
+							searchLabel={ __(
+								'Search currencies',
+								'better-payment'
+							) }
+							emptyText={ __(
+								'No currency matches.',
+								'better-payment'
+							) }
+							onChange={ ( code ) =>
+								update( { bpc_currency: code } )
+							}
+						/>
+						<p className="bp-settings-hint">
+							{ currencyLocked
+								? __(
+										'This campaign has donations, so its currency can no longer change.',
 										'better-payment'
-									) }
-									emptyText={ __(
-										'No currency matches.',
+								  )
+								: __(
+										'The goal and every donation are in this currency. Changing the site currency later does not change it. You can change it until the first donation.',
 										'better-payment'
-									) }
-									onChange={ ( code ) =>
-										update( { bpc_currency: code } )
-									}
-								/>
-								<p className="bp-settings-hint">
-									{ currencyLocked
-										? __(
-												'This campaign has donations, so its currency can no longer change.',
-												'better-payment'
-										  )
-										: __(
-												'The goal and every donation are in this currency. Changing the site currency later does not change it. You can change it until the first donation.',
-												'better-payment'
-										  ) }
-								</p>
-								{ unsupported.length > 0 && (
-									<p
-										className="bp-settings-currency-notice"
-										role="status"
-									>
-										{ sprintf(
-											/* translators: 1: gateway names, 2: currency code. */
-											__(
-												'%1$s cannot take payments in %2$s, so donors cannot pay through it. Choose another currency or another gateway.',
-												'better-payment'
-											),
-											unsupported
-												.map(
-													( slug ) =>
-														GATEWAY_NAMES[ slug ] ??
-														slug
-												)
-												.join( ', ' ),
-											currency
-										) }
-									</p>
+								  ) }
+						</p>
+						{ unsupported.length > 0 && (
+							<p
+								className="bp-settings-currency-notice"
+								role="status"
+							>
+								{ sprintf(
+									/* translators: 1: gateway names, 2: currency code. */
+									__(
+										'%1$s cannot take payments in %2$s, so donors cannot pay through it. Choose another currency or another gateway.',
+										'better-payment'
+									),
+									unsupported
+										.map(
+											( slug ) =>
+												GATEWAY_NAMES[ slug ] ?? slug
+										)
+										.join( ', ' ),
+									currency
 								) }
-							</div>
-							<div className="bp-settings-col">
-								<span
-									className="bp-settings-label"
-									id="bp-settings-goal-type-label"
-								>
-									{ __( 'Goal Type', 'better-payment' ) }
-								</span>
-								<SegmentedControl
-									id="bp-settings-goal-type"
-									labelledBy="bp-settings-goal-type-label"
-									options={ goalTypeChoices() }
-									value={ goalType( meta ) }
-									onChange={ ( type ) =>
-										update( { bpc_goal_type: type } )
-									}
-								/>
-								<p className="bp-settings-hint">
-									{ __(
-										'What the progress bar and the percentage measure. Donors are unique people; donations count every gift.',
-										'better-payment'
-									) }
-								</p>
-							</div>
-						</div>
+							</p>
+						) }
+					</div>
+					<div className="bp-settings-col">
+						<span
+							className="bp-settings-label"
+							id="bp-settings-goal-type-label"
+						>
+							{ __( 'Goal Type', 'better-payment' ) }
+						</span>
+						<SegmentedControl
+							id="bp-settings-goal-type"
+							labelledBy="bp-settings-goal-type-label"
+							options={ goalTypeChoices() }
+							value={ goalType( meta ) }
+							onChange={ ( type ) =>
+								update( { bpc_goal_type: type } )
+							}
+						/>
+						<p className="bp-settings-hint">
+							{ __(
+								'What the progress bar and the percentage measure. Donors are unique people; donations count every gift.',
+								'better-payment'
+							) }
+						</p>
+					</div>
+				</div>
 
-						{ /* One field for every goal type: it stays where it is, and
+				{ /* One field for every goal type: it stays where it is, and
 						     only what differs changes (the label, the value, and the
 						     currency symbol, which slides in and out). Swapping in a
 						     new field per type made it vanish and drop in again. */ }
-						<div className="bp-settings-row">
-							<div className="bp-settings-col bp-settings-col--full">
-								<label
-									htmlFor={
-										countGoal
-											? 'bp-settings-goal-count'
-											: 'bp-settings-goal-amount'
-									}
-								>
-									{ countGoal
-										? goalCountLabel( meta )
-										: __(
-												'Campaign Goal Amount',
-												'better-payment'
-										  ) }
-								</label>
-								<GoalNumberField
-									id={
-										countGoal
-											? 'bp-settings-goal-count'
-											: 'bp-settings-goal-amount'
-									}
-									whole={ countGoal }
-									prefix={ currencySymbol }
-									showPrefix={ ! countGoal }
-									value={
-										countGoal
-											? meta?.bpc_goal_count
-											: meta?.bpc_goal_amount
-									}
-									onChange={ ( target ) =>
-										update(
-											countGoal
-												? { bpc_goal_count: target }
-												: { bpc_goal_amount: target }
-										)
-									}
-								/>
-							</div>
-						</div>
-
-						<div className="bp-settings-row">
-							<div className="bp-settings-col bp-settings-col--full">
-								<SwitchRow
-									id="bp-settings-close-on-goal"
-									title={ __(
-										'Stop taking donations when the goal is reached',
+				<div className="bp-settings-row">
+					<div className="bp-settings-col bp-settings-col--full">
+						<label
+							htmlFor={
+								countGoal
+									? 'bp-settings-goal-count'
+									: 'bp-settings-goal-amount'
+							}
+						>
+							{ countGoal
+								? goalCountLabel( meta )
+								: __(
+										'Campaign Goal Amount',
 										'better-payment'
-									) }
-									hint={ closeOnGoalHint( meta ) }
-									checked={
-										!! Number(
-											meta?.bpc_close_on_goal ?? 0
-										)
-									}
-									onChange={ ( on ) =>
-										update( {
-											bpc_close_on_goal: on ? 1 : 0,
-										} )
-									}
-								/>
-							</div>
-						</div>
-					</Section>
+								  ) }
+						</label>
+						<GoalNumberField
+							id={
+								countGoal
+									? 'bp-settings-goal-count'
+									: 'bp-settings-goal-amount'
+							}
+							whole={ countGoal }
+							prefix={ currencySymbol }
+							showPrefix={ ! countGoal }
+							value={
+								countGoal
+									? meta?.bpc_goal_count
+									: meta?.bpc_goal_amount
+							}
+							onChange={ ( target ) =>
+								update(
+									countGoal
+										? { bpc_goal_count: target }
+										: { bpc_goal_amount: target }
+								)
+							}
+						/>
+					</div>
+				</div>
 
-					<Section
-						id="bp-settings-availability"
-						title={ __( 'Availability', 'better-payment' ) }
-						description={ __(
-							'When the campaign takes donations, and what visitors read when it does not.',
-							'better-payment'
-						) }
-					>
-						<div className="bp-settings-row">
-							<div className="bp-settings-col bp-settings-col--full">
-								<SwitchRow
-									id="bp-settings-accept-donations"
-									title={ __(
-										'Accept donations',
-										'better-payment'
-									) }
-									hint={ acceptDonationsHint( meta ) }
-									checked={ ! isClosed }
-									onChange={ ( on ) =>
-										update( {
-											bpc_status: on
-												? 'active'
-												: 'closed',
-										} )
-									}
-								/>
-							</div>
-						</div>
+				<div className="bp-settings-row">
+					<div className="bp-settings-col bp-settings-col--full">
+						<SwitchRow
+							id="bp-settings-close-on-goal"
+							title={ __(
+								'Stop taking donations when the goal is reached',
+								'better-payment'
+							) }
+							hint={ closeOnGoalHint( meta ) }
+							checked={
+								!! Number( meta?.bpc_close_on_goal ?? 0 )
+							}
+							onChange={ ( on ) =>
+								update( {
+									bpc_close_on_goal: on ? 1 : 0,
+								} )
+							}
+						/>
+					</div>
+				</div>
+			</Section>
 
-						<div className="bp-settings-row">
-							<div className="bp-settings-col bp-settings-col--full">
-								<label htmlFor="bp-settings-end-date">
-									{ __( 'Ending Date', 'better-payment' ) }
-								</label>
-								<EndDateField
-									value={ meta.bpc_end_date ?? '' }
-									onChange={ ( value ) =>
-										update( { bpc_end_date: value } )
-									}
-								/>
-							</div>
-						</div>
+			<Section
+				id="bp-settings-availability"
+				title={ __( 'Availability', 'better-payment' ) }
+				description={ __(
+					'When the campaign takes donations, and what visitors read when it does not.',
+					'better-payment'
+				) }
+			>
+				<div className="bp-settings-row">
+					<div className="bp-settings-col bp-settings-col--full">
+						<SwitchRow
+							id="bp-settings-accept-donations"
+							title={ __( 'Accept donations', 'better-payment' ) }
+							hint={ acceptDonationsHint( meta ) }
+							checked={ ! isClosed }
+							onChange={ ( on ) =>
+								update( {
+									bpc_status: on ? 'active' : 'closed',
+								} )
+							}
+						/>
+					</div>
+				</div>
 
-						{ /* The field and the line that stands in for it slide in and
+				<div className="bp-settings-row">
+					<div className="bp-settings-col bp-settings-col--full">
+						<label htmlFor="bp-settings-end-date">
+							{ __( 'Ending Date', 'better-payment' ) }
+						</label>
+						<EndDateField
+							value={ meta.bpc_end_date ?? '' }
+							onChange={ ( value ) =>
+								update( { bpc_end_date: value } )
+							}
+						/>
+					</div>
+				</div>
+
+				{ /* The field and the line that stands in for it slide in and
 						     out: a switch above decides which one is there. */ }
-						<Collapse open={ canStopTakingDonations( meta ) }>
-							<div className="bp-settings-row">
-								<div className="bp-settings-col bp-settings-col--full">
-									<label htmlFor="bp-settings-closed-message">
-										{ __(
-											'Message when not taking donations',
-											'better-payment'
-										) }
-									</label>
-									<MessageField
-										value={ meta?.bpc_closed_message ?? '' }
-										placeholder={ defaultClosedMessage(
-											meta,
-											closure
-										) }
-										onChange={ ( text ) =>
-											update( {
-												bpc_closed_message: text,
-											} )
-										}
-									/>
-									<p className="bp-settings-hint">
-										{ __(
-											'Shown in place of the Donate Button once the campaign ends or is closed. Leave empty for a default that names the reason.',
-											'better-payment'
-										) }
-									</p>
-								</div>
-							</div>
-						</Collapse>
-						<Collapse open={ ! canStopTakingDonations( meta ) }>
-							<p
-								className="bp-settings-hint"
-								id="bp-settings-closed-message-hidden"
-							>
+				<Collapse open={ canStopTakingDonations( meta ) }>
+					<div className="bp-settings-row">
+						<div className="bp-settings-col bp-settings-col--full">
+							<label htmlFor="bp-settings-closed-message">
 								{ __(
-									'Nothing stops donations for this campaign yet. Set an ending date, stop at the goal or turn off “Accept donations”, and you can write the message visitors see then.',
+									'Message when not taking donations',
+									'better-payment'
+								) }
+							</label>
+							<MessageField
+								value={ meta?.bpc_closed_message ?? '' }
+								placeholder={ defaultClosedMessage(
+									meta,
+									closure
+								) }
+								onChange={ ( text ) =>
+									update( {
+										bpc_closed_message: text,
+									} )
+								}
+							/>
+							<p className="bp-settings-hint">
+								{ __(
+									'Shown in place of the Donate Button once the campaign ends or is closed. Leave empty for a default that names the reason.',
 									'better-payment'
 								) }
 							</p>
-						</Collapse>
-					</Section>
-
-					<Section
-						id="bp-settings-appearance"
-						className="bp-settings-section--appearance"
-						title={ __( 'Appearance', 'better-payment' ) }
-						description={ __(
-							'The colour behind the whole campaign.',
-							'better-payment'
-						) }
-					>
-						<ThemeColors
-							meta={ meta }
-							dispatch={ dispatch }
-							showTitle={ false }
-						/>
-					</Section>
-
-					<Section
-						id="bp-settings-advanced"
-						title={ __( 'Advanced', 'better-payment' ) }
-						description={ __(
-							'For your own stylesheet.',
-							'better-payment'
-						) }
-					>
-						<div className="bp-settings-row">
-							<div className="bp-settings-col bp-settings-col--full">
-								<label htmlFor="bp-settings-css-class">
-									{ __(
-										'Custom CSS Class',
-										'better-payment'
-									) }
-								</label>
-								<input
-									id="bp-settings-css-class"
-									type="text"
-									value={ meta.bpc_css_class || '' }
-									onChange={ ( e ) =>
-										update( {
-											bpc_css_class: e.target.value,
-										} )
-									}
-									placeholder="my-campaign-class"
-								/>
-								<p className="bp-settings-hint">
-									{ __(
-										'Added to the campaign wrapper. Separate several classes with a space.',
-										'better-payment'
-									) }
-								</p>
-							</div>
 						</div>
-					</Section>
+					</div>
+				</Collapse>
+				<Collapse open={ ! canStopTakingDonations( meta ) }>
+					<p
+						className="bp-settings-hint"
+						id="bp-settings-closed-message-hidden"
+					>
+						{ __(
+							'Nothing stops donations for this campaign yet. Set an ending date, stop at the goal or turn off “Accept donations”, and you can write the message visitors see then.',
+							'better-payment'
+						) }
+					</p>
+				</Collapse>
+			</Section>
+
+			<Section
+				id="bp-settings-appearance"
+				className="bp-settings-section--appearance"
+				title={ __( 'Appearance', 'better-payment' ) }
+				description={ __(
+					'The colour behind the whole campaign.',
+					'better-payment'
+				) }
+			>
+				<ThemeColors
+					meta={ meta }
+					dispatch={ dispatch }
+					showTitle={ false }
+				/>
+			</Section>
+
+			<Section
+				id="bp-settings-advanced"
+				title={ __( 'Advanced', 'better-payment' ) }
+				description={ __(
+					'For your own stylesheet.',
+					'better-payment'
+				) }
+			>
+				<div className="bp-settings-row">
+					<div className="bp-settings-col bp-settings-col--full">
+						<label htmlFor="bp-settings-css-class">
+							{ __( 'Custom CSS Class', 'better-payment' ) }
+						</label>
+						<input
+							id="bp-settings-css-class"
+							type="text"
+							value={ meta.bpc_css_class || '' }
+							onChange={ ( e ) =>
+								update( {
+									bpc_css_class: e.target.value,
+								} )
+							}
+							placeholder="my-campaign-class"
+						/>
+						<p className="bp-settings-hint">
+							{ __(
+								'Added to the campaign wrapper. Separate several classes with a space.',
+								'better-payment'
+							) }
+						</p>
+					</div>
 				</div>
-			</div>
-		</div>
+			</Section>
+		</Page>
 	);
 }

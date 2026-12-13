@@ -84,8 +84,9 @@ class Authenticator {
 		$user = get_user_by( 'id', (int) $grant['user_id'] );
 
 		if ( ! $user ) {
-			// The token outlived the account it was issued to.
-			OAuthStore::revoke_access_token( $token );
+			// The token outlived the account it was issued to. The whole connection goes,
+			// or its refresh token would keep minting access tokens that are then refused.
+			OAuthStore::revoke_family( isset( $grant['family'] ) ? (string) $grant['family'] : '' );
 
 			return self::unauthorized( __( 'The account this token belongs to no longer exists.', 'better-payment' ), 'invalid_token' );
 		}

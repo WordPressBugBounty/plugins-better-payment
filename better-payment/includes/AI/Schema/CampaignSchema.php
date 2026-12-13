@@ -267,6 +267,8 @@ class CampaignSchema {
             'donors' => 'donors_wall', 'donorswall' => 'donors_wall', 'donor_list' => 'donors_wall', 'donorlist' => 'donors_wall', 'supporters' => 'donors_wall', 'recent_donors' => 'donors_wall', 'contributors' => 'donors_wall',
             'faqs' => 'faq', 'questions' => 'faq', 'accordion' => 'faq', 'q_and_a' => 'faq', 'qa' => 'faq', 'frequently_asked_questions' => 'faq',
             'youtube' => 'video', 'vimeo' => 'video', 'embed' => 'video', 'video_embed' => 'video', 'media' => 'video',
+            'comments' => 'campaign_comments', 'comment' => 'campaign_comments', 'comment_section' => 'campaign_comments', 'words_of_support' => 'campaign_comments', 'supporter_comments' => 'campaign_comments', 'donor_comments' => 'campaign_comments', 'discussion' => 'campaign_comments',
+            'updates' => 'campaign_updates', 'campaign_news' => 'campaign_updates', 'news' => 'campaign_updates', 'progress_updates' => 'campaign_updates', 'announcements' => 'campaign_updates', 'timeline' => 'campaign_updates', 'update_feed' => 'campaign_updates',
         ] );
     }
 

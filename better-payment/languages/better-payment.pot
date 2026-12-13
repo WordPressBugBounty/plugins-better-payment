@@ -185,7 +185,7 @@ msgstr ""
 msgid "Transaction marked as completed!"
 msgstr ""
 
-#: ../includes/API/AdminAPI.php:1239, ../includes/API/AdminAPI.php:1241, ../includes/API/AdminAPI.php:1253, ../includes/Classes/Handler.php:2495, ../includes/Classes/Handler.php:2582, ../includes/Classes/Handler.php:2856
+#: ../includes/API/AdminAPI.php:1239, ../includes/API/AdminAPI.php:1241, ../includes/API/AdminAPI.php:1253, ../includes/Classes/Handler.php:2501, ../includes/Classes/Handler.php:2588, ../includes/Classes/Handler.php:2862
 msgid "N/A"
 msgstr ""
 
@@ -337,7 +337,7 @@ msgstr ""
 msgid "Email Address"
 msgstr ""
 
-#: ../includes/Blocks/BlockManager.php:404, ../includes/Blocks/BlockManager.php:776, ../includes/Blocks/BlockManager.php:1276, ../includes/Classes/Handler.php:2036, ../includes/WooCommerce/MyAccount.php:510, ../includes/Admin/Elementor/Better_Payment_Widget.php:1901, ../includes/Admin/Elementor/Better_Payment_Widget.php:1903, ../includes/Admin/Elementor/Better_Payment_Widget.php:1904, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:587, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:629, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2191, ../includes/Admin/Elementor/User_Dashboard.php:1429, ../includes/Admin/Elementor/User_Dashboard.php:1645, ../includes/Admin/Elementor/User_Dashboard.php:1766, ../includes/Admin/Elementor/User_Dashboard.php:1769, ../includes/Admin/views/template-email-notification.php:336
+#: ../includes/Blocks/BlockManager.php:404, ../includes/Blocks/BlockManager.php:776, ../includes/Blocks/BlockManager.php:1276, ../includes/Classes/Handler.php:2042, ../includes/WooCommerce/MyAccount.php:510, ../includes/Admin/Elementor/Better_Payment_Widget.php:1901, ../includes/Admin/Elementor/Better_Payment_Widget.php:1903, ../includes/Admin/Elementor/Better_Payment_Widget.php:1904, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:587, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:629, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:2191, ../includes/Admin/Elementor/User_Dashboard.php:1429, ../includes/Admin/Elementor/User_Dashboard.php:1645, ../includes/Admin/Elementor/User_Dashboard.php:1766, ../includes/Admin/Elementor/User_Dashboard.php:1769, ../includes/Admin/views/template-email-notification.php:336
 msgid "Amount"
 msgstr ""
 
@@ -345,7 +345,7 @@ msgstr ""
 msgid "Payment Type"
 msgstr ""
 
-#: ../includes/Blocks/BlockManager.php:406, ../includes/Blocks/BlockManager.php:838, ../includes/Classes/Handler.php:2033, ../includes/Classes/Handler.php:2272, ../includes/Admin/Elementor/Better_Payment_Widget.php:1869, ../includes/Admin/Elementor/Better_Payment_Widget.php:1870, ../includes/Admin/Elementor/Better_Payment_Widget.php:2128, ../includes/Admin/Elementor/User_Dashboard.php:1431, ../includes/Admin/Elementor/User_Dashboard.php:1669, ../includes/Admin/Elementor/User_Dashboard.php:1792, ../includes/Admin/Elementor/User_Dashboard.php:1795
+#: ../includes/Blocks/BlockManager.php:406, ../includes/Blocks/BlockManager.php:838, ../includes/Classes/Handler.php:2039, ../includes/Classes/Handler.php:2278, ../includes/Admin/Elementor/Better_Payment_Widget.php:1869, ../includes/Admin/Elementor/Better_Payment_Widget.php:1870, ../includes/Admin/Elementor/Better_Payment_Widget.php:2128, ../includes/Admin/Elementor/User_Dashboard.php:1431, ../includes/Admin/Elementor/User_Dashboard.php:1669, ../includes/Admin/Elementor/User_Dashboard.php:1792, ../includes/Admin/Elementor/User_Dashboard.php:1795
 msgid "Transaction ID"
 msgstr ""
 
@@ -382,7 +382,7 @@ msgid "Title:"
 msgstr ""
 
 #. translators: %s: site name.
-#: ../includes/Blocks/BlockManager.php:643, ../includes/Classes/Handler.php:2558, ../includes/Admin/Elementor/Better_Payment_Widget.php:1493, ../includes/Admin/Elementor/Better_Payment_Widget.php:1661
+#: ../includes/Blocks/BlockManager.php:643, ../includes/Classes/Handler.php:2564, ../includes/Admin/Elementor/Better_Payment_Widget.php:1493, ../includes/Admin/Elementor/Better_Payment_Widget.php:1661
 msgid "Better Payment transaction on %s"
 msgstr ""
 
@@ -394,15 +394,15 @@ msgstr ""
 msgid "Thank you for your payment."
 msgstr ""
 
-#: ../includes/Blocks/BlockManager.php:780, ../includes/Classes/Handler.php:2039, ../includes/Admin/Elementor/Better_Payment_Widget.php:456, ../includes/Admin/Elementor/Better_Payment_Widget.php:1918, ../includes/Admin/Elementor/Better_Payment_Widget.php:1920, ../includes/Admin/Elementor/Better_Payment_Widget.php:1921, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:147, ../includes/Admin/Elementor/Form_Actions/Paypal_Integration.php:62, ../includes/Admin/Elementor/Form_Actions/Stripe_Integration.php:68
+#: ../includes/Blocks/BlockManager.php:780, ../includes/Classes/Handler.php:2045, ../includes/Admin/Elementor/Better_Payment_Widget.php:456, ../includes/Admin/Elementor/Better_Payment_Widget.php:1918, ../includes/Admin/Elementor/Better_Payment_Widget.php:1920, ../includes/Admin/Elementor/Better_Payment_Widget.php:1921, ../includes/Admin/Elementor/Fundraising_Campaign_Widget.php:147, ../includes/Admin/Elementor/Form_Actions/Paypal_Integration.php:62, ../includes/Admin/Elementor/Form_Actions/Stripe_Integration.php:68
 msgid "Currency"
 msgstr ""
 
-#: ../includes/Blocks/BlockManager.php:784, ../includes/Classes/Handler.php:2040, ../includes/Admin/Elementor/Better_Payment_Widget.php:1935, ../includes/Admin/Elementor/Better_Payment_Widget.php:1937, ../includes/Admin/Elementor/Better_Payment_Widget.php:1938, ../includes/Admin/Elementor/Better_Payment_Widget.php:2925
+#: ../includes/Blocks/BlockManager.php:784, ../includes/Classes/Handler.php:2046, ../includes/Admin/Elementor/Better_Payment_Widget.php:1935, ../includes/Admin/Elementor/Better_Payment_Widget.php:1937, ../includes/Admin/Elementor/Better_Payment_Widget.php:1938, ../includes/Admin/Elementor/Better_Payment_Widget.php:2925
 msgid "Payment Method"
 msgstr ""
 
-#: ../includes/Blocks/BlockManager.php:792, ../includes/Classes/Handler.php:2046, ../includes/Admin/Elementor/Better_Payment_Widget.php:1956, ../includes/Admin/Elementor/Better_Payment_Widget.php:1958, ../includes/Admin/Elementor/Better_Payment_Widget.php:1959
+#: ../includes/Blocks/BlockManager.php:792, ../includes/Classes/Handler.php:2052, ../includes/Admin/Elementor/Better_Payment_Widget.php:1956, ../includes/Admin/Elementor/Better_Payment_Widget.php:1958, ../includes/Admin/Elementor/Better_Payment_Widget.php:1959
 msgid "Merchant Details"
 msgstr ""
 
@@ -410,15 +410,15 @@ msgstr ""
 msgid "Paid Amount"
 msgstr ""
 
-#: ../includes/Blocks/BlockManager.php:800, ../includes/Classes/Handler.php:2052, ../includes/Admin/Elementor/Better_Payment_Widget.php:1990, ../includes/Admin/Elementor/Better_Payment_Widget.php:1992, ../includes/Admin/Elementor/Better_Payment_Widget.php:1993
+#: ../includes/Blocks/BlockManager.php:800, ../includes/Classes/Handler.php:2058, ../includes/Admin/Elementor/Better_Payment_Widget.php:1990, ../includes/Admin/Elementor/Better_Payment_Widget.php:1992, ../includes/Admin/Elementor/Better_Payment_Widget.php:1993
 msgid "Purchase Details"
 msgstr ""
 
-#: ../includes/Blocks/BlockManager.php:804, ../includes/Classes/Handler.php:2055, ../includes/Admin/Elementor/Better_Payment_Widget.php:2007, ../includes/Admin/Elementor/Better_Payment_Widget.php:2009, ../includes/Admin/Elementor/Better_Payment_Widget.php:2010
+#: ../includes/Blocks/BlockManager.php:804, ../includes/Classes/Handler.php:2061, ../includes/Admin/Elementor/Better_Payment_Widget.php:2007, ../includes/Admin/Elementor/Better_Payment_Widget.php:2009, ../includes/Admin/Elementor/Better_Payment_Widget.php:2010
 msgid "Print"
 msgstr ""
 
-#: ../includes/Blocks/BlockManager.php:808, ../includes/Blocks/BlockManager.php:844, ../includes/Classes/Handler.php:2058, ../includes/Classes/Handler.php:2274, ../includes/Admin/Elementor/Better_Payment_Widget.php:2024, ../includes/Admin/Elementor/Better_Payment_Widget.php:2026, ../includes/Admin/Elementor/Better_Payment_Widget.php:2027, ../includes/Admin/Elementor/Better_Payment_Widget.php:2155, ../includes/Admin/Elementor/Better_Payment_Widget.php:2157
+#: ../includes/Blocks/BlockManager.php:808, ../includes/Blocks/BlockManager.php:844, ../includes/Classes/Handler.php:2064, ../includes/Classes/Handler.php:2280, ../includes/Admin/Elementor/Better_Payment_Widget.php:2024, ../includes/Admin/Elementor/Better_Payment_Widget.php:2026, ../includes/Admin/Elementor/Better_Payment_Widget.php:2027, ../includes/Admin/Elementor/Better_Payment_Widget.php:2155, ../includes/Admin/Elementor/Better_Payment_Widget.php:2157
 msgid "View Details"
 msgstr ""
 
@@ -426,7 +426,7 @@ msgstr ""
 msgid "Payment Failed"
 msgstr ""
 
-#: ../includes/Blocks/BlockManager.php:834, ../includes/Classes/Handler.php:2271, ../includes/Admin/Elementor/Better_Payment_Widget.php:2112
+#: ../includes/Blocks/BlockManager.php:834, ../includes/Classes/Handler.php:2277, ../includes/Admin/Elementor/Better_Payment_Widget.php:2112
 msgid "Your payment has failed. Please check your payment details"
 msgstr ""
 
@@ -518,27 +518,31 @@ msgstr ""
 msgid "This campaign is closed and is no longer taking donations."
 msgstr ""
 
-#: ../includes/Campaign/CampaignLifecycle.php:207
+#: ../includes/Campaign/CampaignLifecycle.php:217
+msgid "Fully funded"
+msgstr ""
+
+#: ../includes/Campaign/CampaignLifecycle.php:254
 msgid "Ended (end date passed)"
 msgstr ""
 
-#: ../includes/Campaign/CampaignLifecycle.php:209
+#: ../includes/Campaign/CampaignLifecycle.php:256
 msgid "Ended (goal reached)"
 msgstr ""
 
-#: ../includes/Campaign/CampaignLifecycle.php:211
+#: ../includes/Campaign/CampaignLifecycle.php:258
 msgid "Closed"
 msgstr ""
 
-#: ../includes/Campaign/CampaignLifecycle.php:213
+#: ../includes/Campaign/CampaignLifecycle.php:260
 msgid "Accepting donations"
 msgstr ""
 
-#: ../includes/Campaign/CampaignLifecycle.php:227
+#: ../includes/Campaign/CampaignLifecycle.php:274
 msgid "This campaign has reached its goal and is no longer taking donations."
 msgstr ""
 
-#: ../includes/Campaign/CampaignLifecycle.php:228
+#: ../includes/Campaign/CampaignLifecycle.php:275
 msgid "This campaign is no longer taking donations."
 msgstr ""
 
@@ -557,6 +561,10 @@ msgstr ""
 
 #: ../includes/Campaign/CampaignListColumns.php:72
 msgid "Open Builder"
+msgstr ""
+
+#: ../includes/Campaign/CommentShield.php:128
+msgid "Invalid comment ID."
 msgstr ""
 
 #: ../includes/Campaign/CPT.php:30
@@ -633,7 +641,7 @@ msgstr ""
 msgid "Access Denied!"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:173, ../includes/Classes/Handler.php:2900, ../includes/Admin/views/template-email-notification.php:254
+#: ../includes/Classes/Handler.php:173, ../includes/Classes/Handler.php:2906, ../includes/Admin/views/template-email-notification.php:254
 msgid "Paid"
 msgstr ""
 
@@ -685,96 +693,96 @@ msgstr ""
 msgid "Please do not close this page. This usually takes a few seconds."
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1175
+#: ../includes/Classes/Handler.php:1181
 msgid "There is no Stripe payment to confirm."
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1179, ../includes/Classes/Handler.php:1543
+#: ../includes/Classes/Handler.php:1185, ../includes/Classes/Handler.php:1549
 msgid "Stripe did not confirm a payment for this checkout."
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1183
+#: ../includes/Classes/Handler.php:1189
 msgid "This checkout saves a payment method and is confirmed by its order."
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1254
+#: ../includes/Classes/Handler.php:1260
 msgid "The payment could not be recorded. Please reload this page."
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1264, ../includes/Classes/Handler.php:1476, ../includes/Classes/Handler.php:1850, ../includes/Classes/Handler.php:1893
+#: ../includes/Classes/Handler.php:1270, ../includes/Classes/Handler.php:1482, ../includes/Classes/Handler.php:1856, ../includes/Classes/Handler.php:1899
 msgid "USD"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1540
+#: ../includes/Classes/Handler.php:1546
 msgid "Stripe has not confirmed this payment yet. It is confirmed once the payment clears."
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1561, ../includes/Classes/Handler.php:1579, ../includes/Classes/Handler.php:1676
+#: ../includes/Classes/Handler.php:1567, ../includes/Classes/Handler.php:1585, ../includes/Classes/Handler.php:1682
 msgid "Your payment is processing"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1562
+#: ../includes/Classes/Handler.php:1568
 msgid "Stripe has not confirmed your payment yet. Some payment methods take a few days to clear. You do not need to pay again; reload this page later to see your confirmation."
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1580
+#: ../includes/Classes/Handler.php:1586
 msgid "We could not reach Stripe to confirm your payment. You do not need to pay again; please reload this page in a moment."
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1603
+#: ../includes/Classes/Handler.php:1609
 msgid "We could not confirm your payment yet"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1604
+#: ../includes/Classes/Handler.php:1610
 msgid "Please do not pay again. If you were charged, contact the site owner and quote your order number."
 msgstr ""
 
 #. translators: %s: order number.
-#: ../includes/Classes/Handler.php:1609
+#: ../includes/Classes/Handler.php:1615
 msgid "Order number: %s"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1660, ../includes/Classes/StripeService.php:169, ../includes/Classes/StripeService.php:181, ../includes/Classes/StripeService.php:332, ../includes/Classes/StripeService.php:344
+#: ../includes/Classes/Handler.php:1666, ../includes/Classes/StripeService.php:169, ../includes/Classes/StripeService.php:181, ../includes/Classes/StripeService.php:332, ../includes/Classes/StripeService.php:344
 msgid "There was a problem connecting to the Stripe API endpoint."
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1663
+#: ../includes/Classes/Handler.php:1669
 msgid "Stripe could not confirm this payment."
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1677
+#: ../includes/Classes/Handler.php:1683
 msgid "Paystack has not confirmed your payment yet. Please reload this page in a moment."
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1732
+#: ../includes/Classes/Handler.php:1738
 msgid "Payment cancelled. You have not been charged."
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1802
+#: ../includes/Classes/Handler.php:1808
 msgid "There was a problem connecting to Paystack."
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1995, ../includes/Admin/Elementor/Better_Payment_Widget.php:1849, ../includes/Admin/Elementor/Better_Payment_Widget.php:1850, ../includes/Admin/Elementor/Better_Payment_Widget.php:1851
+#: ../includes/Classes/Handler.php:2001, ../includes/Admin/Elementor/Better_Payment_Widget.php:1849, ../includes/Admin/Elementor/Better_Payment_Widget.php:1850, ../includes/Admin/Elementor/Better_Payment_Widget.php:1851
 msgid "You paid"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:1995, ../includes/Admin/Elementor/Better_Payment_Widget.php:1849, ../includes/Admin/Elementor/Better_Payment_Widget.php:1850, ../includes/Admin/Elementor/Better_Payment_Widget.php:1851
+#: ../includes/Classes/Handler.php:2001, ../includes/Admin/Elementor/Better_Payment_Widget.php:1849, ../includes/Admin/Elementor/Better_Payment_Widget.php:1850, ../includes/Admin/Elementor/Better_Payment_Widget.php:1851
 msgid "to"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:2005
+#: ../includes/Classes/Handler.php:2011
 msgid "Payment Confirmation email will be sent to "
 msgstr ""
 
-#: ../includes/Classes/Handler.php:2030, ../includes/Admin/views/template-email-notification.php:179
+#: ../includes/Classes/Handler.php:2036, ../includes/Admin/views/template-email-notification.php:179
 msgid "Thank You!"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:2270, ../includes/Admin/Elementor/Better_Payment_Widget.php:2096
+#: ../includes/Classes/Handler.php:2276, ../includes/Admin/Elementor/Better_Payment_Widget.php:2096
 msgid "Payment Failed!"
 msgstr ""
 
-#: ../includes/Classes/Handler.php:2713, ../includes/Classes/Handler.php:2717
+#: ../includes/Classes/Handler.php:2719, ../includes/Classes/Handler.php:2723
 msgid "New better payment transaction! "
 msgstr ""
 
@@ -3322,7 +3330,7 @@ msgstr ""
 msgid "Open Links In New Tab"
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:728, ../includes/Campaign/Services/RendererService.php:901
+#: ../includes/Campaign/Elements/CampaignElements.php:728, ../includes/Campaign/Elements/ProElementPreview.php:631, ../includes/Campaign/Services/RendererService.php:913
 msgid "Organizer"
 msgstr ""
 
@@ -3350,7 +3358,7 @@ msgstr ""
 msgid "Width of the organizer block as a percentage."
 msgstr ""
 
-#: ../includes/Campaign/Elements/CampaignElements.php:771, ../includes/Campaign/Services/RendererService.php:944
+#: ../includes/Campaign/Elements/CampaignElements.php:771, ../includes/Campaign/Services/RendererService.php:956
 msgid "Donate Amount"
 msgstr ""
 
@@ -3474,109 +3482,183 @@ msgstr ""
 msgid "FAQ"
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:101, ../includes/Campaign/Elements/ProElementStubs.php:62
+#: ../includes/Campaign/Elements/ProElementPreview.php:101, ../includes/Campaign/Elements/ProElementStubs.php:71
+msgid "Comments"
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:105, ../includes/Campaign/Elements/ProElementPreview.php:658, ../includes/Campaign/Elements/ProElementStubs.php:80
+msgid "Updates"
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:109, ../includes/Campaign/Elements/ProElementStubs.php:62
 msgid "Video"
 msgstr ""
 
 #. translators: %s: element name, e.g. "Donors Wall".
-#: ../includes/Campaign/Elements/ProElementPreview.php:143
+#: ../includes/Campaign/Elements/ProElementPreview.php:151
 msgid "Pro preview — %s"
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:151
+#: ../includes/Campaign/Elements/ProElementPreview.php:159
 msgid "Sample data shown in the editor only. Activate Better Payment Pro to use this element on your live campaign."
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:186
+#: ../includes/Campaign/Elements/ProElementPreview.php:194
 msgid "Recent Donors"
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:208
+#: ../includes/Campaign/Elements/ProElementPreview.php:216
 msgid "raised"
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:212
+#: ../includes/Campaign/Elements/ProElementPreview.php:220
 msgid "donors"
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:219
+#: ../includes/Campaign/Elements/ProElementPreview.php:227
 msgid "Ticker layout scrolls automatically on the live campaign."
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:225
+#: ../includes/Campaign/Elements/ProElementPreview.php:233
 msgid "Donor list hidden — “Number of Donors To Show” is set to 0."
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:273
+#: ../includes/Campaign/Elements/ProElementPreview.php:281
 msgid "Frequently Asked Questions"
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:354
+#: ../includes/Campaign/Elements/ProElementPreview.php:362
 msgid "How will my donation be used?"
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:355
+#: ../includes/Campaign/Elements/ProElementPreview.php:363
 msgid "Your own answer appears here. Add the questions donors ask most, each with a short, direct answer."
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:358
+#: ../includes/Campaign/Elements/ProElementPreview.php:366
 msgid "Is my payment secure?"
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:359
+#: ../includes/Campaign/Elements/ProElementPreview.php:367
 msgid "Sample answer. Each question opens and closes on your live campaign."
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:362
+#: ../includes/Campaign/Elements/ProElementPreview.php:370
 msgid "Can I donate any amount?"
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:363
+#: ../includes/Campaign/Elements/ProElementPreview.php:371
 msgid "Sample answer. Add, remove and reorder questions as your campaign needs."
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:480
+#: ../includes/Campaign/Elements/ProElementPreview.php:488, ../includes/Campaign/Elements/ProElementPreview.php:558
 msgid "Jordan A."
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:482
+#: ../includes/Campaign/Elements/ProElementPreview.php:490, ../includes/Campaign/Elements/ProElementPreview.php:559
 msgid "2 hours ago"
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:485
+#: ../includes/Campaign/Elements/ProElementPreview.php:493, ../includes/Campaign/Elements/ProElementPreview.php:566
 msgid "Priya S."
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:487
+#: ../includes/Campaign/Elements/ProElementPreview.php:495, ../includes/Campaign/Elements/ProElementPreview.php:567
 msgid "5 hours ago"
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:490
+#: ../includes/Campaign/Elements/ProElementPreview.php:498
 msgid "Marco B."
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:492, ../includes/Campaign/Elements/ProElementPreview.php:497
+#: ../includes/Campaign/Elements/ProElementPreview.php:500, ../includes/Campaign/Elements/ProElementPreview.php:505, ../includes/Campaign/Elements/ProElementPreview.php:575
 msgid "Yesterday"
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:495
+#: ../includes/Campaign/Elements/ProElementPreview.php:503, ../includes/Campaign/Elements/ProElementPreview.php:574
 msgid "Anonymous"
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:500
+#: ../includes/Campaign/Elements/ProElementPreview.php:508
 msgid "Lena K."
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:502
+#: ../includes/Campaign/Elements/ProElementPreview.php:510, ../includes/Campaign/Elements/ProElementPreview.php:666
 msgid "2 days ago"
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:505
+#: ../includes/Campaign/Elements/ProElementPreview.php:513
 msgid "Sam O."
 msgstr ""
 
-#: ../includes/Campaign/Elements/ProElementPreview.php:507
+#: ../includes/Campaign/Elements/ProElementPreview.php:515
 msgid "3 days ago"
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:550
+msgid "Words of support"
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:562
+msgid "Sample comment from a donor, shown with their donation."
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:563
+msgid "Sample reply from the organizer."
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:570
+msgid "Sample comment from a visitor, sent through the comment form."
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:578
+msgid "Sample comment from a donor who chose not to be named."
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:607, ../includes/Campaign/Services/RendererService.php:712
+msgid "Donor"
+msgid_plural "Donors"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:665
+msgid "Sample update: a milestone"
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:667
+msgid "Milestone"
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:668
+msgid "Sample text. An update tells donors what the campaign has reached."
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:671
+msgid "Sample update: progress"
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:672
+msgid "Last week"
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:674
+msgid "Sample text. Write what happened since the last update, with a picture if you like."
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:677
+msgid "Sample update: a thank you"
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:678
+msgid "2 weeks ago"
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:679
+msgid "Thank you"
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementPreview.php:680
+msgid "Sample text. Thank the people who gave."
 msgstr ""
 
 #: ../includes/Campaign/Elements/ProElementStubs.php:47
@@ -3615,6 +3697,30 @@ msgstr ""
 msgid "Autoplay, loop, mute and start-time controls"
 msgstr ""
 
+#: ../includes/Campaign/Elements/ProElementStubs.php:74
+msgid "Shows the messages donors leave with their donation"
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementStubs.php:75
+msgid "An optional comment form for every visitor, with approval"
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementStubs.php:76
+msgid "Reply as the organizer and let visitors like a comment"
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementStubs.php:83
+msgid "Shows the progress updates you write for the campaign"
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementStubs.php:84
+msgid "Timeline, list or cards, with a picture and a type badge"
+msgstr ""
+
+#: ../includes/Campaign/Elements/ProElementStubs.php:85
+msgid "Drafts, scheduled updates and one pinned to the top"
+msgstr ""
+
 #: ../includes/Campaign/Services/RendererService.php:527
 msgid "Donated:"
 msgstr ""
@@ -3627,12 +3733,6 @@ msgstr ""
 msgid "Fundraising progress"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:712
-msgid "Donor"
-msgid_plural "Donors"
-msgstr[0] ""
-msgstr[1] ""
-
 #: ../includes/Campaign/Services/RendererService.php:725
 msgid "Day Left"
 msgid_plural "Days Left"
@@ -3640,77 +3740,77 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: why the campaign takes no donations, e.g. "Ended (end date passed)"; 2: the message visitors see.
-#: ../includes/Campaign/Services/RendererService.php:778
+#: ../includes/Campaign/Services/RendererService.php:790
 msgid "%1$s — visitors see “%2$s” instead of this button."
 msgstr ""
 
 #. translators: %s: formatted minimum amount with currency symbol
-#: ../includes/Campaign/Services/RendererService.php:872
+#: ../includes/Campaign/Services/RendererService.php:884
 msgid "The minimum donation for this campaign is %s."
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:883
+#: ../includes/Campaign/Services/RendererService.php:895
 msgid "Payment page not configured"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:1092
+#: ../includes/Campaign/Services/RendererService.php:1104
 msgid "Enter custom amount"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:1101
+#: ../includes/Campaign/Services/RendererService.php:1113
 msgid "Share Now"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:1148
+#: ../includes/Campaign/Services/RendererService.php:1160
 msgid "Follow Now"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:1208
+#: ../includes/Campaign/Services/RendererService.php:1220
 msgid "Countdown: set an Ending Date in Settings → Availability. Visitors see nothing here until you do."
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:1209
+#: ../includes/Campaign/Services/RendererService.php:1221
 msgid "Countdown: this campaign is no longer taking donations, so visitors see nothing here."
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:1217
+#: ../includes/Campaign/Services/RendererService.php:1229
 msgid "Campaign ends in"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:1231
+#: ../includes/Campaign/Services/RendererService.php:1243
 msgid "Days"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:1232
+#: ../includes/Campaign/Services/RendererService.php:1244
 msgid "Hours"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:1233
+#: ../includes/Campaign/Services/RendererService.php:1245
 msgid "Minutes"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:1234
+#: ../includes/Campaign/Services/RendererService.php:1246
 msgid "Seconds"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:1248
+#: ../includes/Campaign/Services/RendererService.php:1260
 msgid "Time left to donate"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:1262
+#: ../includes/Campaign/Services/RendererService.php:1274
 msgid "This campaign has ended."
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:2327
+#: ../includes/Campaign/Services/RendererService.php:2339
 msgid "Pro Element"
 msgstr ""
 
-#: ../includes/Campaign/Services/RendererService.php:2333
+#: ../includes/Campaign/Services/RendererService.php:2345
 msgid "PRO"
 msgstr ""
 
 #. translators: %s: element name, e.g. "Donors Wall".
-#: ../includes/Campaign/Services/RendererService.php:2340
+#: ../includes/Campaign/Services/RendererService.php:2352
 msgid "%s is a Better Payment Pro element. Activate Pro to display it on your campaign."
 msgstr ""
 
@@ -4176,19 +4276,19 @@ msgstr ""
 msgid "The access token is invalid or has expired."
 msgstr ""
 
-#: ../includes/MCP/Auth/Authenticator.php:90
+#: ../includes/MCP/Auth/Authenticator.php:91
 msgid "The account this token belongs to no longer exists."
 msgstr ""
 
-#: ../includes/MCP/Auth/Authenticator.php:111
+#: ../includes/MCP/Auth/Authenticator.php:112
 msgid "Malformed Basic credentials."
 msgstr ""
 
-#: ../includes/MCP/Auth/Authenticator.php:117
+#: ../includes/MCP/Auth/Authenticator.php:118
 msgid "Application Passwords are not available on this site."
 msgstr ""
 
-#: ../includes/MCP/Auth/Authenticator.php:126
+#: ../includes/MCP/Auth/Authenticator.php:127
 msgid "The username or Application Password is wrong."
 msgstr ""
 
@@ -4343,7 +4443,7 @@ msgstr ""
 msgid "Only authorization_code and refresh_token are supported."
 msgstr ""
 
-#: ../includes/MCP/OAuth/Endpoints.php:492
+#: ../includes/MCP/OAuth/Endpoints.php:509
 msgid "Too many attempts. Try again later."
 msgstr ""
 
@@ -4404,7 +4504,7 @@ msgstr ""
 msgid "The refresh token has expired."
 msgstr ""
 
-#: ../includes/MCP/OAuth/Store.php:1006
+#: ../includes/MCP/OAuth/Store.php:1082
 msgid "Deleted user"
 msgstr ""
 

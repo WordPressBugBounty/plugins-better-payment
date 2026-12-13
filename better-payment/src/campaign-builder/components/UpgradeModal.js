@@ -72,6 +72,59 @@ const PRO_CONTENT = {
 			__( 'Increase engagement and time on page', 'better-payment' ),
 		],
 	},
+	campaign_comments: {
+		label: __( 'Comments', 'better-payment' ),
+		tagline: __( 'Let supporters say why they give.', 'better-payment' ),
+		description: __(
+			'Show the messages donors leave with their donation, and let every visitor add a word of support. A page where people speak up for the cause is a page new donors trust.',
+			'better-payment'
+		),
+		benefits: [
+			__(
+				'Donor messages appear by themselves, marked with a Donor badge',
+				'better-payment'
+			),
+			__(
+				'An optional comment form for every visitor, held for your approval',
+				'better-payment'
+			),
+			__(
+				'Reply as the organizer, and let visitors like a comment',
+				'better-payment'
+			),
+			__(
+				'Spam checks and moderation on the WordPress Comments screen',
+				'better-payment'
+			),
+		],
+	},
+	// The Updates element, and the builder's locked Updates tab (Toolbar.js).
+	campaign_updates: {
+		label: __( 'Campaign Updates', 'better-payment' ),
+		tagline: __( 'Tell donors what their gift did.', 'better-payment' ),
+		description: __(
+			'Write progress updates for a campaign and show them on its page as a timeline. Donors who see where the money went give again, and new visitors see a campaign that is alive.',
+			'better-payment'
+		),
+		benefits: [
+			__(
+				'Write updates in the builder: title, text and a picture',
+				'better-payment'
+			),
+			__(
+				'Save a draft, publish now or schedule for later',
+				'better-payment'
+			),
+			__(
+				'Mark an update as a milestone, urgent or a thank you, and pin one to the top',
+				'better-payment'
+			),
+			__(
+				'Show them as a timeline, a list or cards, with "Load more"',
+				'better-payment'
+			),
+		],
+	},
 	// The Donate Button's "Payment Form" choice (DonationModeLock.js).
 	popup_form: {
 		label: __( 'Popup Payment Form', 'better-payment' ),

@@ -496,11 +496,18 @@ $bp-v3-icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 	// The closed notice takes the Donate button's place in the ask panel, so it
 	// wears the theme's tokens: the base rule's light fill breaks the dark design.
 	.bp-campaign-closed-notice {
-		padding: 14px 18px;
+		padding: 16px 18px;
 		color: var(--bp-v3-ink);
 		background: var(--bp-v3-soft);
 		border: 1px solid var(--bp-v3-line);
 		border-radius: var(--bp-v3-radius);
+	}
+
+	// A reached goal keeps the theme's ink and takes its accent: the base rule's
+	// tint is mixed into transparent, so it sits on the dark design as on a light.
+	.bp-campaign-closed-notice--ended_goal {
+		border-color: color-mix(in srgb, var(--bp-v3-accent) 45%, transparent);
+		background: color-mix(in srgb, var(--bp-v3-accent) 10%, transparent);
 	}
 
 	// ── The ask panel ─────────────────────────────────────────────────────────

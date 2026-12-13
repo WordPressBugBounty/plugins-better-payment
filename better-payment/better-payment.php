@@ -2,10 +2,10 @@
 
 /**
  * Plugin Name: Better Payment
- * Description: Build AI-powered fundraising campaigns, donation forms and payment forms with Stripe, PayPal and Paystack. Works with Elementor and Gutenberg.
+ * Description: Free WordPress donation plugin: AI fundraising campaigns, donation forms and payment forms with Stripe, PayPal and Paystack. Elementor and Gutenberg.
  * Plugin URI: https://betterpayment.co/
  * Author: WPDeveloper
- * Version: 2.5.2
+ * Version: 2.5.3
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author URI: https://wpdeveloper.com/
@@ -36,7 +36,7 @@ final class Better_Payment {
      * @var string
      * @since 0.0.1
      */
-    const version = '2.5.2';
+    const version = '2.5.3';
 
     /**
      * Class construcotr
@@ -270,6 +270,10 @@ final class Better_Payment {
 
         // CPT registration (runs on init)
         add_action( 'init', [ $cpt, 'register' ] );
+
+        // A campaign takes no comments of its own: keep an add-on's rows out of core's
+        // lists while that add-on is inactive (it switches this off when it is active).
+        Better_Payment\Lite\Campaign\CommentShield::register();
 
         // Self-heal rewrite rules for installs that updated into this version
         // (the activation hook does NOT re-run on plugin update). Runs after the
